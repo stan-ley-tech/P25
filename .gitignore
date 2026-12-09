@@ -36,3 +36,6 @@ tsconfig.tsbuildinfo
 
 # Internal docs (not for public repo)
 docs/architecture-rfc.md
+
+# dashboard deploy: server.ts is copied from packages/ at build time
+deploy/dashboard/server.ts

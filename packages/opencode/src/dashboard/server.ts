@@ -192,12 +192,17 @@ export async function startDashboard(opts: DashboardOptions = {}): Promise<Dashb
   const supplied = opts.password || envPassword || ""
   const generated = supplied.length === 0
   const password = generated ? crypto.randomBytes(18).toString("base64url") : supplied
-  const auth = makeAuth(crypto.randomBytes(32).toString("hex"))
+  // Stable secret (survives restarts) if provided, else per-process random.
+  const auth = makeAuth(process.env["P25_DASHBOARD_SECRET"] || crypto.randomBytes(32).toString("hex"))
 
   async function handle(req: Request): Promise<Response> {
     const url = new URL(req.url)
     const p = url.pathname
     const authed = auth.verify(parseCookies(req)[COOKIE])
+    // Mark session cookies Secure when the request reached us over HTTPS — directly
+    // or via a TLS-terminating proxy (App Runner / ALB set x-forwarded-proto).
+    const secureAttr =
+      url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https" ? "; Secure" : ""
 
     // public routes
     if (p === "/" || p === "/index.html") return html(LANDING_HTML)
@@ -210,13 +215,13 @@ export async function startDashboard(opts: DashboardOptions = {}): Promise<Dashb
       const pw = form ? String(form.get("password") ?? "") : ""
       const next = safeNext(form ? String(form.get("next") ?? "/app") : "/app")
       if (pw && constantTimeEqual(pw, password)) {
-        const cookie = `${COOKIE}=${auth.issue()}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}`
+        const cookie = `${COOKIE}=${auth.issue()}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secureAttr}`
         return redirect(next, cookie)
       }
       return html(loginHtml(next, true), 401)
     }
     if (p === "/logout") {
-      return redirect("/", `${COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`)
+      return redirect("/", `${COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secureAttr}`)
     }
 
     // protected routes
