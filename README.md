@@ -94,6 +94,11 @@ p25 --prompt "scan 10.10.10.0/24 and enumerate all services"   # one-shot
 p25 dashboard           # read-only web dashboard over engagement state
 ```
 
+The dashboard serves a public landing page and gates the engagement view and its
+JSON API behind sign-in. Set an access token with `P25_DASHBOARD_PASSWORD` (or
+`p25 dashboard --password <token>`); if neither is set, a one-time token is
+generated and printed to the console at startup — the server is never left open.
+
 Works with 20+ providers through [ai-sdk](https://github.com/vercel/ai) — Anthropic, OpenAI, Google, Azure, AWS Bedrock, Ollama, and more.
 
 > ⚠️ **Authorized testing only.** P25 enforces a declared scope as a hard,
