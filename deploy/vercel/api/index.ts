@@ -5,14 +5,14 @@
 // function signature and point its engagement store at a bundled sample dir, so
 // the public, token-gated dashboard shows representative (non-real) data.
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { fileURLToPath } from "node:url"
 import * as path from "node:path"
 import { createHandler } from "../server"
 
 // Point the dashboard at the bundled sample engagements, resolved relative to
 // this file so it does not depend on the function's working directory. Set before
-// the first request; server.ts reads the dir lazily per call.
-const SAMPLE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "sample-engagements")
+// the first request; server.ts reads the dir lazily per call. (__dirname: this
+// file is compiled as CommonJS on the host.)
+const SAMPLE_DIR = path.join(__dirname, "..", "sample-engagements")
 process.env.P25_ENGAGEMENTS_DIR ||= SAMPLE_DIR
 
 const handle = createHandler().handler
