@@ -24,7 +24,10 @@ import * as crypto from "node:crypto"
 
 // Where engagements are read from. Defaults to the operator's home store; can be
 // pointed elsewhere (e.g. a bundled sample dir on a serverless host) via env.
-const ENGAGEMENTS_DIR = process.env["P25_ENGAGEMENTS_DIR"] || path.join(os.homedir(), ".p25", "engagements")
+// Resolved lazily (per call) so a host can set the env var after this module loads.
+function engagementsDir(): string {
+  return process.env["P25_ENGAGEMENTS_DIR"] || path.join(os.homedir(), ".p25", "engagements")
+}
 const COOKIE = "p25_session"
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000 // 12 hours
 
@@ -55,13 +58,13 @@ function safeName(name: string): string | undefined {
 
 function listEngagements(): string[] {
   try {
-    if (!fs.existsSync(ENGAGEMENTS_DIR)) return []
+    if (!fs.existsSync(engagementsDir())) return []
     return fs
-      .readdirSync(ENGAGEMENTS_DIR)
+      .readdirSync(engagementsDir())
       .filter((entry) => {
         if (entry.startsWith(".")) return false
         try {
-          return fs.statSync(path.join(ENGAGEMENTS_DIR, entry)).isDirectory()
+          return fs.statSync(path.join(engagementsDir(), entry)).isDirectory()
         } catch {
           return false
         }
@@ -76,7 +79,7 @@ function readState(name: string): any | undefined {
   const safe = safeName(name)
   if (!safe) return undefined
   try {
-    return JSON.parse(fs.readFileSync(path.join(ENGAGEMENTS_DIR, safe, "state.json"), "utf-8"))
+    return JSON.parse(fs.readFileSync(path.join(engagementsDir(), safe, "state.json"), "utf-8"))
   } catch {
     return undefined
   }
@@ -86,7 +89,7 @@ function readFindings(name: string): string {
   const safe = safeName(name)
   if (!safe) return ""
   try {
-    return fs.readFileSync(path.join(ENGAGEMENTS_DIR, safe, "findings.md"), "utf-8")
+    return fs.readFileSync(path.join(engagementsDir(), safe, "findings.md"), "utf-8")
   } catch {
     return ""
   }
@@ -96,7 +99,7 @@ function readChangelog(name: string): unknown[] {
   const safe = safeName(name)
   if (!safe) return []
   try {
-    const raw = JSON.parse(fs.readFileSync(path.join(ENGAGEMENTS_DIR, safe, "changelog.json"), "utf-8"))
+    const raw = JSON.parse(fs.readFileSync(path.join(engagementsDir(), safe, "changelog.json"), "utf-8"))
     return Array.isArray(raw) ? raw : []
   } catch {
     return []

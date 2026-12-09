@@ -5,20 +5,17 @@
 // function signature and point its engagement store at a bundled sample dir, so
 // the public, token-gated dashboard shows representative (non-real) data.
 import type { IncomingMessage, ServerResponse } from "node:http"
+import { fileURLToPath } from "node:url"
 import * as path from "node:path"
+import { createHandler } from "../server"
 
-let handlerPromise: Promise<(req: Request) => Promise<Response>> | null = null
-function getHandler() {
-  if (!handlerPromise) {
-    handlerPromise = (async () => {
-      // Read engagements from the bundled sample dir (absolute, resolved at runtime).
-      process.env.P25_ENGAGEMENTS_DIR ||= path.join(process.cwd(), "sample-engagements")
-      const { createHandler } = await import("../server")
-      return createHandler().handler
-    })()
-  }
-  return handlerPromise
-}
+// Point the dashboard at the bundled sample engagements, resolved relative to
+// this file so it does not depend on the function's working directory. Set before
+// the first request; server.ts reads the dir lazily per call.
+const SAMPLE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "sample-engagements")
+process.env.P25_ENGAGEMENTS_DIR ||= SAMPLE_DIR
+
+const handle = createHandler().handler
 
 function readBody(req: IncomingMessage): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -30,8 +27,6 @@ function readBody(req: IncomingMessage): Promise<Buffer> {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  const handle = await getHandler()
-
   const host = (req.headers["x-forwarded-host"] as string) || req.headers.host || "localhost"
   const proto = (req.headers["x-forwarded-proto"] as string) || "https"
   const url = `${proto}://${host}${req.url || "/"}`
