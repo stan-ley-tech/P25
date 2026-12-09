@@ -1,6 +1,8 @@
 import { Effect, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
 import { EngagementStore } from "@p25/core/engagement/store"
+import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
+import { ScopePolicy } from "@p25/core/engagement/scope-policy"
 import { PentestEvent } from "@p25/schema/pentest-event"
 import { EventV2Bridge } from "@/event-v2-bridge"
 import DESCRIPTION from "./inject-probe.txt"
@@ -622,6 +624,36 @@ export const InjectProbeTool = Tool.define(
           const shouldUpdate = params.auto_update !== false
           const method = params.method
           const url = params.url
+
+          // Hard scope gate — inject_probe sends live, potentially intrusive HTTP
+          // payloads (incl. SSRF probes), so it validates its target against the
+          // engagement scope in CODE before sending a single request. Deny by
+          // default: if a scope is defined and the URL host is not in it, refuse.
+          // This boundary cannot be overridden by an LLM instruction. `free` mode
+          // (an explicit operator choice) is the only bypass.
+          {
+            const scopeState = yield* store.get()
+            if (scopeState) {
+              const result = ScopeMatcher.checkScope(url, scopeState.scope)
+              const gate = ScopePolicy.activeToolScopeGate({
+                mode: scopeState.mode,
+                scopeDefined: scopeState.scope.targets.length > 0,
+                inScope: result.inScope,
+              })
+              if (gate === "block") {
+                const host = ScopeMatcher.extractHost(url)
+                return {
+                  title: "inject_probe: blocked (out of scope)",
+                  metadata: { requests_sent: 0, strong_leads: 0, weak_leads: 0, points_tested: 0 },
+                  output:
+                    `Refused: target host "${host}" is not in the authorized engagement scope ` +
+                    `(${("reason" in result ? result.reason : undefined) ?? "not_matched"}). No request was sent. ` +
+                    `Add it with state_update update_scope, or confirm authorization. ` +
+                    `Scope enforcement cannot be bypassed from within a session.`,
+                }
+              }
+            }
+          }
           const vulnTypes = params.vuln_types
           const bodyStr = params.body
           const contentType = params.content_type ??

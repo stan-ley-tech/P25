@@ -11,6 +11,7 @@ import { Language, type Node } from "web-tree-sitter"
 import { FSUtil } from "@p25/core/fs-util"
 import { EngagementStore } from "@p25/core/engagement/store"
 import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
+import { ScopePolicy } from "@p25/core/engagement/scope-policy"
 import { fileURLToPath } from "url"
 import { Config } from "@/config/config"
 import { RuntimeFlags } from "@/effect/runtime-flags"
@@ -708,7 +709,29 @@ export const ShellTool = Tool.define(
                     if (after) yield* engStore.save(after)
                     scopePrefix = `[SCOPE: added to scope by operator: ${external.join(", ")}]\n\n`
                   } else {
-                    scopePrefix = `[SCOPE WARNING: out-of-scope target(s) — no operator to approve, not added: ${external.join(", ")}]\n\n`
+                    // No operator to approve (headless / autonomous run). Scope is a
+                    // hard authorization boundary, so DENY BY DEFAULT rather than
+                    // warn-and-proceed: an unattended run must never send traffic to a
+                    // target the operator did not authorize. An operator (not the LLM —
+                    // this reads the process environment, which the model cannot set)
+                    // may opt a CI pipeline into warn-only with P25_SCOPE_HEADLESS=warn.
+                    const headlessPolicy = process.env["P25_SCOPE_HEADLESS"]
+                    if (ScopePolicy.headlessShellScopeGate(headlessPolicy) === "warn") {
+                      scopePrefix = `[SCOPE WARNING: out-of-scope target(s) — no operator to approve, P25_SCOPE_HEADLESS=${headlessPolicy}, not added: ${external.join(", ")}]\n\n`
+                    } else {
+                      return {
+                        title: "Scope: blocked",
+                        metadata: {
+                          output: `blocked out-of-scope (headless): ${external.join(", ")}`,
+                          exit: null,
+                          truncated: false,
+                        },
+                        output:
+                          `Command not run: out-of-scope target(s) ${external.join(", ")} and no operator is present to authorize them. ` +
+                          `Add them to the engagement scope first (state_update update_scope), or run interactively to approve. ` +
+                          `Scope enforcement cannot be bypassed from within a session.`,
+                      }
+                    }
                   }
                 }
                 if (warning) scopePrefix = `[${warning}]\n\n` + scopePrefix
