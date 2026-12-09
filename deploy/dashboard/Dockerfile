@@ -1,6 +1,6 @@
-# P25 dashboard — minimal Bun image for a public always-on host (App Runner).
-# Build context is this directory; server.ts is copied in from the monorepo by
-# the CI step (buildspec.yml) before the build so there is no vendored copy in git.
+# P25 dashboard — minimal Bun image for a public always-on host.
+# Build context is this directory; copy server.ts in from the monorepo before
+# building (see README) so there is no vendored copy in git.
 FROM oven/bun:1.1-slim
 
 WORKDIR /app

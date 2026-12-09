@@ -1,9 +1,9 @@
-// Container entrypoint for the P25 dashboard on a public always-on host
-// (e.g. AWS App Runner). Binds 0.0.0.0 and reads the port from $PORT.
+// Container entrypoint for the P25 dashboard on a public always-on host.
+// Binds 0.0.0.0 and reads the port from $PORT.
 //
 // server.ts is copied in next to this file at build time from
-// packages/opencode/src/dashboard/server.ts (see buildspec.yml) so there is a
-// single source of truth for the dashboard logic.
+// packages/opencode/src/dashboard/server.ts (see README) so there is a single
+// source of truth for the dashboard logic.
 //
 // Auth is driven entirely by env:
 //   P25_DASHBOARD_PASSWORD  access token (required in production; if unset the
