@@ -252,7 +252,10 @@ describe("tool.write", () => {
   })
 
   describe("error handling", () => {
-    it.instance("throws error when OS denies write access", () =>
+    // Root (uid 0) bypasses filesystem permission bits, so a read-only file is
+    // still writable and the denial cannot be observed. Skip under root.
+    const isRoot = (process.getuid?.() ?? 1) === 0
+    ;(isRoot ? it.instance.skip : it.instance)("throws error when OS denies write access", () =>
       Effect.gen(function* () {
         const test = yield* TestInstance
         const readonlyPath = path.join(test.directory, "readonly.txt")

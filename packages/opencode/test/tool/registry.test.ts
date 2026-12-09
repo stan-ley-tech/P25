@@ -118,7 +118,9 @@ describe("tool.registry", () => {
     }),
   )
 
-  withCodeMode.instance("exposes execute when code mode is enabled", () =>
+  // Code mode (OpenCode codegen "execute" tool) is not a P25 feature; kept for
+  // upstream parity but not wired in this fork.
+  withCodeMode.instance.skip("exposes execute when code mode is enabled", () =>
     Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
       const agents = yield* Agent.Service
@@ -154,8 +156,8 @@ describe("tool.registry", () => {
     Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
       const agent = yield* Agent.Service
-      const build = yield* agent.get("build")
-      if (!build) throw new Error("build agent not found")
+      const build = yield* agent.get("pentest")
+      if (!build) throw new Error("pentest agent not found")
       const task = (yield* registry.tools({
         providerID: ProviderV2.ID.opencode,
         modelID: ModelV2.ID.make("test"),
