@@ -1,0 +1,66 @@
+{
+  "name": "demo-acme-lab",
+  "current_phase": "exploitation",
+  "mode": "guided",
+  "updated_at": "2026-12-09T10:20:00Z",
+  "goal": { "text": "SAMPLE DATA — demo lab engagement, not a real assessment. Reach domain admin on the ACME training range.", "status": "in_progress" },
+  "scope": {
+    "targets": ["10.10.20.0/24", "*.lab.acme.local"],
+    "domains": ["lab.acme.local"],
+    "ips": [],
+    "cidrs": ["10.10.20.0/24"],
+    "excludes": ["10.10.20.1"]
+  },
+  "hosts": {
+    "10.10.20.10": {
+      "ip": "10.10.20.10",
+      "hostname": "dc01.lab.acme.local",
+      "os": "Windows Server 2019",
+      "domain_info": { "is_dc": true, "domain": "lab.acme.local" },
+      "services": [
+        { "port": 53, "protocol": "tcp", "name": "domain", "version": "" },
+        { "port": 88, "protocol": "tcp", "name": "kerberos", "version": "" },
+        { "port": 389, "protocol": "tcp", "name": "ldap", "version": "" },
+        { "port": 445, "protocol": "tcp", "name": "microsoft-ds", "version": "" }
+      ],
+      "vulnerabilities": [
+        { "title": "SMB signing not required", "severity": "medium", "status": "confirmed", "confidence": 0.95, "service_port": 445 },
+        { "title": "Kerberoastable service account (svc-sql)", "severity": "high", "status": "confirmed", "confidence": 0.9, "service_port": 88 }
+      ]
+    },
+    "10.10.20.21": {
+      "ip": "10.10.20.21",
+      "hostname": "web01.lab.acme.local",
+      "os": "Ubuntu 22.04",
+      "services": [
+        { "port": 22, "protocol": "tcp", "name": "ssh", "version": "OpenSSH 8.9p1" },
+        { "port": 80, "protocol": "tcp", "name": "http", "version": "nginx 1.18.0" },
+        { "port": 443, "protocol": "tcp", "name": "https", "version": "nginx 1.18.0" }
+      ],
+      "vulnerabilities": [
+        { "title": "Reflected XSS in /search?q=", "severity": "medium", "status": "suspected", "confidence": 0.6, "service_port": 80 },
+        { "title": "Exposed .git directory", "severity": "high", "status": "confirmed", "confidence": 0.92, "service_port": 443 }
+      ]
+    },
+    "10.10.20.34": {
+      "ip": "10.10.20.34",
+      "hostname": "db01.lab.acme.local",
+      "os": "Debian 12",
+      "services": [
+        { "port": 3306, "protocol": "tcp", "name": "mysql", "version": "8.0.36" }
+      ],
+      "vulnerabilities": [
+        { "title": "MySQL reachable with reused web app credentials", "severity": "critical", "status": "exploited", "confidence": 0.97, "service_port": 3306 }
+      ]
+    }
+  },
+  "credentials": {
+    "c1": { "username": "webapp", "type": "password", "domain": "", "password": "Spr1ng2026!", "valid_for": "web01 / db01", "source": "exposed .git config" },
+    "c2": { "username": "svc-sql", "type": "ntlm", "domain": "lab.acme.local", "hash": "aad3b435b51404eeaad3b435b51404ee:7ecffff0c3548187607a14bad0f88bb1", "source": "kerberoast + cracked" }
+  },
+  "objectives": {
+    "o1": { "description": "Obtain a foothold on the internal network", "status": "completed" },
+    "o2": { "description": "Recover domain credentials", "status": "in_progress" },
+    "o3": { "description": "Reach domain admin on lab.acme.local", "status": "pending" }
+  }
+}

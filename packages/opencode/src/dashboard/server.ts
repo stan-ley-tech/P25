@@ -22,7 +22,9 @@ import * as os from "node:os"
 import * as path from "node:path"
 import * as crypto from "node:crypto"
 
-const ENGAGEMENTS_DIR = path.join(os.homedir(), ".p25", "engagements")
+// Where engagements are read from. Defaults to the operator's home store; can be
+// pointed elsewhere (e.g. a bundled sample dir on a serverless host) via env.
+const ENGAGEMENTS_DIR = process.env["P25_ENGAGEMENTS_DIR"] || path.join(os.homedir(), ".p25", "engagements")
 const COOKIE = "p25_session"
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000 // 12 hours
 
@@ -186,8 +188,18 @@ function safeNext(raw: string | null): string {
 
 // ---------------------------------------------------------------- the server
 
-export async function startDashboard(opts: DashboardOptions = {}): Promise<DashboardHandle> {
-  const hostname = opts.hostname ?? "127.0.0.1"
+export interface DashboardHandler {
+  /** Web-standard request handler — usable by Bun.serve, a serverless function, etc. */
+  readonly handler: (req: Request) => Promise<Response>
+  /** The access password in effect (so callers can show a generated one). */
+  readonly password: string
+  /** True when the password was auto-generated (no operator secret supplied). */
+  readonly generated: boolean
+}
+
+// Build the request handler without binding a socket, so it can be served by
+// Bun.serve (startDashboard) or by a serverless function on a public host.
+export function createHandler(opts: DashboardOptions = {}): DashboardHandler {
   const envPassword = process.env["P25_DASHBOARD_PASSWORD"]
   const supplied = opts.password || envPassword || ""
   const generated = supplied.length === 0
@@ -200,7 +212,7 @@ export async function startDashboard(opts: DashboardOptions = {}): Promise<Dashb
     const p = url.pathname
     const authed = auth.verify(parseCookies(req)[COOKIE])
     // Mark session cookies Secure when the request reached us over HTTPS — directly
-    // or via a TLS-terminating proxy (App Runner / ALB set x-forwarded-proto).
+    // or via a TLS-terminating proxy (which sets x-forwarded-proto).
     const secureAttr =
       url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https" ? "; Secure" : ""
 
@@ -266,7 +278,13 @@ export async function startDashboard(opts: DashboardOptions = {}): Promise<Dashb
     return html(LANDING_HTML, 404)
   }
 
-  const server = Bun.serve({ port: opts.port ?? 7325, hostname, fetch: handle })
+  return { handler: handle, password, generated }
+}
+
+export async function startDashboard(opts: DashboardOptions = {}): Promise<DashboardHandle> {
+  const hostname = opts.hostname ?? "127.0.0.1"
+  const { handler, password, generated } = createHandler(opts)
+  const server = Bun.serve({ port: opts.port ?? 7325, hostname, fetch: handler })
   const port: number = server.port ?? opts.port ?? 7325
   return {
     port,
