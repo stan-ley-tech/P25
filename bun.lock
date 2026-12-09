@@ -5,9 +5,9 @@
     "": {
       "name": "pentestcode",
       "dependencies": {
-        "@pentestcode/plugin": "workspace:*",
-        "@pentestcode/script": "workspace:*",
-        "@pentestcode/sdk": "workspace:*",
+        "@p25/plugin": "workspace:*",
+        "@p25/script": "workspace:*",
+        "@p25/sdk": "workspace:*",
         "typescript": "catalog:",
       },
       "devDependencies": {
@@ -26,7 +26,7 @@
       },
     },
     "packages/cli": {
-      "name": "@pentestcode/cli",
+      "name": "@p25/cli",
       "version": "0.2.8",
       "bin": {
         "lildax": "./bin/lildax.cjs",
@@ -35,32 +35,32 @@
         "@effect/platform-node": "catalog:",
         "@opentui/core": "catalog:",
         "@opentui/solid": "catalog:",
+        "@p25/core": "workspace:*",
+        "@p25/sdk": "workspace:*",
+        "@p25/server": "workspace:*",
+        "@p25/tui": "workspace:*",
         "@parcel/watcher": "2.5.1",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/sdk": "workspace:*",
-        "@pentestcode/server": "workspace:*",
-        "@pentestcode/tui": "workspace:*",
         "effect": "catalog:",
         "solid-js": "catalog:",
       },
       "devDependencies": {
-        "@pentestcode/script": "workspace:*",
+        "@p25/script": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",
       },
     },
     "packages/client": {
-      "name": "@pentestcode/client",
+      "name": "@p25/client",
       "dependencies": {
-        "@pentestcode/protocol": "workspace:*",
-        "@pentestcode/schema": "workspace:*",
+        "@p25/protocol": "workspace:*",
+        "@p25/schema": "workspace:*",
       },
       "devDependencies": {
         "@effect/platform-node": "catalog:",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/httpapi-codegen": "workspace:*",
-        "@pentestcode/server": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/httpapi-codegen": "workspace:*",
+        "@p25/server": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",
@@ -74,7 +74,7 @@
       ],
     },
     "packages/core": {
-      "name": "@pentestcode/core",
+      "name": "@p25/core",
       "version": "0.2.8",
       "bin": {
         "opencode": "./bin/opencode",
@@ -113,12 +113,12 @@
         "@opentelemetry/context-async-hooks": "2.6.1",
         "@opentelemetry/exporter-trace-otlp-http": "0.214.0",
         "@opentelemetry/sdk-trace-base": "2.6.1",
+        "@p25/effect-drizzle-sqlite": "workspace:*",
+        "@p25/effect-sqlite-node": "workspace:*",
+        "@p25/llm": "workspace:*",
+        "@p25/plugin": "workspace:*",
+        "@p25/schema": "workspace:*",
         "@parcel/watcher": "2.5.1",
-        "@pentestcode/effect-drizzle-sqlite": "workspace:*",
-        "@pentestcode/effect-sqlite-node": "workspace:*",
-        "@pentestcode/llm": "workspace:*",
-        "@pentestcode/plugin": "workspace:*",
-        "@pentestcode/schema": "workspace:*",
         "@silvia-odwyer/photon-node": "0.3.4",
         "ai-gateway-provider": "3.1.2",
         "bun-pty": "0.4.8",
@@ -146,6 +146,7 @@
         "zod": "catalog:",
       },
       "devDependencies": {
+        "@p25/http-recorder": "workspace:*",
         "@parcel/watcher-darwin-arm64": "2.5.1",
         "@parcel/watcher-darwin-x64": "2.5.1",
         "@parcel/watcher-linux-arm64-glibc": "2.5.1",
@@ -154,7 +155,6 @@
         "@parcel/watcher-linux-x64-musl": "2.5.1",
         "@parcel/watcher-win32-arm64": "2.5.1",
         "@parcel/watcher-win32-x64": "2.5.1",
-        "@pentestcode/http-recorder": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@types/cross-spawn": "catalog:",
@@ -168,7 +168,7 @@
       },
     },
     "packages/effect-drizzle-sqlite": {
-      "name": "@pentestcode/effect-drizzle-sqlite",
+      "name": "@p25/effect-drizzle-sqlite",
       "version": "0.2.8",
       "dependencies": {
         "drizzle-orm": "catalog:",
@@ -182,7 +182,7 @@
       },
     },
     "packages/effect-sqlite-node": {
-      "name": "@pentestcode/effect-sqlite-node",
+      "name": "@p25/effect-sqlite-node",
       "version": "0.2.8",
       "dependencies": {
         "effect": "catalog:",
@@ -194,7 +194,7 @@
       },
     },
     "packages/function": {
-      "name": "@pentestcode/function",
+      "name": "@p25/function",
       "version": "0.2.8",
       "dependencies": {
         "@octokit/auth-app": "8.0.1",
@@ -210,7 +210,7 @@
       },
     },
     "packages/http-recorder": {
-      "name": "@pentestcode/http-recorder",
+      "name": "@p25/http-recorder",
       "version": "0.2.8",
       "dependencies": {
         "@effect/platform-node": "4.0.0-beta.83",
@@ -229,7 +229,7 @@
       },
     },
     "packages/httpapi-codegen": {
-      "name": "@pentestcode/httpapi-codegen",
+      "name": "@p25/httpapi-codegen",
       "dependencies": {
         "effect": "catalog:",
         "prettier": "3.6.2",
@@ -241,10 +241,10 @@
       },
     },
     "packages/llm": {
-      "name": "@pentestcode/llm",
+      "name": "@p25/llm",
       "version": "0.2.8",
       "dependencies": {
-        "@pentestcode/schema": "workspace:*",
+        "@p25/schema": "workspace:*",
         "@smithy/eventstream-codec": "4.2.14",
         "@smithy/util-utf8": "4.2.2",
         "aws4fetch": "1.0.20",
@@ -253,17 +253,17 @@
       "devDependencies": {
         "@clack/prompts": "1.0.0-alpha.1",
         "@effect/platform-node": "catalog:",
-        "@pentestcode/http-recorder": "workspace:*",
+        "@p25/http-recorder": "workspace:*",
         "@tsconfig/bun": "catalog:",
         "@types/bun": "catalog:",
         "@typescript/native-preview": "catalog:",
       },
     },
     "packages/opencode": {
-      "name": "pentestcode",
+      "name": "p25",
       "version": "0.2.8",
       "bin": {
-        "pentestcode": "./bin/pentestcode",
+        "p25": "./bin/p25",
       },
       "dependencies": {
         "@actions/core": "1.11.1",
@@ -307,15 +307,15 @@
         "@opentui/core": "catalog:",
         "@opentui/keymap": "catalog:",
         "@opentui/solid": "catalog:",
+        "@p25/llm": "workspace:*",
+        "@p25/plugin": "workspace:*",
+        "@p25/protocol": "workspace:*",
+        "@p25/schema": "workspace:*",
+        "@p25/script": "workspace:*",
+        "@p25/sdk": "workspace:*",
+        "@p25/server": "workspace:*",
+        "@p25/tui": "workspace:*",
         "@parcel/watcher": "2.5.1",
-        "@pentestcode/llm": "workspace:*",
-        "@pentestcode/plugin": "workspace:*",
-        "@pentestcode/protocol": "workspace:*",
-        "@pentestcode/schema": "workspace:*",
-        "@pentestcode/script": "workspace:*",
-        "@pentestcode/sdk": "workspace:*",
-        "@pentestcode/server": "workspace:*",
-        "@pentestcode/tui": "workspace:*",
         "@pierre/diffs": "catalog:",
         "@silvia-odwyer/photon-node": "0.3.4",
         "@solid-primitives/event-bus": "1.1.2",
@@ -368,9 +368,9 @@
       "devDependencies": {
         "@babel/core": "7.28.4",
         "@octokit/webhooks-types": "7.6.1",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/http-recorder": "workspace:*",
-        "@pentestcode/script": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/http-recorder": "workspace:*",
+        "@p25/script": "workspace:*",
         "@standard-schema/spec": "1.0.0",
         "@tsconfig/bun": "catalog:",
         "@types/babel__core": "7.20.5",
@@ -390,11 +390,11 @@
       },
     },
     "packages/plugin": {
-      "name": "@pentestcode/plugin",
+      "name": "@p25/plugin",
       "version": "0.2.8",
       "dependencies": {
         "@ai-sdk/provider": "3.0.8",
-        "@pentestcode/sdk": "workspace:*",
+        "@p25/sdk": "workspace:*",
         "effect": "catalog:",
         "zod": "catalog:",
       },
@@ -419,9 +419,9 @@
       ],
     },
     "packages/protocol": {
-      "name": "@pentestcode/protocol",
+      "name": "@p25/protocol",
       "dependencies": {
-        "@pentestcode/schema": "workspace:*",
+        "@p25/schema": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -431,7 +431,7 @@
       },
     },
     "packages/schema": {
-      "name": "@pentestcode/schema",
+      "name": "@p25/schema",
       "dependencies": {
         "effect": "catalog:",
       },
@@ -442,7 +442,7 @@
       },
     },
     "packages/script": {
-      "name": "@pentestcode/script",
+      "name": "@p25/script",
       "dependencies": {
         "semver": "^7.6.3",
       },
@@ -452,11 +452,11 @@
       },
     },
     "packages/sdk-next": {
-      "name": "@pentestcode/sdk-next",
+      "name": "@p25/sdk-next",
       "dependencies": {
-        "@pentestcode/client": "workspace:*",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/server": "workspace:*",
+        "@p25/client": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/server": "workspace:*",
         "effect": "catalog:",
       },
       "devDependencies": {
@@ -466,7 +466,7 @@
       },
     },
     "packages/sdk/js": {
-      "name": "@pentestcode/sdk",
+      "name": "@p25/sdk",
       "version": "0.2.8",
       "dependencies": {
         "cross-spawn": "catalog:",
@@ -481,11 +481,11 @@
       },
     },
     "packages/server": {
-      "name": "@pentestcode/server",
+      "name": "@p25/server",
       "version": "0.2.8",
       "dependencies": {
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/protocol": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/protocol": "workspace:*",
         "drizzle-orm": "catalog:",
         "effect": "catalog:",
       },
@@ -496,13 +496,13 @@
       },
     },
     "packages/session-ui": {
-      "name": "@pentestcode/session-ui",
+      "name": "@p25/session-ui",
       "version": "0.2.8",
       "dependencies": {
         "@kobalte/core": "catalog:",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/sdk": "workspace:*",
-        "@pentestcode/ui": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/sdk": "workspace:*",
+        "@p25/ui": "workspace:*",
         "@pierre/diffs": "catalog:",
         "@shikijs/stream": "catalog:",
         "@shikijs/transformers": "3.9.2",
@@ -540,16 +540,16 @@
       },
     },
     "packages/tui": {
-      "name": "@pentestcode/tui",
+      "name": "@p25/tui",
       "version": "0.2.8",
       "dependencies": {
         "@opentui/core": "catalog:",
         "@opentui/keymap": "catalog:",
         "@opentui/solid": "catalog:",
-        "@pentestcode/core": "workspace:*",
-        "@pentestcode/plugin": "workspace:*",
-        "@pentestcode/sdk": "workspace:*",
-        "@pentestcode/ui": "workspace:*",
+        "@p25/core": "workspace:*",
+        "@p25/plugin": "workspace:*",
+        "@p25/sdk": "workspace:*",
+        "@p25/ui": "workspace:*",
         "clipboardy": "4.0.0",
         "diff": "catalog:",
         "effect": "catalog:",
@@ -567,7 +567,7 @@
       },
     },
     "packages/ui": {
-      "name": "@pentestcode/ui",
+      "name": "@p25/ui",
       "version": "0.2.8",
       "dependencies": {
         "@kobalte/core": "catalog:",
@@ -1295,6 +1295,44 @@
 
     "@oxlint/binding-win32-x64-msvc": ["@oxlint/binding-win32-x64-msvc@1.60.0", "", { "os": "win32", "cpu": "x64" }, "sha512-JOro4ZcfBLamJCyfURQmOQByoorgOdx3ZjAkSqnb/CyG/i+lN3KoV5LAgk5ZAW6DPq7/Cx7n23f8DuTWXTWgyQ=="],
 
+    "@p25/cli": ["@p25/cli@workspace:packages/cli"],
+
+    "@p25/client": ["@p25/client@workspace:packages/client"],
+
+    "@p25/core": ["@p25/core@workspace:packages/core"],
+
+    "@p25/effect-drizzle-sqlite": ["@p25/effect-drizzle-sqlite@workspace:packages/effect-drizzle-sqlite"],
+
+    "@p25/effect-sqlite-node": ["@p25/effect-sqlite-node@workspace:packages/effect-sqlite-node"],
+
+    "@p25/function": ["@p25/function@workspace:packages/function"],
+
+    "@p25/http-recorder": ["@p25/http-recorder@workspace:packages/http-recorder"],
+
+    "@p25/httpapi-codegen": ["@p25/httpapi-codegen@workspace:packages/httpapi-codegen"],
+
+    "@p25/llm": ["@p25/llm@workspace:packages/llm"],
+
+    "@p25/plugin": ["@p25/plugin@workspace:packages/plugin"],
+
+    "@p25/protocol": ["@p25/protocol@workspace:packages/protocol"],
+
+    "@p25/schema": ["@p25/schema@workspace:packages/schema"],
+
+    "@p25/script": ["@p25/script@workspace:packages/script"],
+
+    "@p25/sdk": ["@p25/sdk@workspace:packages/sdk/js"],
+
+    "@p25/sdk-next": ["@p25/sdk-next@workspace:packages/sdk-next"],
+
+    "@p25/server": ["@p25/server@workspace:packages/server"],
+
+    "@p25/session-ui": ["@p25/session-ui@workspace:packages/session-ui"],
+
+    "@p25/tui": ["@p25/tui@workspace:packages/tui"],
+
+    "@p25/ui": ["@p25/ui@workspace:packages/ui"],
+
     "@parcel/watcher": ["@parcel/watcher@2.5.1", "", { "dependencies": { "detect-libc": "^1.0.3", "is-glob": "^4.0.3", "micromatch": "^4.0.5", "node-addon-api": "^7.0.0" }, "optionalDependencies": { "@parcel/watcher-android-arm64": "2.5.1", "@parcel/watcher-darwin-arm64": "2.5.1", "@parcel/watcher-darwin-x64": "2.5.1", "@parcel/watcher-freebsd-x64": "2.5.1", "@parcel/watcher-linux-arm-glibc": "2.5.1", "@parcel/watcher-linux-arm-musl": "2.5.1", "@parcel/watcher-linux-arm64-glibc": "2.5.1", "@parcel/watcher-linux-arm64-musl": "2.5.1", "@parcel/watcher-linux-x64-glibc": "2.5.1", "@parcel/watcher-linux-x64-musl": "2.5.1", "@parcel/watcher-win32-arm64": "2.5.1", "@parcel/watcher-win32-ia32": "2.5.1", "@parcel/watcher-win32-x64": "2.5.1" } }, "sha512-dfUnCxiN9H4ap84DvD2ubjw+3vUNpstxa0TneY/Paat8a3R4uQZDLSvWjmznAY/DoahqTHl9V46HF/Zs3F29pg=="],
 
     "@parcel/watcher-android-arm64": ["@parcel/watcher-android-arm64@2.5.1", "", { "os": "android", "cpu": "arm64" }, "sha512-KF8+j9nNbUN8vzOFDpRMsaKBHZ/mcjEjMToVMJOhTozkDonQFFrRcfdLWn6yWKCmJKmdVxSgHiYvTCef4/qcBA=="],
@@ -1309,57 +1347,19 @@
 
     "@parcel/watcher-linux-arm-musl": ["@parcel/watcher-linux-arm-musl@2.5.1", "", { "os": "linux", "cpu": "arm" }, "sha512-6E+m/Mm1t1yhB8X412stiKFG3XykmgdIOqhjWj+VL8oHkKABfu/gjFj8DvLrYVHSBNC+/u5PeNrujiSQ1zwd1Q=="],
 
-    "@parcel/watcher-linux-arm64-glibc": ["@parcel/watcher-linux-arm64-glibc@2.5.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-LrGp+f02yU3BN9A+DGuY3v3bmnFUggAITBGriZHUREfNEzZh/GO06FF5u2kx8x+GBEUYfyTGamol4j3m9ANe8w=="],
+    "@parcel/watcher-linux-arm64-glibc": ["@parcel/watcher-linux-arm64-glibc@2.5.1", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-LrGp+f02yU3BN9A+DGuY3v3bmnFUggAITBGriZHUREfNEzZh/GO06FF5u2kx8x+GBEUYfyTGamol4j3m9ANe8w=="],
 
-    "@parcel/watcher-linux-arm64-musl": ["@parcel/watcher-linux-arm64-musl@2.5.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-cFOjABi92pMYRXS7AcQv9/M1YuKRw8SZniCDw0ssQb/noPkRzA+HBDkwmyOJYp5wXcsTrhxO0zq1U11cK9jsFg=="],
+    "@parcel/watcher-linux-arm64-musl": ["@parcel/watcher-linux-arm64-musl@2.5.1", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-cFOjABi92pMYRXS7AcQv9/M1YuKRw8SZniCDw0ssQb/noPkRzA+HBDkwmyOJYp5wXcsTrhxO0zq1U11cK9jsFg=="],
 
-    "@parcel/watcher-linux-x64-glibc": ["@parcel/watcher-linux-x64-glibc@2.5.1", "", { "os": "linux", "cpu": "x64" }, "sha512-GcESn8NZySmfwlTsIur+49yDqSny2IhPeZfXunQi48DMugKeZ7uy1FX83pO0X22sHntJ4Ub+9k34XQCX+oHt2A=="],
+    "@parcel/watcher-linux-x64-glibc": ["@parcel/watcher-linux-x64-glibc@2.5.1", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-GcESn8NZySmfwlTsIur+49yDqSny2IhPeZfXunQi48DMugKeZ7uy1FX83pO0X22sHntJ4Ub+9k34XQCX+oHt2A=="],
 
-    "@parcel/watcher-linux-x64-musl": ["@parcel/watcher-linux-x64-musl@2.5.1", "", { "os": "linux", "cpu": "x64" }, "sha512-n0E2EQbatQ3bXhcH2D1XIAANAcTZkQICBPVaxMeaCVBtOpBZpWJuf7LwyWPSBDITb7In8mqQgJ7gH8CILCURXg=="],
+    "@parcel/watcher-linux-x64-musl": ["@parcel/watcher-linux-x64-musl@2.5.1", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-n0E2EQbatQ3bXhcH2D1XIAANAcTZkQICBPVaxMeaCVBtOpBZpWJuf7LwyWPSBDITb7In8mqQgJ7gH8CILCURXg=="],
 
     "@parcel/watcher-win32-arm64": ["@parcel/watcher-win32-arm64@2.5.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-RFzklRvmc3PkjKjry3hLF9wD7ppR4AKcWNzH7kXR7GUe0Igb3Nz8fyPwtZCSquGrhU5HhUNDr/mKBqj7tqA2Vw=="],
 
     "@parcel/watcher-win32-ia32": ["@parcel/watcher-win32-ia32@2.5.1", "", { "os": "win32", "cpu": "ia32" }, "sha512-c2KkcVN+NJmuA7CGlaGD1qJh1cLfDnQsHjE89E60vUEMlqduHGCdCLJCID5geFVM0dOtA3ZiIO8BoEQmzQVfpQ=="],
 
     "@parcel/watcher-win32-x64": ["@parcel/watcher-win32-x64@2.5.1", "", { "os": "win32", "cpu": "x64" }, "sha512-9lHBdJITeNR++EvSQVUcaZoWupyHfXe1jZvGZ06O/5MflPcuPLtEphScIBL+AiCWBO46tDSHzWyD0uDmmZqsgA=="],
-
-    "@pentestcode/cli": ["@pentestcode/cli@workspace:packages/cli"],
-
-    "@pentestcode/client": ["@pentestcode/client@workspace:packages/client"],
-
-    "@pentestcode/core": ["@pentestcode/core@workspace:packages/core"],
-
-    "@pentestcode/effect-drizzle-sqlite": ["@pentestcode/effect-drizzle-sqlite@workspace:packages/effect-drizzle-sqlite"],
-
-    "@pentestcode/effect-sqlite-node": ["@pentestcode/effect-sqlite-node@workspace:packages/effect-sqlite-node"],
-
-    "@pentestcode/function": ["@pentestcode/function@workspace:packages/function"],
-
-    "@pentestcode/http-recorder": ["@pentestcode/http-recorder@workspace:packages/http-recorder"],
-
-    "@pentestcode/httpapi-codegen": ["@pentestcode/httpapi-codegen@workspace:packages/httpapi-codegen"],
-
-    "@pentestcode/llm": ["@pentestcode/llm@workspace:packages/llm"],
-
-    "@pentestcode/plugin": ["@pentestcode/plugin@workspace:packages/plugin"],
-
-    "@pentestcode/protocol": ["@pentestcode/protocol@workspace:packages/protocol"],
-
-    "@pentestcode/schema": ["@pentestcode/schema@workspace:packages/schema"],
-
-    "@pentestcode/script": ["@pentestcode/script@workspace:packages/script"],
-
-    "@pentestcode/sdk": ["@pentestcode/sdk@workspace:packages/sdk/js"],
-
-    "@pentestcode/sdk-next": ["@pentestcode/sdk-next@workspace:packages/sdk-next"],
-
-    "@pentestcode/server": ["@pentestcode/server@workspace:packages/server"],
-
-    "@pentestcode/session-ui": ["@pentestcode/session-ui@workspace:packages/session-ui"],
-
-    "@pentestcode/tui": ["@pentestcode/tui@workspace:packages/tui"],
-
-    "@pentestcode/ui": ["@pentestcode/ui@workspace:packages/ui"],
 
     "@pierre/diffs": ["@pierre/diffs@1.2.10", "", { "dependencies": { "@pierre/theme": "1.0.3", "@pierre/theming": "0.0.1", "@shikijs/transformers": "^3.0.0 || ^4.0.0", "diff": "8.0.3", "hast-util-to-html": "9.0.5", "lru_map": "0.4.1", "shiki": "^3.0.0 || ^4.0.0" }, "peerDependencies": { "react": "^18.3.1 || ^19.0.0", "react-dom": "^18.3.1 || ^19.0.0" } }, "sha512-rPeAmDWarxFVTQpaf4y6wTxjZxU44xKJKoJti2zU21P06DVd9nRHZX+xSIObLB307Qjpaesyb1x/j0z94t7vLw=="],
 
@@ -2455,6 +2455,8 @@
 
     "p-try": ["p-try@2.2.0", "", {}, "sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ=="],
 
+    "p25": ["p25@workspace:packages/opencode"],
+
     "package-json-from-dist": ["package-json-from-dist@1.0.1", "", {}, "sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw=="],
 
     "pacote": ["pacote@21.5.1", "", { "dependencies": { "@gar/promise-retry": "^1.0.0", "@npmcli/git": "^7.0.0", "@npmcli/installed-package-contents": "^4.0.0", "@npmcli/package-json": "^7.0.0", "@npmcli/promise-spawn": "^9.0.0", "@npmcli/run-script": "^10.0.0", "cacache": "^20.0.0", "fs-minipass": "^3.0.0", "minipass": "^7.0.2", "npm-package-arg": "^13.0.0", "npm-packlist": "^10.0.1", "npm-pick-manifest": "^11.0.1", "npm-registry-fetch": "^19.0.0", "proc-log": "^6.0.0", "sigstore": "^4.0.0", "ssri": "^13.0.0", "tar": "^7.4.3" }, "bin": { "pacote": "bin/index.js" } }, "sha512-KvcJ9iy3crysCsgqc4+PknH/w6jkrp8JN36mpZBPwNaDRwTfMZD37YzRazNstiZUOhuF5pno9f78n9mEJBavwg=="],
@@ -2480,8 +2482,6 @@
     "path-to-regexp": ["path-to-regexp@8.4.2", "", {}, "sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA=="],
 
     "pathe": ["pathe@2.0.3", "", {}, "sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w=="],
-
-    "pentestcode": ["pentestcode@workspace:packages/opencode"],
 
     "perfect-debounce": ["perfect-debounce@2.1.0", "", {}, "sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g=="],
 
@@ -3171,11 +3171,11 @@
 
     "openid-client/lru-cache": ["lru-cache@6.0.0", "", { "dependencies": { "yallist": "^4.0.0" } }, "sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA=="],
 
+    "p25/@ai-sdk/cerebras": ["@ai-sdk/cerebras@2.0.60", "", { "dependencies": { "@ai-sdk/openai-compatible": "2.0.54", "@ai-sdk/provider": "3.0.12", "@ai-sdk/provider-utils": "4.0.33" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-Rnok3cThg6awBwaDSyiZpgRpbV7pqxGYrA89LODCo5cuEHeP2h0AM0lLHP7zIkclAdXfOm4wldKi/S2T/DGCOw=="],
+
+    "p25/minimatch": ["minimatch@10.0.3", "", { "dependencies": { "@isaacs/brace-expansion": "^5.0.0" } }, "sha512-IPZ167aShDZZUMdRk66cyQAW3qr0WzbHkPdMYa8bzZhlHhO3jALbKdxcaak7W9FfT2rZNpQuUu4Od7ILEpXSaw=="],
+
     "parse5/entities": ["entities@6.0.1", "", {}, "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g=="],
-
-    "pentestcode/@ai-sdk/cerebras": ["@ai-sdk/cerebras@2.0.60", "", { "dependencies": { "@ai-sdk/openai-compatible": "2.0.54", "@ai-sdk/provider": "3.0.12", "@ai-sdk/provider-utils": "4.0.33" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-Rnok3cThg6awBwaDSyiZpgRpbV7pqxGYrA89LODCo5cuEHeP2h0AM0lLHP7zIkclAdXfOm4wldKi/S2T/DGCOw=="],
-
-    "pentestcode/minimatch": ["minimatch@10.0.3", "", { "dependencies": { "@isaacs/brace-expansion": "^5.0.0" } }, "sha512-IPZ167aShDZZUMdRk66cyQAW3qr0WzbHkPdMYa8bzZhlHhO3jALbKdxcaak7W9FfT2rZNpQuUu4Od7ILEpXSaw=="],
 
     "proxy-addr/ipaddr.js": ["ipaddr.js@1.9.1", "", {}, "sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g=="],
 
@@ -3377,11 +3377,11 @@
 
     "lazystream/readable-stream/string_decoder": ["string_decoder@1.1.1", "", { "dependencies": { "safe-buffer": "~5.1.0" } }, "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg=="],
 
-    "pentestcode/@ai-sdk/cerebras/@ai-sdk/openai-compatible": ["@ai-sdk/openai-compatible@2.0.54", "", { "dependencies": { "@ai-sdk/provider": "3.0.12", "@ai-sdk/provider-utils": "4.0.33" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-OyXt0zK8y2/ZIyWlbxTv2r1M7AK227S+Gl4BYOEF42q0wz1n5m4fwR8L4Fy/MQ4Ho6xje47MPsFcRdIqIyP6Rw=="],
+    "p25/@ai-sdk/cerebras/@ai-sdk/openai-compatible": ["@ai-sdk/openai-compatible@2.0.54", "", { "dependencies": { "@ai-sdk/provider": "3.0.12", "@ai-sdk/provider-utils": "4.0.33" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-OyXt0zK8y2/ZIyWlbxTv2r1M7AK227S+Gl4BYOEF42q0wz1n5m4fwR8L4Fy/MQ4Ho6xje47MPsFcRdIqIyP6Rw=="],
 
-    "pentestcode/@ai-sdk/cerebras/@ai-sdk/provider": ["@ai-sdk/provider@3.0.12", "", { "dependencies": { "json-schema": "^0.4.0" } }, "sha512-sj9DWTJ2Ze0WR9qsiOPqoqzNx3OxL6iMxHImbhvoe9qOspekbzxNDMiJ4TIGfYHYh9w4OmBjz3prvqhzTi96+Q=="],
+    "p25/@ai-sdk/cerebras/@ai-sdk/provider": ["@ai-sdk/provider@3.0.12", "", { "dependencies": { "json-schema": "^0.4.0" } }, "sha512-sj9DWTJ2Ze0WR9qsiOPqoqzNx3OxL6iMxHImbhvoe9qOspekbzxNDMiJ4TIGfYHYh9w4OmBjz3prvqhzTi96+Q=="],
 
-    "pentestcode/@ai-sdk/cerebras/@ai-sdk/provider-utils": ["@ai-sdk/provider-utils@4.0.33", "", { "dependencies": { "@ai-sdk/provider": "3.0.12", "@standard-schema/spec": "^1.1.0", "eventsource-parser": "^3.0.8" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-nJ0bAfegMAIJtrzMJtbzer1cS3nb7c7DsyU1S4nrPm7ZU0Mn6SBBZv5IGZZGTbpWTJwqKTSPeZJTXalbAxt1BA=="],
+    "p25/@ai-sdk/cerebras/@ai-sdk/provider-utils": ["@ai-sdk/provider-utils@4.0.33", "", { "dependencies": { "@ai-sdk/provider": "3.0.12", "@standard-schema/spec": "^1.1.0", "eventsource-parser": "^3.0.8" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-nJ0bAfegMAIJtrzMJtbzer1cS3nb7c7DsyU1S4nrPm7ZU0Mn6SBBZv5IGZZGTbpWTJwqKTSPeZJTXalbAxt1BA=="],
 
     "readdir-glob/minimatch/brace-expansion": ["brace-expansion@2.1.1", "", { "dependencies": { "balanced-match": "^1.0.0" } }, "sha512-WR1cURNjuvBLMZBMbqM0UoE+WAfdUcEV1ccD8PVBVOI+Z3ND4+SZbN8RsfT2bMuG1qwz5RFvPukSZm5fF2D5eA=="],
 
@@ -3437,7 +3437,7 @@
 
     "babel-plugin-module-resolver/glob/path-scurry/minipass": ["minipass@7.1.3", "", {}, "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A=="],
 
-    "pentestcode/@ai-sdk/cerebras/@ai-sdk/provider-utils/@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
+    "p25/@ai-sdk/cerebras/@ai-sdk/provider-utils/@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
     "readdir-glob/minimatch/brace-expansion/balanced-match": ["balanced-match@1.0.2", "", {}, "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw=="],
 

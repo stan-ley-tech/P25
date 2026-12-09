@@ -1,9 +1,9 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import { ScopeMatcher } from "@pentestcode/core/engagement/scope-matcher"
-import { PentestEvent } from "@pentestcode/schema/pentest-event"
+import { EngagementStore } from "@p25/core/engagement/store"
+import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
+import { PentestEvent } from "@p25/schema/pentest-event"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { FSUtil } from "@p25/core/fs-util"
 import DESCRIPTION from "./cme-parse.txt"
 import * as Tool from "./tool"
 

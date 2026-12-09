@@ -28,7 +28,7 @@ target
 
 # Local dev files
 opencode-dev
-pentestcode-dev
+p25-dev
 UPCOMING_CHANGELOG.md
 logs/
 *.bun-build

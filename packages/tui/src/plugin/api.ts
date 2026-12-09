@@ -1,4 +1,4 @@
-import type { TuiPluginApi, TuiRouteDefinition } from "@pentestcode/plugin/tui"
+import type { TuiPluginApi, TuiRouteDefinition } from "@p25/plugin/tui"
 import { createSignal } from "solid-js"
 
 type RouteEntry = {

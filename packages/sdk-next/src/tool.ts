@@ -1,2 +1,2 @@
-export { Failure, RegistrationError, make } from "@pentestcode/core/tool/tool"
-export type { AnyTool, Content, Context, Definition } from "@pentestcode/core/tool/tool"
+export { Failure, RegistrationError, make } from "@p25/core/tool/tool"
+export type { AnyTool, Content, Context, Definition } from "@p25/core/tool/tool"

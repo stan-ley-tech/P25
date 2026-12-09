@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import { ScopeMatcher } from "@pentestcode/core/engagement/scope-matcher"
+import { EngagementStore } from "@p25/core/engagement/store"
+import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
 import DESCRIPTION from "./scope-check.txt"
 import * as Tool from "./tool"
 

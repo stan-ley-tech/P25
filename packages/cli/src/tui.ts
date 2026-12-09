@@ -1,8 +1,8 @@
-import { run } from "@pentestcode/tui"
-import { TuiConfig } from "@pentestcode/tui/config"
+import { run } from "@p25/tui"
+import { TuiConfig } from "@p25/tui/config"
 import { Effect } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { Global } from "@pentestcode/core/global"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { Global } from "@p25/core/global"
 
 export function runTui(transport: { url: string; headers: RequestInit["headers"] }) {
   const config = TuiConfig.resolve({}, { terminalSuspend: false })

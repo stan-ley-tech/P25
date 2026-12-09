@@ -1,6 +1,6 @@
 import { Layer, ManagedRuntime } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { LayerNode } from "@p25/core/effect/layer-node"
 
 import { Plugin } from "@/plugin"
 import { LSP } from "@/lsp/lsp"
@@ -9,8 +9,8 @@ import { ShareNext } from "@/share/share-next"
 import { Vcs } from "@/project/vcs"
 import { Snapshot } from "@/snapshot"
 import { Config } from "@/config/config"
-import * as Observability from "@pentestcode/core/observability"
-import { memoMap } from "@pentestcode/core/effect/memo-map"
+import * as Observability from "@p25/core/observability"
+import { memoMap } from "@p25/core/effect/memo-map"
 
 export const BootstrapLayer = AppNodeBuilder.build(
   LayerNode.group([Config.node, Plugin.node, ShareNext.node, Format.node, LSP.node, Vcs.node, Snapshot.node]),

@@ -1,6 +1,6 @@
-import { createOpencodeClient } from "@pentestcode/sdk/v2"
-import type { GlobalEvent } from "@pentestcode/sdk/v2"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { createOpencodeClient } from "@p25/sdk/v2"
+import type { GlobalEvent } from "@p25/sdk/v2"
+import { Flag } from "@p25/core/flag/flag"
 import { createSimpleContext } from "./helper"
 import { batch, onCleanup, onMount } from "solid-js"
 

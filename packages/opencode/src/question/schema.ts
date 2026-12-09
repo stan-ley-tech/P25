@@ -1,4 +1,4 @@
-import { QuestionV1 } from "@pentestcode/schema/question-v1"
+import { QuestionV1 } from "@p25/schema/question-v1"
 
 export const QuestionID = QuestionV1.ID
 export type QuestionID = typeof QuestionID.Type

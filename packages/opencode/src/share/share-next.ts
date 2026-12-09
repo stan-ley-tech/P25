@@ -1,7 +1,7 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { httpClient } from "@pentestcode/core/effect/app-node-platform"
-import type * as SDK from "@pentestcode/sdk/v2"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { httpClient } from "@p25/core/effect/app-node-platform"
+import type * as SDK from "@p25/sdk/v2"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { Effect, Exit, Layer, Option, Schema, Scope, Context, Stream } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
 import { Account } from "@/account/account"
@@ -12,13 +12,13 @@ import { Provider } from "@/provider/provider"
 import { Session } from "@/session/session"
 import { MessageV2 } from "@/session/message-v2"
 import type { SessionID } from "@/session/schema"
-import { Database } from "@pentestcode/core/database/database"
+import { Database } from "@p25/core/database/database"
 import { eq } from "drizzle-orm"
 import { Config } from "@/config/config"
-import { SessionShareTable } from "@pentestcode/core/share/sql"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { ModelV2 } from "@pentestcode/core/model"
-import { EventV2 } from "@pentestcode/core/event"
+import { SessionShareTable } from "@p25/core/share/sql"
+import { ProviderV2 } from "@p25/core/provider"
+import { ModelV2 } from "@p25/core/model"
+import { EventV2 } from "@p25/core/event"
 
 const disabled = process.env["OPENCODE_DISABLE_SHARE"] === "true" || process.env["OPENCODE_DISABLE_SHARE"] === "1"
 
@@ -78,7 +78,7 @@ export interface Interface {
   readonly remove: (sessionID: SessionID) => Effect.Effect<void, unknown>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/ShareNext") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/ShareNext") {}
 
 export const use = serviceUse(Service)
 

@@ -17,7 +17,7 @@ import {
   type SetSessionModeRequest,
 } from "@agentclientprotocol/sdk"
 import { Effect } from "effect"
-import type { OpencodeClient } from "@pentestcode/sdk/v2"
+import type { OpencodeClient } from "@p25/sdk/v2"
 import * as ACPError from "./error"
 import * as ACPService from "./service"
 

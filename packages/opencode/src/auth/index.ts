@@ -1,11 +1,11 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import path from "path"
 import { Effect, Layer, Record, Result, Schema, Context } from "effect"
-import { NonNegativeInt } from "@pentestcode/core/schema"
-import { Global } from "@pentestcode/core/global"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { NonNegativeInt } from "@p25/core/schema"
+import { Global } from "@p25/core/global"
+import { FSUtil } from "@p25/core/fs-util"
 
-export const OAUTH_DUMMY_KEY = "pentestcode-oauth-dummy-key"
+export const OAUTH_DUMMY_KEY = "p25-oauth-dummy-key"
 
 const file = path.join(Global.Path.data, "auth.json")
 
@@ -47,7 +47,7 @@ export interface Interface {
   readonly remove: (key: string) => Effect.Effect<void, AuthError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Auth") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Auth") {}
 
 const layer = Layer.effect(
   Service,

@@ -1,9 +1,9 @@
-import { OpenCode } from "@pentestcode/client/effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { PermissionSaved } from "@pentestcode/core/permission/saved"
-import { ApplicationTools } from "@pentestcode/core/tool/application-tools"
-import { createEmbeddedRoutes } from "@pentestcode/server/routes"
+import { OpenCode } from "@p25/client/effect"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { PermissionSaved } from "@p25/core/permission/saved"
+import { ApplicationTools } from "@p25/core/tool/application-tools"
+import { createEmbeddedRoutes } from "@p25/server/routes"
 import { Context, Effect, Layer, Scope } from "effect"
 import { FetchHttpClient, HttpRouter, HttpServer } from "effect/unstable/http"
 
@@ -44,6 +44,6 @@ export const create = Effect.fn("OpenCode.create")(function* () {
 
 export type Interface = Effect.Success<ReturnType<typeof create>>
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/sdk-next/OpenCode") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/sdk-next/OpenCode") {}
 
 export const layer = Layer.effect(Service, create())

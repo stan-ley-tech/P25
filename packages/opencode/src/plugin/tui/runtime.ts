@@ -10,13 +10,13 @@ import {
   type TuiPluginStatus,
   type TuiSlotPlugin,
   type TuiTheme,
-} from "@pentestcode/plugin/tui"
+} from "@p25/plugin/tui"
 import path from "path"
 import { fileURLToPath } from "url"
 import { TuiConfig } from "@/config/tui"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { errorData, errorMessage } from "@pentestcode/tui/util/error"
-import { isRecord } from "@pentestcode/tui/util/record"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { errorData, errorMessage } from "@p25/tui/util/error"
+import { isRecord } from "@p25/tui/util/record"
 import { resolveHostAttentionSoundPaths } from "@/config/tui-host-attention"
 import {
   readPackageThemes,
@@ -29,20 +29,20 @@ import {
 import { PluginLoader } from "@/plugin/loader"
 import { PluginMeta } from "@/plugin/meta"
 import { installPlugin as installModulePlugin, patchPluginConfig, readPluginManifest } from "@/plugin/install"
-import { hasTheme, upsertTheme } from "@pentestcode/tui/context/theme"
-import { Global } from "@pentestcode/core/global"
+import { hasTheme, upsertTheme } from "@p25/tui/context/theme"
+import { Global } from "@p25/core/global"
 import { Filesystem } from "@/util/filesystem"
 import { Process } from "@/util/process"
-import { Flock } from "@pentestcode/core/util/flock"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { Flock } from "@p25/core/util/flock"
+import { Flag } from "@p25/core/flag/flag"
 import { internalTuiPlugins, type InternalTuiPlugin } from "./internal"
-import type { HostPluginApi, HostSlots } from "@pentestcode/tui/plugin/slots"
+import type { HostPluginApi, HostSlots } from "@p25/tui/plugin/slots"
 import { ConfigPlugin } from "@/config/plugin"
-import { ConfigPluginV1 } from "@pentestcode/core/v1/config/plugin"
-import { createCommandShim } from "@pentestcode/tui/plugin/command-shim"
+import { ConfigPluginV1 } from "@p25/core/v1/config/plugin"
+import { createCommandShim } from "@p25/tui/plugin/command-shim"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { Effect } from "effect"
-import { createPluginRuntime, type PluginRuntime, type TuiPluginHost } from "@pentestcode/tui/plugin/runtime"
+import { createPluginRuntime, type PluginRuntime, type TuiPluginHost } from "@p25/tui/plugin/runtime"
 
 ensureRuntimePluginSupport({ additional: keymapRuntimeModules })
 
@@ -253,9 +253,9 @@ function createThemeInstaller(
     const name = path.basename(src, path.extname(src))
     const source_dir = path.dirname(meta.source)
     const local_dir =
-      path.basename(source_dir) === ".pentestcode"
+      path.basename(source_dir) === ".p25"
         ? path.join(source_dir, "themes")
-        : path.join(source_dir, ".pentestcode", "themes")
+        : path.join(source_dir, ".p25", "themes")
     const dest_dir = meta.scope === "local" ? local_dir : path.join(Global.Path.config, "themes")
     const dest = path.join(dest_dir, `${name}.json`)
     const stat = await Filesystem.statAsync(src)
@@ -814,7 +814,7 @@ function defaultPluginOrigin(state: RuntimeState, spec: string): ConfigPlugin.Or
   return {
     spec,
     scope: "local",
-    source: state.api.state.path.config || path.join(state.directory, ".pentestcode", "tui.json"),
+    source: state.api.state.path.config || path.join(state.directory, ".p25", "tui.json"),
   }
 }
 

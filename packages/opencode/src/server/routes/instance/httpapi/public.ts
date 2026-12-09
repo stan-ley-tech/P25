@@ -75,7 +75,7 @@ const QueryParameterSchemas: Record<string, OpenApiSchema> = {
 
 const LegacyComponentDescriptions: Record<string, string> = {
   LogLevel: "Log level",
-  ServerConfig: "Server configuration for pentestcode serve and web commands",
+  ServerConfig: "Server configuration for p25 serve and web commands",
   LayoutConfig: "@deprecated Always uses stretch layout.",
 }
 
@@ -529,9 +529,9 @@ function normalizeParameter(param: OpenApiParameter, route: string) {
 
 export const PublicApi = OpenCodeHttpApi.annotateMerge(
   OpenApi.annotations({
-    title: "pentestcode",
+    title: "p25",
     version: "1.0.0",
-    description: "pentestcode api",
+    description: "p25 api",
     transform: matchLegacyOpenApi,
   }),
 )

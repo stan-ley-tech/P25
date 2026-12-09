@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import { EngagementSchema } from "@pentestcode/core/engagement/schema"
+import { EngagementStore } from "@p25/core/engagement/store"
+import { EngagementSchema } from "@p25/core/engagement/schema"
 import DESCRIPTION from "./attack-path-suggest.txt"
 import * as Tool from "./tool"
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { EventV2 } from "@pentestcode/core/event"
-import { Location } from "@pentestcode/core/location"
+import { EventV2 } from "@p25/core/event"
+import { Location } from "@p25/core/location"
 import { Context, Schema } from "effect"
 import { HttpApiApp } from "../../src/server/routes/instance/httpapi/server"
 import { resetDatabase } from "../fixture/db"

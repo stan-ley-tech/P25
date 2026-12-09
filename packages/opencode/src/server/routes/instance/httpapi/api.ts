@@ -1,10 +1,10 @@
 import { Schema } from "effect"
 import { HttpApi } from "effect/unstable/httpapi"
-import { EventV2 } from "@pentestcode/core/event"
+import { EventV2 } from "@p25/core/event"
 import { EventManifest } from "@/event-manifest"
-import { Credential } from "@pentestcode/core/credential"
-import { Integration } from "@pentestcode/core/integration"
-import { SkillV2 } from "@pentestcode/core/skill"
+import { Credential } from "@p25/core/credential"
+import { Integration } from "@p25/core/integration"
+import { SkillV2 } from "@p25/core/skill"
 import { InstanceDisposed } from "@/server/event"
 import { Question } from "@/question"
 import { ConfigApi } from "./groups/config"
@@ -25,9 +25,9 @@ import { SessionApi } from "./groups/session"
 import { SyncApi } from "./groups/sync"
 import { TuiApi } from "./groups/tui"
 import { WorkspaceApi } from "./groups/workspace"
-import { makeApi } from "@pentestcode/protocol/api"
-import { LocationMiddleware } from "@pentestcode/server/location"
-import { SessionLocationMiddleware } from "@pentestcode/server/middleware/session-location"
+import { makeApi } from "@p25/protocol/api"
+import { LocationMiddleware } from "@p25/server/location"
+import { SessionLocationMiddleware } from "@p25/server/middleware/session-location"
 import { GlobalApi } from "./groups/global"
 import { Authorization } from "./middleware/authorization"
 import { SchemaErrorMiddleware } from "./middleware/schema-error"
@@ -51,14 +51,14 @@ export const ServerApi = makeApi({
   sessionLocationMiddleware: SessionLocationMiddleware,
 })
 
-export const RootHttpApi = HttpApi.make("pentestcode-root")
+export const RootHttpApi = HttpApi.make("p25-root")
   .addHttpApi(ControlApi)
   .addHttpApi(ControlPlaneApi)
   .addHttpApi(GlobalApi)
   .middleware(SchemaErrorMiddleware)
   .middleware(Authorization)
 
-export const InstanceHttpApi = HttpApi.make("pentestcode-instance")
+export const InstanceHttpApi = HttpApi.make("p25-instance")
   .addHttpApi(ConfigApi)
   .addHttpApi(ExperimentalApi)
   .addHttpApi(FileApi)
@@ -76,7 +76,7 @@ export const InstanceHttpApi = HttpApi.make("pentestcode-instance")
   .addHttpApi(WorkspaceApi)
   .middleware(SchemaErrorMiddleware)
 
-export const OpenCodeHttpApi = HttpApi.make("pentestcode")
+export const OpenCodeHttpApi = HttpApi.make("p25")
   .addHttpApi(RootHttpApi)
   .addHttpApi(EventApi)
   .addHttpApi(InstanceHttpApi)

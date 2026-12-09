@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { formatAssistantHeader, formatMessage, formatPart, formatTranscript } from "../../src/util/transcript"
-import type { AssistantMessage, Part, Provider, UserMessage } from "@pentestcode/sdk/v2"
+import type { AssistantMessage, Part, Provider, UserMessage } from "@p25/sdk/v2"
 
 const providers: Provider[] = [
   {

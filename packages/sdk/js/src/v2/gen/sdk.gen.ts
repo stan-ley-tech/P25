@@ -556,7 +556,7 @@ export class App extends HeyApiClient {
   /**
    * List agents
    *
-   * Get a list of all available AI agents in the PentestCode system.
+   * Get a list of all available AI agents in the P25 system.
    */
   public agents<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -586,7 +586,7 @@ export class App extends HeyApiClient {
   /**
    * List skills
    *
-   * Get a list of all available skills in the PentestCode system.
+   * Get a list of all available skills in the P25 system.
    */
   public skills<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -661,7 +661,7 @@ export class Capabilities extends HeyApiClient {
   /**
    * Get experimental capabilities
    *
-   * Get experimental features enabled on the PentestCode server.
+   * Get experimental features enabled on the P25 server.
    */
   public get<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -765,7 +765,7 @@ export class Console extends HeyApiClient {
   /**
    * Switch active Console org
    *
-   * Persist a new active Console account/org selection for the current local PentestCode state.
+   * Persist a new active Console account/org selection for the current local P25 state.
    */
   public switchOrg<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -806,7 +806,7 @@ export class Session extends HeyApiClient {
   /**
    * List sessions
    *
-   * Get a list of all PentestCode sessions across projects, sorted by most recently updated. Archived sessions are excluded by default.
+   * Get a list of all P25 sessions across projects, sorted by most recently updated. Archived sessions are excluded by default.
    */
   public list<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1281,7 +1281,7 @@ export class Config extends HeyApiClient {
   /**
    * Get global configuration
    *
-   * Retrieve the current global PentestCode configuration settings and preferences.
+   * Retrieve the current global P25 configuration settings and preferences.
    */
   public get<ThrowOnError extends boolean = false>(options?: Options<never, ThrowOnError>) {
     return (options?.client ?? this.client).get<GlobalConfigGetResponses, GlobalConfigGetErrors, ThrowOnError>({
@@ -1293,7 +1293,7 @@ export class Config extends HeyApiClient {
   /**
    * Update global configuration
    *
-   * Update global PentestCode configuration settings and preferences.
+   * Update global P25 configuration settings and preferences.
    */
   public update<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1319,7 +1319,7 @@ export class Global extends HeyApiClient {
   /**
    * Get health
    *
-   * Get health information about the PentestCode server.
+   * Get health information about the P25 server.
    */
   public health<ThrowOnError extends boolean = false>(options?: Options<never, ThrowOnError>) {
     return (options?.client ?? this.client).get<GlobalHealthResponses, GlobalHealthErrors, ThrowOnError>({
@@ -1331,7 +1331,7 @@ export class Global extends HeyApiClient {
   /**
    * Get global events
    *
-   * Subscribe to global events from the PentestCode system using server-sent events.
+   * Subscribe to global events from the P25 system using server-sent events.
    */
   public event<ThrowOnError extends boolean = false>(options?: Options<never, ThrowOnError>) {
     return (options?.client ?? this.client).sse.get<GlobalEventResponses, GlobalEventErrors, ThrowOnError>({
@@ -1343,7 +1343,7 @@ export class Global extends HeyApiClient {
   /**
    * Dispose instance
    *
-   * Clean up and dispose all PentestCode instances, releasing all resources.
+   * Clean up and dispose all P25 instances, releasing all resources.
    */
   public dispose<ThrowOnError extends boolean = false>(options?: Options<never, ThrowOnError>) {
     return (options?.client ?? this.client).post<GlobalDisposeResponses, GlobalDisposeErrors, ThrowOnError>({
@@ -1353,9 +1353,9 @@ export class Global extends HeyApiClient {
   }
 
   /**
-   * Upgrade pentestcode
+   * Upgrade p25
    *
-   * Upgrade pentestcode to the specified version or latest if not specified.
+   * Upgrade p25 to the specified version or latest if not specified.
    */
   public upgrade<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1418,7 +1418,7 @@ export class Config2 extends HeyApiClient {
   /**
    * Get configuration
    *
-   * Retrieve the current PentestCode configuration settings and preferences.
+   * Retrieve the current P25 configuration settings and preferences.
    */
   public get<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1448,7 +1448,7 @@ export class Config2 extends HeyApiClient {
   /**
    * Update configuration
    *
-   * Update PentestCode configuration settings and preferences.
+   * Update P25 configuration settings and preferences.
    */
   public update<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1926,7 +1926,7 @@ export class Instance extends HeyApiClient {
   /**
    * Dispose instance
    *
-   * Clean up and dispose the current PentestCode instance, releasing all resources.
+   * Clean up and dispose the current P25 instance, releasing all resources.
    */
   public dispose<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -1958,7 +1958,7 @@ export class Path extends HeyApiClient {
   /**
    * Get paths
    *
-   * Retrieve the current working directory and related path information for the PentestCode instance.
+   * Retrieve the current working directory and related path information for the P25 instance.
    */
   public get<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -2160,7 +2160,7 @@ export class Command extends HeyApiClient {
   /**
    * List commands
    *
-   * Get a list of all available commands in the PentestCode system.
+   * Get a list of all available commands in the P25 system.
    */
   public list<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -2531,7 +2531,7 @@ export class Project extends HeyApiClient {
   /**
    * List all projects
    *
-   * Get a list of projects that have been opened with PentestCode.
+   * Get a list of projects that have been opened with P25.
    */
   public list<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -2561,7 +2561,7 @@ export class Project extends HeyApiClient {
   /**
    * Get current project
    *
-   * Retrieve the currently active project that PentestCode is working with.
+   * Retrieve the currently active project that P25 is working with.
    */
   public current<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -2728,7 +2728,7 @@ export class Pty extends HeyApiClient {
   /**
    * List PTY sessions
    *
-   * Get a list of all active pseudo-terminal (PTY) sessions managed by PentestCode.
+   * Get a list of all active pseudo-terminal (PTY) sessions managed by P25.
    */
   public list<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -3363,7 +3363,7 @@ export class Session2 extends HeyApiClient {
   /**
    * List sessions
    *
-   * Get a list of all PentestCode sessions, sorted by most recently updated.
+   * Get a list of all P25 sessions, sorted by most recently updated.
    */
   public list<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -3405,7 +3405,7 @@ export class Session2 extends HeyApiClient {
   /**
    * Create session
    *
-   * Create a new PentestCode session for interacting with AI assistants and managing conversations.
+   * Create a new P25 session for interacting with AI assistants and managing conversations.
    */
   public create<ThrowOnError extends boolean = false>(
     parameters?: {
@@ -3522,7 +3522,7 @@ export class Session2 extends HeyApiClient {
   /**
    * Get session
    *
-   * Retrieve detailed information about a specific PentestCode session.
+   * Retrieve detailed information about a specific P25 session.
    */
   public get<ThrowOnError extends boolean = false>(
     parameters: {

@@ -35,7 +35,7 @@ export interface Interface {
   readonly load: (agent: AgentV2.Selection) => Effect.Effect<SystemContext.SystemContext>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/SkillGuidance") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/SkillGuidance") {}
 
 const layer = Layer.effect(
   Service,

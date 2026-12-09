@@ -59,14 +59,14 @@ For each tool used (from changelog and evidence chains):
 
 ## Step 3: Generate Learned Skills
 For each genuinely novel/reusable technique chain:
-1. Write a SKILL.md file to `~/.pentestcode/skills/user/learned/<name>/SKILL.md`
+1. Write a SKILL.md file to `~/.p25/skills/user/learned/<name>/SKILL.md`
 2. Use proper frontmatter:
    ```yaml
    ---
    name: learned-<technique-chain-name>
    description: <one-line description>
    tags: [<relevant phase tags>]
-   author: pentestcode-reflector
+   author: p25-reflector
    ---
    ```
 3. Include in the body:

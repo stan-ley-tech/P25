@@ -1,16 +1,16 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { httpClient } from "@pentestcode/core/effect/app-node-platform"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { httpClient } from "@p25/core/effect/app-node-platform"
 import path from "path"
-import { SessionV1 } from "@pentestcode/core/v1/session"
+import { SessionV1 } from "@p25/core/v1/session"
 import { Effect, Layer, Context } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/unstable/http"
 import { Config } from "@/config/config"
 import { InstanceState } from "@/effect/instance-state"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import { Flag } from "@pentestcode/core/flag/flag"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { Flag } from "@p25/core/flag/flag"
+import { FSUtil } from "@p25/core/fs-util"
 import { withTransientReadRetry } from "@/util/effect-http-client"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import type { MessageV2 } from "./message-v2"
 import type { MessageID } from "./schema"
 
@@ -43,7 +43,7 @@ export interface Interface {
   ) => Effect.Effect<{ filepath: string; content: string }[], FSUtil.Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Instruction") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Instruction") {}
 
 const layer: Layer.Layer<
   Service,

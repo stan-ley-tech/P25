@@ -1,5 +1,5 @@
 import { expect } from "bun:test"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { Effect } from "effect"
 import { Config } from "@/config/config"
 import { Agent as AgentSvc } from "../../src/agent/agent"

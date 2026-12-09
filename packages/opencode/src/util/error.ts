@@ -1,1 +1,1 @@
-export * from "@pentestcode/tui/util/error"
+export * from "@p25/tui/util/error"

@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@pentestcode/sdk/v2"
-import type { TuiPlugin, TuiPluginApi } from "@pentestcode/plugin/tui"
+import type { AssistantMessage } from "@p25/sdk/v2"
+import type { TuiPlugin, TuiPluginApi } from "@p25/plugin/tui"
 import type { BuiltinTuiPlugin } from "../builtins"
 import { createMemo } from "solid-js"
 

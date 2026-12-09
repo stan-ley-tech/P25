@@ -1,5 +1,5 @@
-import type { WorkspaceV2 } from "@pentestcode/core/workspace"
-import { Flag } from "@pentestcode/core/flag/flag"
+import type { WorkspaceV2 } from "@p25/core/workspace"
+import { Flag } from "@p25/core/flag/flag"
 import { Effect, Scope } from "effect"
 
 /**

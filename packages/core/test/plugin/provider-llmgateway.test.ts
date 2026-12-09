@@ -1,12 +1,12 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@pentestcode/core/catalog"
-import { Integration } from "@pentestcode/core/integration"
-import { PluginV2 } from "@pentestcode/core/plugin"
-import { PluginHost } from "@pentestcode/core/plugin/host"
-import { ProviderPlugins } from "@pentestcode/core/plugin/provider"
-import { LLMGatewayPlugin } from "@pentestcode/core/plugin/provider/llmgateway"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { Catalog } from "@p25/core/catalog"
+import { Integration } from "@p25/core/integration"
+import { PluginV2 } from "@p25/core/plugin"
+import { PluginHost } from "@p25/core/plugin/host"
+import { ProviderPlugins } from "@p25/core/plugin/provider"
+import { LLMGatewayPlugin } from "@p25/core/plugin/provider/llmgateway"
+import { ProviderV2 } from "@p25/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -46,9 +46,9 @@ describe("LLMGatewayPlugin", () => {
       yield* addPlugin()
       expect((yield* catalog.provider.get(ProviderV2.ID.make("llmgateway")))?.request.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-        "X-Title": "pentestcode",
-        "X-Source": "pentestcode",
+        "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+        "X-Title": "p25",
+        "X-Source": "p25",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter))?.request.headers).toEqual({})
     }),

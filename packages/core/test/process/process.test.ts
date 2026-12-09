@@ -5,8 +5,8 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { Effect, Exit, Fiber, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { AppProcess } from "@pentestcode/core/process"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { AppProcess } from "@p25/core/process"
 import { testEffect } from "../lib/effect"
 
 const it = testEffect(LayerNode.compile(AppProcess.node))

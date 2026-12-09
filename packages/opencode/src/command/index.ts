@@ -1,4 +1,4 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import path from "path"
 import { InstanceState } from "@/effect/instance-state"
 import { EffectBridge } from "@/effect/bridge"
@@ -21,7 +21,7 @@ import PROMPT_OBJECTIVES from "./template/pentest-objectives.txt"
 import PROMPT_PAUSE from "./template/pentest-pause.txt"
 import PROMPT_GOAL from "./template/pentest-goal.txt"
 import PROMPT_REFLECT from "./template/pentest-reflect.txt"
-import { LegacyEvent } from "@pentestcode/schema/legacy-event"
+import { LegacyEvent } from "@p25/schema/legacy-event"
 
 type State = {
   commands: Record<string, Info>
@@ -77,7 +77,7 @@ export interface Interface {
   readonly list: () => Effect.Effect<Info[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Command") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Command") {}
 
 const layer = Layer.effect(
   Service,

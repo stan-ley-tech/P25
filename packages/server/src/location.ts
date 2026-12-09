@@ -1,7 +1,7 @@
-import { Location } from "@pentestcode/core/location"
-import { LocationServiceMap } from "@pentestcode/core/location-services"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { WorkspaceV2 } from "@pentestcode/core/workspace"
+import { Location } from "@p25/core/location"
+import { LocationServiceMap } from "@p25/core/location-services"
+import { AbsolutePath } from "@p25/core/schema"
+import { WorkspaceV2 } from "@p25/core/workspace"
 import { Effect, Layer } from "effect"
 import { HttpServerRequest } from "effect/unstable/http"
 import { HttpApiMiddleware } from "effect/unstable/httpapi"
@@ -9,7 +9,7 @@ import { HttpApiMiddleware } from "effect/unstable/httpapi"
 export type LocationServices = Layer.Success<ReturnType<(typeof LocationServiceMap.Service)["get"]>>
 
 export class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware, { provides: LocationServices }>()(
-  "@pentestcode/HttpApiLocation",
+  "@p25/HttpApiLocation",
 ) {}
 
 export function response<A, E, R>(data: Effect.Effect<A, E, R>) {
@@ -28,8 +28,8 @@ export function response<A, E, R>(data: Effect.Effect<A, E, R>) {
 
 function ref(request: HttpServerRequest.HttpServerRequest): Location.Ref {
   const query = new URL(request.url, "http://localhost").searchParams
-  const workspaceID = query.get("location[workspace]") || request.headers["x-pentestcode-workspace"]
-  const dirHeader = request.headers["x-pentestcode-directory"] || request.headers["x-opencode-directory"]
+  const workspaceID = query.get("location[workspace]") || request.headers["x-p25-workspace"]
+  const dirHeader = request.headers["x-p25-directory"] || request.headers["x-opencode-directory"]
   const directory = query.get("location[directory]") || (dirHeader ? decode(dirHeader) : process.cwd())
   return Location.Ref.make({
     directory: AbsolutePath.make(directory),

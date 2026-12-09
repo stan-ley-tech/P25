@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import { ModelV2 } from "@pentestcode/core/model"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { ModelV2 } from "@p25/core/model"
+import { ProviderV2 } from "@p25/core/provider"
 
 const decode = Schema.decodeUnknownSync(ModelV2.Ref)
 

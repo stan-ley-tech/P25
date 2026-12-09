@@ -1,5 +1,5 @@
 {
-  "name": "@pentestcode/function",
+  "name": "@p25/function",
   "version": "0.2.8",
   "$schema": "https://json.schemastore.org/package.json",
   "private": true,

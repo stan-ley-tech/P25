@@ -1,10 +1,10 @@
-import { Location } from "@pentestcode/core/location"
-import { ProjectCopy } from "@pentestcode/core/project/copy"
-import { Git } from "@pentestcode/core/git"
+import { Location } from "@p25/core/location"
+import { ProjectCopy } from "@p25/core/project/copy"
+import { Git } from "@p25/core/git"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
 import { Api } from "../api"
-import { ProjectCopyError } from "@pentestcode/protocol/groups/project-copy"
+import { ProjectCopyError } from "@p25/protocol/groups/project-copy"
 
 export const ProjectCopyHandler = HttpApiBuilder.group(Api, "server.projectCopy", (handlers) =>
   Effect.succeed(

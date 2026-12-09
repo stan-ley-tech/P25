@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import { EngagementSchema } from "@pentestcode/core/engagement/schema"
+import { EngagementSchema } from "@p25/core/engagement/schema"
 
 function baseState(): EngagementSchema.State {
   return {

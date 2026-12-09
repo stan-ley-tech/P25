@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import { PentestEvent } from "@pentestcode/schema/pentest-event"
+import { EngagementStore } from "@p25/core/engagement/store"
+import { PentestEvent } from "@p25/schema/pentest-event"
 import { EventV2Bridge } from "@/event-v2-bridge"
 import DESCRIPTION from "./xss-detect.txt"
 import * as Tool from "./tool"

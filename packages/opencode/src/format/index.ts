@@ -1,8 +1,8 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { Effect, Layer, Context, Schema } from "effect"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { ChildProcess } from "effect/unstable/process"
-import { AppProcess } from "@pentestcode/core/process"
+import { AppProcess } from "@p25/core/process"
 import { InstanceState } from "@/effect/instance-state"
 import path from "path"
 import { mergeDeep } from "remeda"
@@ -24,7 +24,7 @@ export interface Interface {
   readonly file: (filepath: string) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Format") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Format") {}
 
 export const use = serviceUse(Service)
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/server",
+  "name": "@p25/server",
   "version": "0.2.8",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@pentestcode/core": "workspace:*",
-    "@pentestcode/protocol": "workspace:*",
+    "@p25/core": "workspace:*",
+    "@p25/protocol": "workspace:*",
     "drizzle-orm": "catalog:",
     "effect": "catalog:"
   },

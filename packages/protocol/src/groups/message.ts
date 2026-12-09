@@ -1,5 +1,5 @@
-import { Session } from "@pentestcode/schema/session"
-import { SessionMessage } from "@pentestcode/schema/session-message"
+import { Session } from "@p25/schema/session"
+import { SessionMessage } from "@p25/schema/session-message"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 import { InvalidCursorError, SessionNotFoundError, UnknownError } from "../errors"

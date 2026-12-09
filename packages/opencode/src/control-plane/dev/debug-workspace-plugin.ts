@@ -1,9 +1,9 @@
-import type { Plugin } from "@pentestcode/plugin"
+import type { Plugin } from "@p25/plugin"
 import { rename, writeFile } from "node:fs/promises"
 import { randomInt } from "node:crypto"
 import { setTimeout as sleep } from "node:timers/promises"
 
-const DEV_DATA_FILE = "/tmp/pentestcode-workspace-dev-data.json"
+const DEV_DATA_FILE = "/tmp/p25-workspace-dev-data.json"
 const DEV_DATA_TEMP_FILE = `${DEV_DATA_FILE}.tmp`
 
 async function waitForHealth(port: number) {

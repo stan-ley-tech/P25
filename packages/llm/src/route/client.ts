@@ -162,7 +162,7 @@ export interface GenerateMethod {
   (request: LLMRequest): Effect.Effect<LLMResponse, LLMError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/LLMClient") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/LLMClient") {}
 
 const resolveRequestOptions = (request: LLMRequest) => {
   const routeDefaults = request.model.route.defaults

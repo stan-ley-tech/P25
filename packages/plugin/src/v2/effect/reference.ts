@@ -1,4 +1,4 @@
-import type { ReferenceGitSource, ReferenceLocalSource } from "@pentestcode/sdk/v2/types"
+import type { ReferenceGitSource, ReferenceLocalSource } from "@p25/sdk/v2/types"
 import type { Hooks } from "./registration.js"
 
 export interface ReferenceDraft {

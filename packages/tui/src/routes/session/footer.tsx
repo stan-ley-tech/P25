@@ -17,7 +17,7 @@ interface EngagementStatus {
   creds: number
 }
 
-const ENGAGEMENTS_DIR = join(homedir(), ".pentestcode", "engagements")
+const ENGAGEMENTS_DIR = join(homedir(), ".p25", "engagements")
 
 function readEngagementStatus(): EngagementStatus | undefined {
   try {

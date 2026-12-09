@@ -1,12 +1,12 @@
 import { cmd } from "./cmd"
 import { UI } from "@/cli/ui"
-import { errorMessage } from "@pentestcode/tui/util/error"
+import { errorMessage } from "@p25/tui/util/error"
 import { validateSession } from "../tui/validate-session"
 import { ServerAuth } from "@/server/auth"
 
 export const AttachCommand = cmd({
   command: "attach <url>",
-  describe: "attach to a running pentestcode server",
+  describe: "attach to a running p25 server",
   builder: (yargs) =>
     yargs
       .positional("url", {
@@ -40,7 +40,7 @@ export const AttachCommand = cmd({
       .option("username", {
         alias: ["u"],
         type: "string",
-        describe: "basic auth username (defaults to OPENCODE_SERVER_USERNAME or 'pentestcode')",
+        describe: "basic auth username (defaults to OPENCODE_SERVER_USERNAME or 'p25')",
       })
       .option("mini", {
         type: "boolean",

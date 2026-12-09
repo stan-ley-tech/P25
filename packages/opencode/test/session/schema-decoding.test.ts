@@ -8,8 +8,8 @@ import { SessionStatus } from "../../src/session/status"
 import { SessionSummary } from "../../src/session/summary"
 import { Todo } from "../../src/session/todo"
 import { SessionID, MessageID, PartID } from "../../src/session/schema"
-import { ProjectV2 } from "@pentestcode/core/project"
-import { WorkspaceV2 } from "@pentestcode/core/workspace"
+import { ProjectV2 } from "@p25/core/project"
+import { WorkspaceV2 } from "@p25/core/workspace"
 
 // Covers the session-domain Effect Schema migration. For each migrated
 // schema we assert:

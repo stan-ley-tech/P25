@@ -1,5 +1,5 @@
 import { rm } from "fs/promises"
-import { Database } from "@pentestcode/core/database/database"
+import { Database } from "@p25/core/database/database"
 import { disposeAllInstances } from "./fixture"
 
 export async function resetDatabase() {

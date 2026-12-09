@@ -1,4 +1,4 @@
-import type { FileSystemEntry } from "@pentestcode/sdk/v2/types"
+import type { FileSystemEntry } from "@p25/sdk/v2/types"
 import type { Effect } from "effect"
 
 export interface FileSystem {

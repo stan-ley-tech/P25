@@ -1,11 +1,11 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { makeGlobalNode, Node } from "@pentestcode/core/effect/app-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { makeGlobalNode, Node } from "@p25/core/effect/app-node"
 import { GlobalBus } from "@/bus/global"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { WorkspaceContext } from "@/control-plane/workspace-context"
 import { InstanceRef } from "@/effect/instance-ref"
 import { disposeInstance as runDisposers } from "@/effect/instance-registry"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { FSUtil } from "@p25/core/fs-util"
 import { Context, Deferred, Duration, Effect, Exit, Layer, Scope } from "effect"
 import { type InstanceContext } from "./instance-context"
 import { InstanceBootstrap } from "./bootstrap-service"
@@ -26,7 +26,7 @@ export interface Interface {
   readonly provide: <A, E, R>(input: LoadInput, effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/InstanceStore") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/InstanceStore") {}
 
 export const use = serviceUse(Service)
 

@@ -1644,7 +1644,7 @@ export type GlobalEvent = {
 export type LogLevel = "DEBUG" | "INFO" | "WARN" | "ERROR"
 
 /**
- * Server configuration for pentestcode serve and web commands
+ * Server configuration for p25 serve and web commands
  */
 export type ServerConfig = {
   port?: number
@@ -8370,7 +8370,7 @@ export type AppSkillsResponses = {
     tags?: Array<string>
     dependencies?: Array<string>
     requires?: {
-      pentestcode?: string
+      p25?: string
     }
     license?: string
   }>

@@ -1,8 +1,8 @@
 import { spyOn } from "bun:test"
 import path from "path"
-import { resolve, type Info, type Resolved } from "@pentestcode/tui/config"
+import { resolve, type Info, type Resolved } from "@p25/tui/config"
 import { TuiConfig } from "../../src/config/tui"
-import { TuiKeybind } from "@pentestcode/tui/config/keybind"
+import { TuiKeybind } from "@p25/tui/config/keybind"
 
 type PluginSpec = string | [string, Record<string, unknown>]
 type PluginOrigin = {

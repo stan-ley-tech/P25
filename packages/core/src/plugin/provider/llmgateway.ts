@@ -15,9 +15,9 @@ export const LLMGatewayPlugin = define({
           if (item.provider.api.url !== "https://api.llmgateway.io/v1") continue
           if (!(yield* integrations.get(Integration.ID.make(item.provider.id)))) continue
           evt.provider.update(item.provider.id, (provider) => {
-            provider.request.headers["HTTP-Referer"] = "https://github.com/s0ld13rr/pentestcode"
-            provider.request.headers["X-Title"] = "pentestcode"
-            provider.request.headers["X-Source"] = "pentestcode"
+            provider.request.headers["HTTP-Referer"] = "https://github.com/stan-ley-tech/P25"
+            provider.request.headers["X-Title"] = "p25"
+            provider.request.headers["X-Source"] = "p25"
           })
         }
       }),

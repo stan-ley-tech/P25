@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/tui",
+  "name": "@p25/tui",
   "version": "0.2.8",
   "private": true,
   "type": "module",
@@ -48,10 +48,10 @@
     "./component/register-spinner": "./src/component/register-spinner.ts"
   },
   "dependencies": {
-    "@pentestcode/core": "workspace:*",
-    "@pentestcode/plugin": "workspace:*",
-    "@pentestcode/sdk": "workspace:*",
-    "@pentestcode/ui": "workspace:*",
+    "@p25/core": "workspace:*",
+    "@p25/plugin": "workspace:*",
+    "@p25/sdk": "workspace:*",
+    "@p25/ui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/keymap": "catalog:",
     "@opentui/solid": "catalog:",

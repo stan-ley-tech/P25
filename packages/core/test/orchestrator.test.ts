@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { Orchestrator } from "@pentestcode/core/engagement/orchestrator"
-import { TaskGraph } from "@pentestcode/core/engagement/task-graph"
-import type { ResolvedVector } from "@pentestcode/core/engagement/schema"
+import { Orchestrator } from "@p25/core/engagement/orchestrator"
+import { TaskGraph } from "@p25/core/engagement/task-graph"
+import type { ResolvedVector } from "@p25/core/engagement/schema"
 
 function node(patch: Partial<TaskGraph.TaskNode> & { id: string }): TaskGraph.TaskNode {
   return {

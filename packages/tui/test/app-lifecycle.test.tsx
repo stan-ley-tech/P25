@@ -1,9 +1,9 @@
 import { expect, mock, test } from "bun:test"
-import type { TuiPluginApi } from "@pentestcode/plugin/tui"
+import type { TuiPluginApi } from "@p25/plugin/tui"
 import { createTestRenderer } from "@opentui/core/testing"
 import { Effect } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { Global } from "@pentestcode/core/global"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { Global } from "@p25/core/global"
 import { createTuiResolvedConfig } from "./fixture/tui-runtime"
 import { createEventSource, createFetch, directory, json } from "./fixture/tui-sdk"
 

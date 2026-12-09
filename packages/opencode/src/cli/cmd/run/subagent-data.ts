@@ -1,4 +1,4 @@
-import type { Event, Message, Part, PermissionRequest, QuestionRequest, ToolPart } from "@pentestcode/sdk/v2"
+import type { Event, Message, Part, PermissionRequest, QuestionRequest, ToolPart } from "@p25/sdk/v2"
 import * as Locale from "@/util/locale"
 import {
   bootstrapSessionData,

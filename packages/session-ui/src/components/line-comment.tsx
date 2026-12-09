@@ -1,11 +1,11 @@
-import { useFilteredList } from "@pentestcode/ui/hooks"
-import { getDirectory, getFilename } from "@pentestcode/core/util/path"
+import { useFilteredList } from "@p25/ui/hooks"
+import { getDirectory, getFilename } from "@p25/core/util/path"
 import { createSignal, For, onMount, Show, splitProps, type JSX } from "solid-js"
-import { Button } from "@pentestcode/ui/button"
-import { FileIcon } from "@pentestcode/ui/file-icon"
-import { Icon } from "@pentestcode/ui/icon"
+import { Button } from "@p25/ui/button"
+import { FileIcon } from "@p25/ui/file-icon"
+import { Icon } from "@p25/ui/icon"
 import { installLineCommentStyles } from "./line-comment-styles"
-import { useI18n } from "@pentestcode/ui/context/i18n"
+import { useI18n } from "@p25/ui/context/i18n"
 
 installLineCommentStyles()
 

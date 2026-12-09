@@ -1,5 +1,5 @@
 import { Project } from "@/project/project"
-import { ProjectV2 } from "@pentestcode/core/project"
+import { ProjectV2 } from "@p25/core/project"
 import { Schema } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiError, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 import { ProjectNotFoundError } from "../errors"
@@ -26,7 +26,7 @@ export const ProjectApi = HttpApi.make("project")
           OpenApi.annotations({
             identifier: "project.list",
             summary: "List all projects",
-            description: "Get a list of projects that have been opened with PentestCode.",
+            description: "Get a list of projects that have been opened with P25.",
           }),
         ),
         HttpApiEndpoint.get("current", `${root}/current`, {
@@ -36,7 +36,7 @@ export const ProjectApi = HttpApi.make("project")
           OpenApi.annotations({
             identifier: "project.current",
             summary: "Get current project",
-            description: "Retrieve the currently active project that PentestCode is working with.",
+            description: "Retrieve the currently active project that P25 is working with.",
           }),
         ),
         HttpApiEndpoint.post("initGit", `${root}/git/init`, {
@@ -86,7 +86,7 @@ export const ProjectApi = HttpApi.make("project")
   )
   .annotateMerge(
     OpenApi.annotations({
-      title: "pentestcode experimental HttpApi",
+      title: "p25 experimental HttpApi",
       version: "0.0.1",
       description: "Experimental HttpApi surface for selected instance routes.",
     }),

@@ -1,27 +1,27 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { and, eq, sql } from "drizzle-orm"
-import { Database } from "@pentestcode/core/database/database"
-import { ProjectDirectoryTable, ProjectTable } from "@pentestcode/core/project/sql"
-import { ProjectDirectories } from "@pentestcode/core/project/directories"
-import { SessionTable } from "@pentestcode/core/session/sql"
-import { WorkspaceTable } from "@pentestcode/core/control-plane/workspace.sql"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { Database } from "@p25/core/database/database"
+import { ProjectDirectoryTable, ProjectTable } from "@p25/core/project/sql"
+import { ProjectDirectories } from "@p25/core/project/directories"
+import { SessionTable } from "@p25/core/session/sql"
+import { WorkspaceTable } from "@p25/core/control-plane/workspace.sql"
+import { Flag } from "@p25/core/flag/flag"
 import { GlobalBus } from "@/bus/global"
-import { which } from "@pentestcode/core/util/which"
+import { which } from "@p25/core/util/which"
 import { Command } from "@/command"
 import { InstanceState } from "@/effect/instance-state"
 import { Effect, Layer, Scope, Context, Stream, Types, Schema } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"
-import { FSUtil } from "@pentestcode/core/fs-util"
-import { AppProcess } from "@pentestcode/core/process"
-import { ProjectV2 } from "@pentestcode/core/project"
-import { CrossSpawnSpawner } from "@pentestcode/core/cross-spawn-spawner"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { FSUtil } from "@p25/core/fs-util"
+import { AppProcess } from "@p25/core/process"
+import { ProjectV2 } from "@p25/core/project"
+import { CrossSpawnSpawner } from "@p25/core/cross-spawn-spawner"
+import { AbsolutePath } from "@p25/core/schema"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { EventV2 } from "@pentestcode/core/event"
-import { Project } from "@pentestcode/schema/project"
+import { EventV2 } from "@p25/core/event"
+import { Project } from "@p25/schema/project"
 
 export const Info = Project.Info
 export type Info = Types.DeepMutable<Schema.Schema.Type<typeof Info>>
@@ -99,7 +99,7 @@ export interface Interface {
   readonly removeSandbox: (id: ProjectV2.ID, directory: string) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Project") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Project") {}
 
 type GitResult = { code: number; text: string; stderr: string }
 

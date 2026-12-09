@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "@pentestcode/script",
+  "name": "@p25/script",
   "license": "MIT",
   "dependencies": {
     "semver": "^7.6.3"

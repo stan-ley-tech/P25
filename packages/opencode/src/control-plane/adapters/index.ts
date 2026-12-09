@@ -1,4 +1,4 @@
-import type { ProjectV2 } from "@pentestcode/core/project"
+import type { ProjectV2 } from "@p25/core/project"
 import type { WorkspaceAdapter, WorkspaceAdapterEntry } from "../types"
 import { WorktreeAdapter } from "./worktree"
 

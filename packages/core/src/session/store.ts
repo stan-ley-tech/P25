@@ -23,7 +23,7 @@ export interface Interface {
   ) => Effect.Effect<{ readonly sessionID: SessionSchema.ID; readonly message: SessionMessage.Message } | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/SessionStore") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/SessionStore") {}
 
 const layer = Layer.effect(
   Service,

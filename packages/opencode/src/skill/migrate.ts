@@ -6,7 +6,7 @@ import { SkillManifest } from "./manifest"
 export * as SkillMigrate from "./migrate"
 
 // One-time migration from the pre-layered flat layout (SKILL.md files directly
-// under ~/.pentestcode/skills/{phases,services,playbooks,...}) to the layered
+// under ~/.p25/skills/{phases,services,playbooks,...}) to the layered
 // layout. Non-destructive: everything is backed up first, pristine bundled
 // copies are dropped (reseeded into bundled/), and modified/unknown skills are
 // relocated into user/ so customizations survive. Idempotent — after the first
@@ -79,7 +79,7 @@ export async function run(home: string): Promise<MigrationReport | null> {
 
   const manifest = await readBundledManifestJson(home)
   const version = manifest?.bundleVersion ?? "unknown"
-  const backupDir = path.join(home, ".pentestcode", `skills.bak-${version}`)
+  const backupDir = path.join(home, ".p25", `skills.bak-${version}`)
   const userRoot = SkillManifest.userDir(home)
 
   const dropped: string[] = []
@@ -142,7 +142,7 @@ function renderReport(input: {
   const lines = [
     `# Skills layout migration`,
     ``,
-    `The flat \`~/.pentestcode/skills\` layout was migrated to the layered layout`,
+    `The flat \`~/.p25/skills\` layout was migrated to the layered layout`,
     `(bundled/ · packs/ · user/). A full backup was taken first — nothing was lost.`,
     ``,
     `- Bundle version: \`${input.version}\``,

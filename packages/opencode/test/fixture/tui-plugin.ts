@@ -1,6 +1,6 @@
-import { createOpencodeClient } from "@pentestcode/sdk/v2"
+import { createOpencodeClient } from "@p25/sdk/v2"
 import { RGBA, type CliRenderer } from "@opentui/core"
-import type { HostPluginApi } from "@pentestcode/tui/plugin/slots"
+import type { HostPluginApi } from "@p25/tui/plugin/slots"
 import { createTuiResolvedConfig } from "./tui-runtime"
 
 type Count = {

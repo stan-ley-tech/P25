@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/sdk-next",
+  "name": "@p25/sdk-next",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,9 +12,9 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@pentestcode/client": "workspace:*",
-    "@pentestcode/core": "workspace:*",
-    "@pentestcode/server": "workspace:*",
+    "@p25/client": "workspace:*",
+    "@p25/core": "workspace:*",
+    "@p25/server": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

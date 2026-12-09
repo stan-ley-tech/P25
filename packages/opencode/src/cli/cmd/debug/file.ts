@@ -1,9 +1,9 @@
 import { EOL } from "os"
 import { Effect } from "effect"
-import { FileSystem } from "@pentestcode/core/filesystem"
-import { LocationServiceMap, locationServiceMapLayer } from "@pentestcode/core/location-services"
-import { Location } from "@pentestcode/core/location"
-import { AbsolutePath, RelativePath } from "@pentestcode/core/schema"
+import { FileSystem } from "@p25/core/filesystem"
+import { LocationServiceMap, locationServiceMapLayer } from "@p25/core/location-services"
+import { Location } from "@p25/core/location"
+import { AbsolutePath, RelativePath } from "@p25/core/schema"
 import { effectCmd } from "../../effect-cmd"
 import { cmd } from "../cmd"
 

@@ -1,8 +1,8 @@
 import { Schema } from "effect"
 
 import { Identifier } from "@/id/id"
-import { SessionV2 } from "@pentestcode/core/session"
-import { statics } from "@pentestcode/core/schema"
+import { SessionV2 } from "@p25/core/session"
+import { statics } from "@p25/core/schema"
 
 export const SessionID = SessionV2.ID
 export type SessionID = Schema.Schema.Type<typeof SessionID>

@@ -1,5 +1,5 @@
-import { Location } from "@pentestcode/schema/location"
-import { Reference } from "@pentestcode/schema/reference"
+import { Location } from "@p25/schema/location"
+import { Reference } from "@p25/schema/reference"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/unstable/httpapi"
 import { LocationQuery, locationQueryOpenApi } from "./location"

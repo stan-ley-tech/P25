@@ -1,5 +1,5 @@
 import type { LanguageModelV3 } from "@ai-sdk/provider"
-import type { ModelV2Info } from "@pentestcode/sdk/v2/types"
+import type { ModelV2Info } from "@p25/sdk/v2/types"
 import type { Hooks } from "./registration.js"
 
 export type AISDKHooks = Hooks<{

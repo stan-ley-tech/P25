@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { ServerEvent } from "@pentestcode/schema/server-event"
+import { ServerEvent } from "@p25/schema/server-event"
 
 export const Event = ServerEvent
 

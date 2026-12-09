@@ -2,7 +2,7 @@
 
 ## What This Is
 
-PentestCode — AI pentesting agent, hard fork of [OpenCode](https://github.com/anomalyco/opencode) (dev branch, MIT).
+P25 — AI pentesting agent, hard fork of [OpenCode](https://github.com/anomalyco/opencode) (dev branch, MIT).
 OpenCode — coding agent (183k stars). We stripped code-editing focus and rebuilt it for penetration testing.
 
 **Stack**: TypeScript, Bun, Effect library, Turbo monorepo.
@@ -11,7 +11,7 @@ OpenCode — coding agent (183k stars). We stripped code-editing focus and rebui
 ## Project Structure
 
 ```
-opencode-fork/                    # Will be renamed to pentestcode
+opencode-fork/                    # Will be renamed to p25
 ├── packages/
 │   ├── core/src/                 # Domain logic, tools, sessions
 │   │   ├── engagement/           # NEW: pentest state (schema, store, context)
@@ -78,12 +78,12 @@ Prompts in: `packages/opencode/src/session/prompt/*.txt` and `packages/opencode/
 - **Engagement store**: `packages/core/src/engagement/store.ts` (global Ref + JSON persistence)
 - **Engagement context (V2)**: `packages/core/src/engagement/context.ts` (SystemContext source, V2 only)
 - **Reflection schema**: `packages/core/src/engagement/reflection.ts` (TechniqueOutcome, FPPattern, LearnedTechnique, EngagementReflection)
-- **Knowledge store**: `packages/core/src/knowledge/store.ts` (global cross-engagement memory, `~/.pentestcode/knowledge/global.json`)
+- **Knowledge store**: `packages/core/src/knowledge/store.ts` (global cross-engagement memory, `~/.p25/knowledge/global.json`)
 - **Knowledge schema**: `packages/core/src/knowledge/schema.ts` (ToolEffectiveness, FPSignature, KnowledgeState)
 - **Pentest tools**: `packages/opencode/src/tool/state-query.ts`, `state-update.ts`, `nmap-parse.ts`, `nuclei-parse.ts`, `gobuster-parse.ts`, `cme-parse.ts`, `bloodhound-parse.ts`, `cred-spray.ts`, `scope-check.ts`, `phase-control.ts`, `report-gen.ts`, `sqlmap-parse.ts`, `xss-detect.ts`, `jwt-analyze.ts`, `tunnel-manage.ts`, `attack-path-suggest.ts`, `ensure-tools.ts`, `os-hook.ts`, `inject-probe.ts`, `knowledge.ts`
 - **App runtime (V1)**: `packages/opencode/src/effect/app-runtime.ts` (LayerNode graph)
 - **Location services (V2)**: `packages/core/src/location-services.ts` (V2 layer graph)
-- **Config**: `.pentestcode/pentestcode.jsonc`
+- **Config**: `.p25/p25.jsonc`
 - **Skills**: `skills/` directory, discovered via `**/SKILL.md` glob
 
 ## Commands
@@ -107,7 +107,7 @@ bun turbo typecheck
 ### Phase 1: Fork & Strip
 - Removed 12 packages: codemode, desktop, enterprise, storybook, docs, console, slack, stats, web, sdks, infra, artifacts
 - Removed translated READMEs, SST config, Nix files
-- Updated package.json: name→pentestcode, description→pentesting
+- Updated package.json: name→p25, description→pentesting
 - Removed edit/apply-patch/todowrite from core builtins
 - Removed GitHub Copilot integration from core
 - 178M → 109M
@@ -119,11 +119,11 @@ bun turbo typecheck
 - **system.ts**: Always uses pentest.txt (bypasses model-specific coding prompts)
 - **Engagement state module**: schema.ts (Effect Schema models), store.ts (file persistence), context.ts (SystemContext source)
 - **19 skill files**: 6 phases, 9 services, 4 playbooks
-- **Global engagement store**: `~/.pentestcode/engagements/` — NOT per-directory (security work isn't tied to a cwd)
+- **Global engagement store**: `~/.p25/engagements/` — NOT per-directory (security work isn't tied to a cwd)
 - **EngagementStore.node** registered in V1 app-runtime (`app-runtime.ts`) and V2 location-services (`location-services.ts`)
 - **Engagement context injected** into V1 system prompt (`prompt.ts`) — compact JSON with phase, mode, hosts, vulns
 - **Auto-load**: session start loads last engagement from `.last` file
-- **Skills config**: `.pentestcode/pentestcode.jsonc` has `skills.paths: ["./skills"]`. Relative skill paths resolve against the session cwd, each config-dir project root, and the global `~/.pentestcode/skills` home — so bundled skills load regardless of cwd (see `packages/opencode/src/skill/index.ts` `discoverSkills`)
+- **Skills config**: `.p25/p25.jsonc` has `skills.paths: ["./skills"]`. Relative skill paths resolve against the session cwd, each config-dir project root, and the global `~/.p25/skills` home — so bundled skills load regardless of cwd (see `packages/opencode/src/skill/index.ts` `discoverSkills`)
 
 ### Phase 3: Pentest Tools (6 tools, 12 files)
 - **state_query** — query engagement state (11 query types: summary, hosts, vulns, creds, scope, phase, flags, tasks, host, full, engagements)
@@ -257,7 +257,7 @@ bun turbo typecheck
 
 ### Storage Layout (updated)
 ```
-~/.pentestcode/engagements/<name>/
+~/.p25/engagements/<name>/
 ├── state.json          # core (compact) — now includes relationships[]
 ├── changelog.json      # deletable, retention 500
 ├── decisions.json      # Wave 3 — deletable, retention 100
@@ -353,7 +353,7 @@ bun turbo typecheck
 
 ### Storage Layout (updated)
 ```
-~/.pentestcode/
+~/.p25/
   engagements/<name>/
   ├── state.json          # core (compact)
   ├── changelog.json      # deletable, retention 500
@@ -394,17 +394,17 @@ bun turbo typecheck
 ### Hermes-style Post-Engagement Reflection
 - [x] **Reflection schema** (`packages/core/src/engagement/reflection.ts`) — EngagementReflection, TechniqueOutcome, FPPattern, LearnedTechnique, ReflectionStats
 - [x] **Knowledge schema** (`packages/core/src/knowledge/schema.ts`) — KnowledgeState, ToolEffectiveness (cap 500), FPSignature (cap 200)
-- [x] **KnowledgeStore** (`packages/core/src/knowledge/store.ts`) — global cross-engagement memory at `~/.pentestcode/knowledge/global.json`. Per-engagement reflections at `engagements/<name>/reflection.json`. Dedup by (tool,technique,service) for effectiveness, (vuln_pattern,reporting_tool) for FP. `suggest()` method for context injection.
+- [x] **KnowledgeStore** (`packages/core/src/knowledge/store.ts`) — global cross-engagement memory at `~/.p25/knowledge/global.json`. Per-engagement reflections at `engagements/<name>/reflection.json`. Dedup by (tool,technique,service) for effectiveness, (vuln_pattern,reporting_tool) for FP. `suggest()` method for context injection.
 - [x] **knowledge tool** (`packages/opencode/src/tool/knowledge.ts`) — 6 actions: query, record_effectiveness, record_fp, save_reflection, list_reflections, suggest. Registered for pentest, reflector, critic agents.
-- [x] **Reflector agent** — new subagent (steps:50, state_update:deny, bash:deny, write:allow, knowledge:allow). Analyzes engagement outcomes, generates SKILL.md files to `~/.pentestcode/skills/user/learned/`, records tool stats and FP patterns.
+- [x] **Reflector agent** — new subagent (steps:50, state_update:deny, bash:deny, write:allow, knowledge:allow). Analyzes engagement outcomes, generates SKILL.md files to `~/.p25/skills/user/learned/`, records tool stats and FP patterns.
 - [x] **`/reflect` slash command** — spawns reflector subagent on current or named engagement
 - [x] **Context injection** — `SystemPrompt.knowledge()` queries KnowledgeStore for relevant patterns matching current engagement services, injects `<cross-engagement-knowledge>` block into static prefix (~500 tok cap)
-- [x] **Skill auto-generation** — reflector writes SKILL.md to `~/.pentestcode/skills/user/learned/<name>/SKILL.md` with proper frontmatter. Existing skill discovery auto-discovers with zero code changes.
+- [x] **Skill auto-generation** — reflector writes SKILL.md to `~/.p25/skills/user/learned/<name>/SKILL.md` with proper frontmatter. Existing skill discovery auto-discovers with zero code changes.
 - [x] Wired into V1 app-runtime.ts + V2 location-services.ts + registry.ts + system.ts + prompt.ts
 
 ### Storage Layout (updated)
 ```
-~/.pentestcode/
+~/.p25/
   engagements/<name>/
     reflection.json       # NEW — per-engagement reflection output
     ... (existing files)
@@ -442,8 +442,8 @@ bun turbo typecheck
 - [ ] Rebrand TUI (banner, logo, colors)
 - [ ] Add engagement status bar (phase, hosts, vulns, creds counts)
 - [ ] Add vulnerability/host/credential table rendering in TUI
-- [ ] Rename config dir from `.opencode/` to `.pentestcode/`
-- [ ] Rename `@opencode-ai/*` package scopes to `@pentestcode/*` (or keep as fork)
+- [ ] Rename config dir from `.opencode/` to `.p25/`
+- [ ] Rename `@opencode-ai/*` package scopes to `@p25/*` (or keep as fork)
 
 ### Code Cleanup (deferred — not blocking)
 - [ ] Remove or stub LSP service module (`packages/opencode/src/lsp/`) — EditTool depends on LSP.Service
@@ -455,7 +455,7 @@ bun turbo typecheck
 ### Build & Release
 - [ ] Cross-compile binaries (`bun run build --skip-embed-web-ui`) — linux/darwin × x64/arm64 + baseline + musl (no Windows targets)
 - [ ] Smoke test binary on current platform (`bun run build --single --skip-embed-web-ui`)
-- [ ] Set up GitHub Release workflow (`OPENCODE_RELEASE=1 GH_REPO=s0ld13rr/pentestcode bun run build`)
+- [ ] Set up GitHub Release workflow (`OPENCODE_RELEASE=1 GH_REPO=stan-ley-tech/P25 bun run build`)
 - [ ] Verify install.sh works against published release
 
 ### Testing
@@ -471,8 +471,8 @@ bun turbo typecheck
 - **Pentesting Task Tree (PTT)** — hierarchical attack tree with difficulty scoring, strategic abandonment, credential propagation
 - **Selective context injection** — full state every 8 turns, summary+diff on other turns; OODA and compact contexts deduplicated
 - **4-layer prompt system** — identity (always) → engagement state (dynamic) → phase skill (per-phase) → service knowledge (on-demand)
-- **File-based engagement store** — single JSON at `~/.pentestcode/engagements/<name>/state.json`, not relational; simpler and portable
-- **Global storage** — engagements at `~/.pentestcode/engagements/`, not per-directory. Security work isn't tied to cwd. Supports parallel activities (bounty + CTF + work pentest).
+- **File-based engagement store** — single JSON at `~/.p25/engagements/<name>/state.json`, not relational; simpler and portable
+- **Global storage** — engagements at `~/.p25/engagements/`, not per-directory. Security work isn't tied to cwd. Supports parallel activities (bounty + CTF + work pentest).
 - **Universal tools** — tools work for pentesting, bug bounty, vuln research, CTF, infra security. Not narrowly scoped.
 - **Skills as SKILL.md files** — no code changes needed, just add markdown files
 - **edit tool kept** — useful for modifying exploit scripts, payloads, configs

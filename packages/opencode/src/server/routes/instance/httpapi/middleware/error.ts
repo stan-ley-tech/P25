@@ -1,5 +1,5 @@
-import { NamedError } from "@pentestcode/core/util/error"
-import { ConfigErrorV1 } from "@pentestcode/core/v1/config/error"
+import { NamedError } from "@p25/core/util/error"
+import { ConfigErrorV1 } from "@p25/core/v1/config/error"
 import { Cause, Effect } from "effect"
 import { HttpRouter, HttpServerError, HttpServerRespondable, HttpServerResponse } from "effect/unstable/http"
 

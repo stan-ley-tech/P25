@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PentestCode installer
-# Usage: curl -fsSL https://raw.githubusercontent.com/s0ld13rr/pentestcode/main/install.sh | bash
+# P25 installer
+# Usage: curl -fsSL https://raw.githubusercontent.com/stan-ley-tech/P25/main/install.sh | bash
 #
 # Options (env vars):
-#   PENTESTCODE_VERSION   — specific version (default: latest)
-#   PENTESTCODE_INSTALL   — install directory (default: ~/.local/bin)
-#   PENTESTCODE_REPO      — GitHub repo (default: s0ld13rr/pentestcode)
+#   P25_VERSION   — specific version (default: latest)
+#   P25_INSTALL   — install directory (default: ~/.local/bin)
+#   P25_REPO      — GitHub repo (default: stan-ley-tech/P25)
 
-REPO="${PENTESTCODE_REPO:-s0ld13rr/pentestcode}"
-INSTALL_DIR="${PENTESTCODE_INSTALL:-$HOME/.local/bin}"
-VERSION="${PENTESTCODE_VERSION:-latest}"
-BIN_NAME="pentestcode"
+REPO="${P25_REPO:-stan-ley-tech/P25}"
+INSTALL_DIR="${P25_INSTALL:-$HOME/.local/bin}"
+VERSION="${P25_VERSION:-latest}"
+BIN_NAME="p25"
 
 # --- helpers ---
 
@@ -81,7 +81,7 @@ check_avx2() {
 # --- main ---
 
 main() {
-  info "Installing PentestCode..."
+  info "Installing P25..."
 
   local os arch libc avx2 asset_name ext download_url
   # tmp_dir is intentionally NOT local: the EXIT cleanup trap runs in the global
@@ -110,7 +110,7 @@ main() {
     VERSION=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
       | grep '"tag_name"' | head -1 | sed 's/.*"v\(.*\)".*/\1/' || true)
     if [ -z "$VERSION" ]; then
-      die "Could not determine latest version. Set PENTESTCODE_VERSION manually."
+      die "Could not determine latest version. Set P25_VERSION manually."
     fi
   fi
 
@@ -137,7 +137,7 @@ main() {
 
   # install
   mkdir -p "$INSTALL_DIR"
-  # Archive contains <asset_name>/bin/pentestcode — locate the binary
+  # Archive contains <asset_name>/bin/p25 — locate the binary
   local binary="${tmp_dir}/${asset_name}/bin/${BIN_NAME}"
   if [ "$os" = "windows" ]; then
     binary="${binary}.exe"
@@ -160,8 +160,8 @@ main() {
   ok "Installed ${BIN_NAME} v${VERSION} to ${INSTALL_DIR}/${BIN_NAME}"
 
   # Skills (bundled attack knowledge) are embedded in the binary and seeded to
-  # ~/.pentestcode/skills/bundled on first run — no separate download needed,
-  # and user-authored skills under ~/.pentestcode/skills/{user,packs} are never
+  # ~/.p25/skills/bundled on first run — no separate download needed,
+  # and user-authored skills under ~/.p25/skills/{user,packs} are never
   # touched by upgrades.
 
   # check PATH
@@ -178,7 +178,7 @@ main() {
 
   # verify
   if command -v "$BIN_NAME" >/dev/null 2>&1 || [ -x "${INSTALL_DIR}/${BIN_NAME}" ]; then
-    ok "Run 'pentestcode' to start"
+    ok "Run 'p25' to start"
   fi
 }
 

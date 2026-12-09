@@ -1,4 +1,4 @@
-// Top-level orchestrator for `pentestcode --mini`.
+// Top-level orchestrator for `p25 --mini`.
 //
 // Wires the boot sequence, lifecycle (renderer + footer), stream transport,
 // and prompt queue together into a single session loop. Two entry points:
@@ -12,8 +12,8 @@
 //   3. starts the stream transport (SDK event subscription), lazily for fresh
 //      local sessions,
 //   4. runs the prompt queue until the footer closes.
-import { createOpencodeClient } from "@pentestcode/sdk/v2"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { createOpencodeClient } from "@p25/sdk/v2"
+import { Flag } from "@p25/core/flag/flag"
 import { MessageID } from "@/session/schema"
 import { createRunDemo } from "./demo"
 import { resolveModelInfo, resolveRunTuiConfig, resolveSessionInfo } from "./runtime.boot"
@@ -734,7 +734,7 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
 // the in-process server, so no external HTTP server is needed.
 export async function runInteractiveLocalMode(input: RunLocalInput): Promise<void> {
   const sdk = createOpencodeClient({
-    baseUrl: "http://pentestcode.internal",
+    baseUrl: "http://p25.internal",
     fetch: input.fetch,
     directory: input.directory,
   })

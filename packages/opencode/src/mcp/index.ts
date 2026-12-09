@@ -1,8 +1,8 @@
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { ConfigV1 } from "@p25/core/v1/config/config"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { Client, type ClientOptions } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
@@ -16,11 +16,11 @@ import {
   ToolListChangedNotificationSchema,
 } from "@modelcontextprotocol/sdk/types.js"
 import { Config } from "@/config/config"
-import { ConfigMCPV1 } from "@pentestcode/core/v1/config/mcp"
-import { NamedError } from "@pentestcode/core/util/error"
-import { InstallationVersion } from "@pentestcode/core/installation/version"
+import { ConfigMCPV1 } from "@p25/core/v1/config/mcp"
+import { NamedError } from "@p25/core/util/error"
+import { InstallationVersion } from "@p25/core/installation/version"
 import { withTimeout } from "@/util/timeout"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { FSUtil } from "@p25/core/fs-util"
 import { McpOAuthPendingProvider, McpOAuthProvider, OAUTH_CALLBACK_PATH } from "./oauth-provider"
 import { McpOAuthCallback } from "./oauth-callback"
 import { McpAuth } from "./auth"
@@ -30,9 +30,9 @@ import { Cause, Effect, Exit, Layer, Context, Schema, Stream } from "effect"
 import { EffectBridge } from "@/effect/bridge"
 import { InstanceState } from "@/effect/instance-state"
 import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"
-import { CrossSpawnSpawner } from "@pentestcode/core/cross-spawn-spawner"
+import { CrossSpawnSpawner } from "@p25/core/cross-spawn-spawner"
 import { McpCatalog } from "./catalog"
-import { McpEvent } from "@pentestcode/schema/mcp-event"
+import { McpEvent } from "@p25/schema/mcp-event"
 import { McpBrowser } from "./browser"
 
 const DEFAULT_TIMEOUT = 30_000
@@ -73,7 +73,7 @@ export class NotFoundError extends Schema.TaggedErrorClass<NotFoundError>()("MCP
 type MCPClient = Client
 
 function createClient(directory: string) {
-  const client = new Client({ name: "pentestcode", version: InstallationVersion }, CLIENT_OPTIONS)
+  const client = new Client({ name: "p25", version: InstallationVersion }, CLIENT_OPTIONS)
   client.setRequestHandler(ListRootsRequestSchema, () =>
     Promise.resolve({ roots: [{ uri: pathToFileURL(directory).href }] }),
   )
@@ -197,7 +197,7 @@ export interface Interface {
   readonly getAuthStatus: (mcpName: string) => Effect.Effect<AuthStatus>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/MCP") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/MCP") {}
 
 export const use = serviceUse(Service)
 
@@ -314,7 +314,7 @@ const layer = Layer.effect(
                 return events
                   .publish(TuiEvent.ToastShow, {
                     title: "MCP Authentication Required",
-                    message: `Server "${key}" requires authentication. Run: pentestcode mcp auth ${key}`,
+                    message: `Server "${key}" requires authentication. Run: p25 mcp auth ${key}`,
                     variant: "warning",
                     duration: 8000,
                   })
@@ -351,7 +351,7 @@ const layer = Layer.effect(
         cwd,
         env: {
           ...process.env,
-          ...(cmd === "pentestcode" ? { BUN_BE_BUN: "1" } : {}),
+          ...(cmd === "p25" ? { BUN_BE_BUN: "1" } : {}),
           ...mcp.environment,
         },
       })

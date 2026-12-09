@@ -1,4 +1,4 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { Context, Effect, Layer } from "effect"
 import open from "open"
 
@@ -6,7 +6,7 @@ export interface Interface {
   readonly open: (url: string) => Effect.Effect<void, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/McpBrowser") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/McpBrowser") {}
 
 const layer = Layer.succeed(
   Service,

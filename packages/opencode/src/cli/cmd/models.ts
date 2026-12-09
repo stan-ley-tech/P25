@@ -1,9 +1,9 @@
 import { EOL } from "os"
 import { Effect } from "effect"
-import { ModelsDev } from "@pentestcode/core/models-dev"
+import { ModelsDev } from "@p25/core/models-dev"
 import { effectCmd, fail } from "../effect-cmd"
 import { UI } from "../ui"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { ProviderV2 } from "@p25/core/provider"
 
 export const ModelsCommand = effectCmd({
   command: "models [provider]",

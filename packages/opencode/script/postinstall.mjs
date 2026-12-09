@@ -24,9 +24,9 @@ const archMap = {
 
 const platform = platformMap[os.platform()] ?? os.platform()
 const arch = archMap[os.arch()] ?? os.arch()
-const base = `pentestcode-${platform}-${arch}`
-const sourceBinary = platform === "windows" ? "pentestcode.exe" : "pentestcode"
-const targetBinary = path.join(__dirname, "bin", "pentestcode.exe")
+const base = `p25-${platform}-${arch}`
+const sourceBinary = platform === "windows" ? "p25.exe" : "p25"
+const targetBinary = path.join(__dirname, "bin", "p25.exe")
 
 function supportsAvx2() {
   if (arch !== "x64") return false
@@ -127,7 +127,7 @@ function installPackage(name) {
   const version = packageJson.optionalDependencies?.[name]
   if (!version) return
 
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pentestcode-install-"))
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "p25-install-"))
   try {
     const result = childProcess.spawnSync(
       "npm",
@@ -175,7 +175,7 @@ function main() {
   }
 
   throw new Error(
-    `It seems your package manager failed to install the right pentestcode CLI package. Try manually installing ${packageNames()
+    `It seems your package manager failed to install the right p25 CLI package. Try manually installing ${packageNames()
       .map((name) => JSON.stringify(name))
       .join(" or ")}.`,
   )

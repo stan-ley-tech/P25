@@ -1,4 +1,4 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { Context, Effect, Layer } from "effect"
 
 import { InstanceState } from "@/effect/instance-state"
@@ -16,17 +16,17 @@ import type { Provider } from "@/provider/provider"
 import type { Agent } from "@/agent/agent"
 import { Permission } from "@/permission"
 import { Skill } from "@/skill"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { Location } from "@pentestcode/core/location"
-import { LocationServiceMap, locationServiceMapLayer } from "@pentestcode/core/location-services"
-import { Reference } from "@pentestcode/core/reference"
+import { AbsolutePath } from "@p25/core/schema"
+import { Location } from "@p25/core/location"
+import { LocationServiceMap, locationServiceMapLayer } from "@p25/core/location-services"
+import { Reference } from "@p25/core/reference"
 import { MCP } from "@/mcp"
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import { KnowledgeStore } from "@pentestcode/core/knowledge/store"
+import { PermissionV1 } from "@p25/core/v1/permission"
+import { EngagementStore } from "@p25/core/engagement/store"
+import { KnowledgeStore } from "@p25/core/knowledge/store"
 
 export function provider(model: Provider.Model) {
-  // PentestCode: always use the pentest prompt as the base, regardless of model
+  // P25: always use the pentest prompt as the base, regardless of model
   return [PROMPT_PENTEST]
 }
 
@@ -38,7 +38,7 @@ export interface Interface {
   readonly knowledge: () => Effect.Effect<string | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/SystemPrompt") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/SystemPrompt") {}
 
 const layer = Layer.effect(
   Service,

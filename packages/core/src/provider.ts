@@ -1,7 +1,7 @@
 export * as ProviderV2 from "./provider"
 
 import { Types } from "effect"
-import { Provider } from "@pentestcode/schema/provider"
+import { Provider } from "@p25/schema/provider"
 
 export const ID = Provider.ID
 export type ID = typeof ID.Type

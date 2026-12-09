@@ -1,13 +1,13 @@
-import { makeDefaultApi } from "@pentestcode/protocol/api"
-import { InvalidRequestError, SessionNotFoundError } from "@pentestcode/protocol/errors"
+import { makeDefaultApi } from "@p25/protocol/api"
+import { InvalidRequestError, SessionNotFoundError } from "@p25/protocol/errors"
 import { HttpApiMiddleware } from "effect/unstable/httpapi"
 
 class LocationMiddleware extends HttpApiMiddleware.Service<LocationMiddleware>()(
-  "@pentestcode/client/LocationMiddleware",
+  "@p25/client/LocationMiddleware",
 ) {}
 
 class SessionLocationMiddleware extends HttpApiMiddleware.Service<SessionLocationMiddleware>()(
-  "@pentestcode/client/SessionLocationMiddleware",
+  "@p25/client/SessionLocationMiddleware",
   { error: [InvalidRequestError, SessionNotFoundError] },
 ) {}
 

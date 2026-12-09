@@ -9,7 +9,7 @@ import * as os from "node:os"
 import * as path from "node:path"
 import * as crypto from "node:crypto"
 
-const ENGAGEMENTS_DIR = path.join(os.homedir(), ".pentestcode", "engagements")
+const ENGAGEMENTS_DIR = path.join(os.homedir(), ".p25", "engagements")
 const LAST_FILE = ".last"
 const SELECTED_FILE = ".selected"
 const CHANGELOG_FILE = "changelog.json"
@@ -230,7 +230,7 @@ export interface Interface {
   readonly readSelected: () => Effect.Effect<string | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/EngagementStore") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/EngagementStore") {}
 
 function stateFilePath(name: string): string {
   return path.join(ENGAGEMENTS_DIR, name, "state.json")

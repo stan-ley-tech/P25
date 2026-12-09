@@ -1,8 +1,8 @@
-import { UserMessage } from "@pentestcode/sdk/v2"
+import { UserMessage } from "@p25/sdk/v2"
 import { HoverCard } from "@kobalte/core/hover-card"
 import { ComponentProps, For, Match, Show, createSignal, splitProps, Switch } from "solid-js"
-import { DiffChanges } from "@pentestcode/ui/diff-changes"
-import { useI18n } from "@pentestcode/ui/context/i18n"
+import { DiffChanges } from "@p25/ui/diff-changes"
+import { useI18n } from "@p25/ui/context/i18n"
 
 export function MessageNav(
   props: ComponentProps<"ul"> & {

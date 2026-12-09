@@ -1,10 +1,10 @@
 import path from "path"
 import { fileURLToPath } from "url"
 
-import { Flag } from "@pentestcode/core/flag/flag"
-import { Global } from "@pentestcode/core/global"
+import { Flag } from "@p25/core/flag/flag"
+import { Global } from "@p25/core/global"
 import { Filesystem } from "@/util/filesystem"
-import { Flock } from "@pentestcode/core/util/flock"
+import { Flock } from "@p25/core/util/flock"
 
 import { parsePluginSpecifier, pluginSource } from "./shared"
 

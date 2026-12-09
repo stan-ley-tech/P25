@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 
 import { Config } from "@/config/config"
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
-import { TuiConfig } from "@pentestcode/tui/config"
+import { ConfigV1 } from "@p25/core/v1/config/config"
+import { TuiConfig } from "@p25/tui/config"
 import { Schema } from "effect"
 
 type JsonSchema = Record<string, unknown>

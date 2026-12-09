@@ -1,5 +1,5 @@
-import type { GlobalEvent } from "@pentestcode/sdk/v2"
-import type { EventSource } from "@pentestcode/tui/context/sdk"
+import type { GlobalEvent } from "@p25/sdk/v2"
+import type { EventSource } from "@p25/tui/context/sdk"
 
 export const worktree = "/tmp/opencode"
 export const directory = `${worktree}/packages/opencode`

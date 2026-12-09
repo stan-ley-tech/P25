@@ -1,15 +1,15 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { llmClient } from "@pentestcode/core/effect/app-node-platform"
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { llmClient } from "@p25/core/effect/app-node-platform"
+import { PermissionV1 } from "@p25/core/v1/permission"
 import { Provider } from "@/provider/provider"
-import { SessionV1 } from "@pentestcode/core/v1/session"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { SessionV1 } from "@p25/core/v1/session"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { Context, Effect, Layer, Deferred, Semaphore } from "effect"
 import * as Stream from "effect/Stream"
 import { streamText, wrapLanguageModel, type ModelMessage, type Tool } from "ai"
-import type { LLMEvent } from "@pentestcode/llm"
-import { LLMClient } from "@pentestcode/llm/route"
-import type { LLMClientService } from "@pentestcode/llm/route"
+import type { LLMEvent } from "@p25/llm"
+import { LLMClient } from "@p25/llm/route"
+import type { LLMClientService } from "@p25/llm/route"
 import { GitLabWorkflowLanguageModel } from "gitlab-ai-provider"
 import { ProviderTransform } from "@/provider/transform"
 import { Config } from "@/config/config"
@@ -18,7 +18,7 @@ import type { MessageV2 } from "./message-v2"
 import { Plugin } from "@/plugin"
 import { Permission } from "@/permission"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { EventV2 } from "@pentestcode/core/event"
+import { EventV2 } from "@p25/core/event"
 import { Wildcard } from "@/util/wildcard"
 import { SessionID } from "@/session/schema"
 import { Auth } from "@/auth"
@@ -62,7 +62,7 @@ export interface Interface {
   readonly stream: (input: StreamInput) => Stream.Stream<LLMEvent, unknown>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/LLM") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/LLM") {}
 
 export const use = serviceUse(Service)
 
@@ -152,7 +152,7 @@ const live: Layer.Layer<
       })
 
       // Wire up toolExecutor for DWS workflow models so that tool calls
-      // from the workflow service are executed via pentestcode's tool system
+      // from the workflow service are executed via p25's tool system
       // and results sent back over the WebSocket.
       const bridge = yield* EffectBridge.make()
       if (language instanceof GitLabWorkflowLanguageModel) {
@@ -260,7 +260,7 @@ const live: Layer.Layer<
           })
         : undefined
 
-      // Runtime seam: native is an opt-in adapter over @pentestcode/llm. It
+      // Runtime seam: native is an opt-in adapter over @p25/llm. It
       // either returns a ready LLMEvent stream or a concrete fallback reason.
       if (flags.experimentalNativeLlm) {
         const native = LLMNativeRuntime.stream({

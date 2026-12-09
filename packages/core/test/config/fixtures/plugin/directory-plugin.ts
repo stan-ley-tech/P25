@@ -1,4 +1,4 @@
-import { define } from "@pentestcode/plugin/v2/promise"
+import { define } from "@p25/plugin/v2/promise"
 
 export default define({
   id: "directory-plugin",

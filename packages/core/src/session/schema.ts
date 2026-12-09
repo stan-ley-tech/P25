@@ -1,6 +1,6 @@
 export * as SessionSchema from "./schema"
 
-import { Session } from "@pentestcode/schema/session"
+import { Session } from "@p25/schema/session"
 
 export const ID = Session.ID
 export type ID = typeof ID.Type

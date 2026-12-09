@@ -1,9 +1,9 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { InstanceState } from "@/effect/instance-state"
 import { SessionID } from "./schema"
 import { Effect, Layer, Context } from "effect"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { SessionStatusEvent } from "@pentestcode/schema/session-status-event"
+import { SessionStatusEvent } from "@p25/schema/session-status-event"
 
 export const Info = SessionStatusEvent.Info
 export type Info = SessionStatusEvent.Info
@@ -16,7 +16,7 @@ export interface Interface {
   readonly set: (sessionID: SessionID, status: Info) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/SessionStatus") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/SessionStatus") {}
 
 const layer = Layer.effect(
   Service,

@@ -1,6 +1,6 @@
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
+import { PermissionV1 } from "@p25/core/v1/permission"
 import { EOL } from "os"
-import { SessionV1 } from "@pentestcode/core/v1/session"
+import { SessionV1 } from "@p25/core/v1/session"
 import { basename } from "path"
 import { Cause, Effect } from "effect"
 import { Agent } from "../../../agent/agent"

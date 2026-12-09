@@ -9,17 +9,17 @@ import type {
   TuiAttentionSoundName,
   TuiAttentionSoundPack,
   TuiAttentionSoundPackInfo,
-} from "@pentestcode/plugin/tui"
+} from "@p25/plugin/tui"
 import { AttentionSoundName, type TuiConfig } from "./config"
 import { Schema } from "effect"
 import stripAnsi from "strip-ansi"
 import * as TuiAudio from "./audio"
-import defaultSoundPath from "@pentestcode/ui/audio/bip-bop-01.mp3" with { type: "file" }
-import questionSoundPath from "@pentestcode/ui/audio/bip-bop-03.mp3" with { type: "file" }
-import permissionSoundPath from "@pentestcode/ui/audio/staplebops-06.mp3" with { type: "file" }
-import errorSoundPath from "@pentestcode/ui/audio/nope-03.mp3" with { type: "file" }
-import doneSoundPath from "@pentestcode/ui/audio/bip-bop-01.mp3" with { type: "file" }
-import subagentDoneSoundPath from "@pentestcode/ui/audio/yup-01.mp3" with { type: "file" }
+import defaultSoundPath from "@p25/ui/audio/bip-bop-01.mp3" with { type: "file" }
+import questionSoundPath from "@p25/ui/audio/bip-bop-03.mp3" with { type: "file" }
+import permissionSoundPath from "@p25/ui/audio/staplebops-06.mp3" with { type: "file" }
+import errorSoundPath from "@p25/ui/audio/nope-03.mp3" with { type: "file" }
+import doneSoundPath from "@p25/ui/audio/bip-bop-01.mp3" with { type: "file" }
+import subagentDoneSoundPath from "@p25/ui/audio/yup-01.mp3" with { type: "file" }
 
 type FocusState = "unknown" | "focused" | "blurred"
 
@@ -38,14 +38,14 @@ type TuiAttentionHost = TuiAttention & {
   dispose(): void
 }
 
-const DEFAULT_TITLE = "pentestcode"
-const DEFAULT_PACK_ID = "pentestcode.default"
+const DEFAULT_TITLE = "p25"
+const DEFAULT_PACK_ID = "p25.default"
 const KV_SOUND_PACK = "attention_sound_pack"
 const TITLE_LIMIT = 80
 const MESSAGE_LIMIT = 240
 const BUILTIN_PACK: RegisteredSoundPack = {
   id: DEFAULT_PACK_ID,
-  name: "PentestCode Default",
+  name: "P25 Default",
   builtin: true,
   sounds: {
     default: defaultSoundPath,

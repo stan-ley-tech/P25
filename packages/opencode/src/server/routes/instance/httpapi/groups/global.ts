@@ -1,8 +1,8 @@
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
-import { EventV2 } from "@pentestcode/core/event"
+import { ConfigV1 } from "@p25/core/v1/config/config"
+import { EventV2 } from "@p25/core/event"
 import { EventManifest } from "@/event-manifest"
 import { InstanceDisposed } from "@/server/event"
-import "@pentestcode/core/account"
+import "@p25/core/account"
 import "@/server/event"
 import { Schema } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiError, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
@@ -79,7 +79,7 @@ export const GlobalApi = HttpApi.make("global").add(
         OpenApi.annotations({
           identifier: "global.health",
           summary: "Get health",
-          description: "Get health information about the PentestCode server.",
+          description: "Get health information about the P25 server.",
         }),
       ),
       HttpApiEndpoint.get("event", GlobalPaths.event, {
@@ -88,7 +88,7 @@ export const GlobalApi = HttpApi.make("global").add(
         OpenApi.annotations({
           identifier: "global.event",
           summary: "Get global events",
-          description: "Subscribe to global events from the PentestCode system using server-sent events.",
+          description: "Subscribe to global events from the P25 system using server-sent events.",
         }),
       ),
       HttpApiEndpoint.get("configGet", GlobalPaths.config, {
@@ -97,7 +97,7 @@ export const GlobalApi = HttpApi.make("global").add(
         OpenApi.annotations({
           identifier: "global.config.get",
           summary: "Get global configuration",
-          description: "Retrieve the current global PentestCode configuration settings and preferences.",
+          description: "Retrieve the current global P25 configuration settings and preferences.",
         }),
       ),
       HttpApiEndpoint.patch("configUpdate", GlobalPaths.config, {
@@ -108,7 +108,7 @@ export const GlobalApi = HttpApi.make("global").add(
         OpenApi.annotations({
           identifier: "global.config.update",
           summary: "Update global configuration",
-          description: "Update global PentestCode configuration settings and preferences.",
+          description: "Update global P25 configuration settings and preferences.",
         }),
       ),
       HttpApiEndpoint.post("dispose", GlobalPaths.dispose, {
@@ -117,7 +117,7 @@ export const GlobalApi = HttpApi.make("global").add(
         OpenApi.annotations({
           identifier: "global.dispose",
           summary: "Dispose instance",
-          description: "Clean up and dispose all PentestCode instances, releasing all resources.",
+          description: "Clean up and dispose all P25 instances, releasing all resources.",
         }),
       ),
       HttpApiEndpoint.post("upgrade", GlobalPaths.upgrade, {
@@ -127,8 +127,8 @@ export const GlobalApi = HttpApi.make("global").add(
       }).annotateMerge(
         OpenApi.annotations({
           identifier: "global.upgrade",
-          summary: "Upgrade pentestcode",
-          description: "Upgrade pentestcode to the specified version or latest if not specified.",
+          summary: "Upgrade p25",
+          description: "Upgrade p25 to the specified version or latest if not specified.",
         }),
       ),
     )

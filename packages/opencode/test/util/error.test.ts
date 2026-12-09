@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { NamedError } from "@pentestcode/core/util/error"
+import { NamedError } from "@p25/core/util/error"
 import { MessageError } from "../../src/session/message-error"
 
 describe("util.error", () => {

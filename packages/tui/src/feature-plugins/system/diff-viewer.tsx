@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
-import type { TuiPlugin, TuiPluginApi, TuiRouteCurrent } from "@pentestcode/plugin/tui"
-import type { SnapshotFileDiff, VcsFileDiff } from "@pentestcode/sdk/v2"
+import type { TuiPlugin, TuiPluginApi, TuiRouteCurrent } from "@p25/plugin/tui"
+import type { SnapshotFileDiff, VcsFileDiff } from "@p25/sdk/v2"
 import {
   TextAttributes,
   type BorderSides,

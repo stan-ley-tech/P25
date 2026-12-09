@@ -1,4 +1,4 @@
-import type { Event } from "@pentestcode/sdk/v2"
+import type { Event } from "@p25/sdk/v2"
 import { useSDK } from "./sdk"
 
 type EventMetadata = {

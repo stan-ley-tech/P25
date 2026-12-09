@@ -1,6 +1,6 @@
 export * as VariantPlugin from "./variant"
 
-import type { ModelV2Info } from "@pentestcode/sdk/v2/types"
+import type { ModelV2Info } from "@p25/sdk/v2/types"
 import { Effect } from "effect"
 import { define } from "./internal"
 

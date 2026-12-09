@@ -1,12 +1,12 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { SessionID } from "./schema"
 import { Effect, Layer, Context } from "effect"
-import { Database } from "@pentestcode/core/database/database"
+import { Database } from "@p25/core/database/database"
 import { eq } from "drizzle-orm"
 import { asc } from "drizzle-orm"
-import { TodoTable } from "@pentestcode/core/session/sql"
+import { TodoTable } from "@p25/core/session/sql"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { SessionTodo } from "@pentestcode/schema/session-todo"
+import { SessionTodo } from "@p25/schema/session-todo"
 
 export const Info = SessionTodo.Info
 export type Info = SessionTodo.Info
@@ -18,7 +18,7 @@ export interface Interface {
   readonly get: (sessionID: SessionID) => Effect.Effect<Info[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/SessionTodo") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/SessionTodo") {}
 
 const layer = Layer.effect(
   Service,

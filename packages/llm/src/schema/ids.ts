@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { ProviderMetadata } from "@pentestcode/schema/llm"
+import { ProviderMetadata } from "@p25/schema/llm"
 
 export { ProviderMetadata }
 

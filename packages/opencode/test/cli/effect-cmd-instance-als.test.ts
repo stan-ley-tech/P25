@@ -1,6 +1,6 @@
 import { afterEach, expect } from "bun:test"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { FSUtil } from "@p25/core/fs-util"
 import { Effect } from "effect"
 import { fileURLToPath } from "url"
 import { InstanceRef } from "../../src/effect/instance-ref"

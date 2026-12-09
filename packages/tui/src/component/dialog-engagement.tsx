@@ -4,7 +4,7 @@ import os from "node:os"
 import { DialogSelect, type DialogSelectOption } from "../ui/dialog-select"
 import { useDialog } from "../ui/dialog"
 
-const ENGAGEMENTS_DIR = path.join(os.homedir(), ".pentestcode", "engagements")
+const ENGAGEMENTS_DIR = path.join(os.homedir(), ".p25", "engagements")
 const LAST_FILE = path.join(ENGAGEMENTS_DIR, ".last")
 const SELECTED_FILE = path.join(ENGAGEMENTS_DIR, ".selected")
 

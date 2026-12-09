@@ -1,5 +1,5 @@
-import { Glob } from "@pentestcode/core/util/glob"
-import { ConfigPluginV1 } from "@pentestcode/core/v1/config/plugin"
+import { Glob } from "@p25/core/util/glob"
+import { ConfigPluginV1 } from "@p25/core/v1/config/plugin"
 import { pathToFileURL } from "url"
 import { isPathPluginSpec, parsePluginSpecifier, resolvePathPluginTarget } from "@/plugin/shared"
 import path from "path"

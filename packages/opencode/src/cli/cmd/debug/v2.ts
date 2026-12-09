@@ -1,9 +1,9 @@
 import { EOL } from "os"
 import { Effect } from "effect"
-import { Catalog } from "@pentestcode/core/catalog"
-import { LocationServiceMap, locationServiceMapLayer } from "@pentestcode/core/location-services"
-import { Location } from "@pentestcode/core/location"
-import { AbsolutePath } from "@pentestcode/core/schema"
+import { Catalog } from "@p25/core/catalog"
+import { LocationServiceMap, locationServiceMapLayer } from "@p25/core/location-services"
+import { Location } from "@p25/core/location"
+import { AbsolutePath } from "@p25/core/schema"
 import { effectCmd } from "../../effect-cmd"
 
 export const V2Command = effectCmd({

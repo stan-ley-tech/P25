@@ -1,8 +1,8 @@
-import { SessionV2 } from "@pentestcode/core/session"
+import { SessionV2 } from "@p25/core/session"
 import { DateTime, Effect, Stream } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
 import { Api } from "../api"
-import { SessionsCursor } from "@pentestcode/protocol/groups/session"
+import { SessionsCursor } from "@p25/protocol/groups/session"
 import {
   ConflictError,
   InvalidCursorError,
@@ -10,8 +10,8 @@ import {
   ServiceUnavailableError,
   SessionNotFoundError,
   UnknownError,
-} from "@pentestcode/protocol/errors"
-import { AbsolutePath } from "@pentestcode/core/schema"
+} from "@p25/protocol/errors"
+import { AbsolutePath } from "@p25/core/schema"
 
 const DefaultSessionsLimit = 50
 const DefaultSessionHistoryLimit = 50

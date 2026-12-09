@@ -1,7 +1,7 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import type { EngagementSchema } from "@pentestcode/core/engagement/schema"
-import { ScopeMatcher } from "@pentestcode/core/engagement/scope-matcher"
+import { EngagementStore } from "@p25/core/engagement/store"
+import type { EngagementSchema } from "@p25/core/engagement/schema"
+import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
 import DESCRIPTION from "./cred-spray.txt"
 import * as Tool from "./tool"
 

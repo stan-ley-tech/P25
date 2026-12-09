@@ -4,7 +4,7 @@ import {
   TuiStartupProvider,
   TuiTerminalEnvironmentProvider,
   type TuiPaths,
-} from "@pentestcode/tui/context/runtime"
+} from "@p25/tui/context/runtime"
 import type { ParentProps } from "solid-js"
 
 export function TestTuiContexts(

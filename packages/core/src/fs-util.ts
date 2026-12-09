@@ -46,7 +46,7 @@ export namespace FSUtil {
     readonly globMatch: (pattern: string, filepath: string) => boolean
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@pentestcode/FileSystem") {}
+  export class Service extends Context.Service<Service, Interface>()("@p25/FileSystem") {}
 
   export const use = serviceUse(Service)
 

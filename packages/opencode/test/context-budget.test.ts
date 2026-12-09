@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { EngagementSchema } from "@pentestcode/core/engagement/schema"
+import { EngagementSchema } from "@p25/core/engagement/schema"
 import { buildCappedOutput, OUTPUT_HARD_CAP } from "@/session/small-model"
 
 // TOKEN CHECK (deterministic, no live target): the context/token work only helps

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { LLM, LLMClient, Provider } from "@pentestcode/llm"
-import { Route, Protocol } from "@pentestcode/llm/route"
-import { Provider as ProviderSubpath } from "@pentestcode/llm/provider"
+import { LLM, LLMClient, Provider } from "@p25/llm"
+import { Route, Protocol } from "@p25/llm/route"
+import { Provider as ProviderSubpath } from "@p25/llm/provider"
 import {
   CloudflareAIGateway,
   CloudflareWorkersAI,
@@ -9,10 +9,10 @@ import {
   OpenAICompatible,
   OpenRouter,
   XAI,
-} from "@pentestcode/llm/providers"
-import * as GitHubCopilot from "@pentestcode/llm/providers/github-copilot"
-import { OpenAIChat, OpenAICompatibleChat, OpenAIResponses } from "@pentestcode/llm/protocols"
-import * as AnthropicMessages from "@pentestcode/llm/protocols/anthropic-messages"
+} from "@p25/llm/providers"
+import * as GitHubCopilot from "@p25/llm/providers/github-copilot"
+import { OpenAIChat, OpenAICompatibleChat, OpenAIResponses } from "@p25/llm/protocols"
+import * as AnthropicMessages from "@p25/llm/protocols/anthropic-messages"
 
 describe("public exports", () => {
   test("root exposes app-facing runtime APIs", () => {

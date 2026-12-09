@@ -1,4 +1,4 @@
-import type { TuiPlugin, TuiPluginApi } from "@pentestcode/plugin/tui"
+import type { TuiPlugin, TuiPluginApi } from "@p25/plugin/tui"
 import type { BuiltinTuiPlugin } from "../builtins"
 import { createMemo, Show } from "solid-js"
 import { Tips } from "./tips-view"

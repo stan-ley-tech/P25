@@ -1,6 +1,6 @@
 // @ts-nocheck
 import * as mod from "./session-review"
-import { create } from "@pentestcode/ui/storybook/scaffold"
+import { create } from "@p25/ui/storybook/scaffold"
 
 const story = create({ title: "UI/SessionReview", mod })
 export default { title: "UI/SessionReview", id: "components-session-review", component: story.meta.component }

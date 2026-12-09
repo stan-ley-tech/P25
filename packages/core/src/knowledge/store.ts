@@ -9,9 +9,9 @@ import * as os from "node:os"
 import * as path from "node:path"
 import { atomicWriteFileSync } from "../engagement/store"
 
-const KNOWLEDGE_DIR = path.join(os.homedir(), ".pentestcode", "knowledge")
+const KNOWLEDGE_DIR = path.join(os.homedir(), ".p25", "knowledge")
 const GLOBAL_FILE = "global.json"
-const ENGAGEMENTS_DIR = path.join(os.homedir(), ".pentestcode", "engagements")
+const ENGAGEMENTS_DIR = path.join(os.homedir(), ".p25", "engagements")
 const REFLECTION_FILE = "reflection.json"
 
 function globalFilePath(): string {
@@ -40,7 +40,7 @@ export interface Interface {
   readonly suggest: (services: string[], phase: string) => Effect.Effect<string>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/KnowledgeStore") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/KnowledgeStore") {}
 
 function loadGlobal(): KnowledgeSchema.KnowledgeState {
   try {

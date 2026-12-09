@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/httpapi-codegen",
+  "name": "@p25/httpapi-codegen",
   "private": true,
   "type": "module",
   "exports": {

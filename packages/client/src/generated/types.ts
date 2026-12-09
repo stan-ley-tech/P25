@@ -1,4 +1,4 @@
-import type { OpenCodeEventEncoded } from "@pentestcode/protocol/groups/event"
+import type { OpenCodeEventEncoded } from "@p25/protocol/groups/event"
 
 export type JsonValue =
   | null

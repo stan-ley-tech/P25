@@ -1,4 +1,4 @@
-import { create as createIdentifier } from "@pentestcode/schema/identifier"
+import { create as createIdentifier } from "@p25/schema/identifier"
 
 const prefixes = {
   job: "job",

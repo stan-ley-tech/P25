@@ -1,4 +1,4 @@
-import { CommandV2 } from "@pentestcode/core/command"
+import { CommandV2 } from "@p25/core/command"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 import { response } from "../location"

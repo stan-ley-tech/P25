@@ -7,8 +7,8 @@ import { FSUtil } from "./fs-util"
 import { Location } from "./location"
 import { PositiveInt, RelativePath } from "./schema"
 import { FileSystemSearch } from "./filesystem/search"
-import { Entry, FileSystem, FindInput, Match } from "@pentestcode/schema/filesystem"
-export { Entry, Match, Submatch } from "@pentestcode/schema/filesystem"
+import { Entry, FileSystem, FindInput, Match } from "@p25/schema/filesystem"
+export { Entry, Match, Submatch } from "@p25/schema/filesystem"
 
 export const ReadInput = Schema.Struct({
   path: RelativePath,
@@ -54,7 +54,7 @@ export interface Interface {
   readonly grep: (input: GrepInput) => Effect.Effect<readonly Match[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/FileSystem") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/FileSystem") {}
 
 const baseLayer = Layer.effect(
   Service,

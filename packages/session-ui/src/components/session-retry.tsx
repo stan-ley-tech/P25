@@ -1,9 +1,9 @@
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
-import type { SessionStatus } from "@pentestcode/sdk/v2/client"
-import { useI18n } from "@pentestcode/ui/context/i18n"
-import { Card } from "@pentestcode/ui/card"
-import { Tooltip } from "@pentestcode/ui/tooltip"
-import { Spinner } from "@pentestcode/ui/spinner"
+import type { SessionStatus } from "@p25/sdk/v2/client"
+import { useI18n } from "@p25/ui/context/i18n"
+import { Card } from "@p25/ui/card"
+import { Tooltip } from "@p25/ui/tooltip"
+import { Spinner } from "@p25/ui/spinner"
 
 export function SessionRetry(props: { status: SessionStatus; show?: boolean }) {
   const i18n = useI18n()

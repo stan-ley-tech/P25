@@ -1,6 +1,6 @@
-import { Global } from "@pentestcode/core/global"
-import { InstallationVersion } from "@pentestcode/core/installation/version"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { Global } from "@p25/core/global"
+import { InstallationVersion } from "@p25/core/installation/version"
+import { Flag } from "@p25/core/flag/flag"
 import os from "os"
 import { Duration, Effect } from "effect"
 import { effectCmd } from "../../effect-cmd"
@@ -58,7 +58,7 @@ const InfoCommand = effectCmd({
       : undefined
     const terminal = [termProgram, process.env.TERM].filter((item): item is string => Boolean(item)).join(" / ")
 
-    console.log(`pentestcode version: ${InstallationVersion}`)
+    console.log(`p25 version: ${InstallationVersion}`)
     console.log(`os: ${os.type()} ${os.release()} ${os.arch()}`)
     console.log(`terminal: ${terminal || "unknown"}`)
     console.log("plugins:")

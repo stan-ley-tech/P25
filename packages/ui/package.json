@@ -1,11 +1,11 @@
 {
-  "name": "@pentestcode/ui",
+  "name": "@p25/ui",
   "version": "0.2.8",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/s0ld13rr/pentestcode.git",
+    "url": "git+https://github.com/stan-ley-tech/P25.git",
     "directory": "packages/ui"
   },
   "publishConfig": {

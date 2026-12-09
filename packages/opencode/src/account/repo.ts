@@ -1,10 +1,10 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { eq } from "drizzle-orm"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { Effect, Layer, Option, Schema, Context } from "effect"
 
-import { Database } from "@pentestcode/core/database/database"
-import { AccountStateTable, AccountTable } from "@pentestcode/core/account/sql"
+import { Database } from "@p25/core/database/database"
+import { AccountStateTable, AccountTable } from "@p25/core/account/sql"
 import { AccessToken, AccountID, AccountRepoError, Info, OrgID, RefreshToken } from "./schema"
 import { normalizeServerUrl } from "./url"
 
@@ -35,7 +35,7 @@ export interface Interface {
   }) => Effect.Effect<void, AccountRepoError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/AccountRepo") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/AccountRepo") {}
 
 export const use = serviceUse(Service)
 

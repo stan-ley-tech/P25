@@ -1,5 +1,5 @@
 import type { JSX } from "solid-js"
-import { DockShell, DockTray } from "@pentestcode/ui/dock-surface"
+import { DockShell, DockTray } from "@p25/ui/dock-surface"
 
 export function DockPrompt(props: {
   kind: "question" | "permission"

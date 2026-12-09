@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Effect, Exit, Fiber } from "effect"
-import { define } from "@pentestcode/plugin/v2/effect"
-import { AgentV2 } from "@pentestcode/core/agent"
-import { PluginV2 } from "@pentestcode/core/plugin"
+import { define } from "@p25/plugin/v2/effect"
+import { AgentV2 } from "@p25/core/agent"
+import { PluginV2 } from "@p25/core/plugin"
 import { testEffect } from "./lib/effect"
 import { PluginTestLayer } from "./plugin/fixture"
 

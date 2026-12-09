@@ -1,4 +1,4 @@
-import type { LocationRef } from "@pentestcode/sdk/v2"
+import type { LocationRef } from "@p25/sdk/v2"
 import { createContext, useContext, type Accessor, type ParentProps } from "solid-js"
 
 const context = createContext<Accessor<LocationRef | undefined>>()

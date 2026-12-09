@@ -1,7 +1,7 @@
 export * as ProjectSchema from "./schema"
 
 import { Schema } from "effect"
-import { Project } from "@pentestcode/schema/project"
+import { Project } from "@p25/schema/project"
 import { AbsolutePath } from "../schema"
 
 export const ID = Project.ID

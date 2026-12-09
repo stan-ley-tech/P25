@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import { Option, Redacted } from "effect"
-import { Flag } from "@pentestcode/core/flag/flag"
+import { Flag } from "@p25/core/flag/flag"
 import { ServerAuth } from "../../src/server/auth"
 
 const original = {

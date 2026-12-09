@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { Script } from "@pentestcode/script"
+import { Script } from "@p25/script"
 import { $ } from "bun"
 import { rm } from "node:fs/promises"
 import { fileURLToPath } from "node:url"

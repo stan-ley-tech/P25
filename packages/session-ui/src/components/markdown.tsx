@@ -1,7 +1,7 @@
-import { useMarked } from "@pentestcode/ui/context/marked"
-import { useI18n } from "@pentestcode/ui/context/i18n"
+import { useMarked } from "@p25/ui/context/marked"
+import { useI18n } from "@p25/ui/context/i18n"
 import morphdom from "morphdom"
-import { checksum } from "@pentestcode/core/util/encode"
+import { checksum } from "@p25/core/util/encode"
 import {
   type Accessor,
   type ComponentProps,
@@ -15,9 +15,9 @@ import {
   splitProps,
 } from "solid-js"
 import { isServer, render } from "solid-js/web"
-import { Icon as IconV2 } from "@pentestcode/ui/v2/icon"
-import { IconButtonV2 } from "@pentestcode/ui/v2/icon-button-v2"
-import { TooltipV2 } from "@pentestcode/ui/v2/tooltip-v2"
+import { Icon as IconV2 } from "@p25/ui/v2/icon"
+import { IconButtonV2 } from "@p25/ui/v2/icon-button-v2"
+import { TooltipV2 } from "@p25/ui/v2/tooltip-v2"
 import { bundledLanguages } from "shiki"
 import { canReusePendingBlock, project, type Block, type Projection } from "./markdown-stream"
 import {

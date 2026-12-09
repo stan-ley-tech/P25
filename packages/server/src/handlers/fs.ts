@@ -1,5 +1,5 @@
-import { FileSystem } from "@pentestcode/core/filesystem"
-import { RelativePath } from "@pentestcode/core/schema"
+import { FileSystem } from "@p25/core/filesystem"
+import { RelativePath } from "@p25/core/schema"
 import { Effect } from "effect"
 import { HttpServerResponse } from "effect/unstable/http"
 import { HttpApiBuilder } from "effect/unstable/httpapi"

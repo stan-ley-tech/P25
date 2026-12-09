@@ -1,21 +1,21 @@
-import { Database } from "@pentestcode/core/database/database"
-import { LocationServiceMap } from "@pentestcode/core/location-services"
-import { Location } from "@pentestcode/core/location"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { SessionV2 } from "@pentestcode/core/session"
-import { SessionTable } from "@pentestcode/core/session/sql"
-import { WorkspaceV2 } from "@pentestcode/core/workspace"
+import { Database } from "@p25/core/database/database"
+import { LocationServiceMap } from "@p25/core/location-services"
+import { Location } from "@p25/core/location"
+import { AbsolutePath } from "@p25/core/schema"
+import { SessionV2 } from "@p25/core/session"
+import { SessionTable } from "@p25/core/session/sql"
+import { WorkspaceV2 } from "@p25/core/workspace"
 import { eq } from "drizzle-orm"
 import { Effect, Layer, Schema } from "effect"
 import { HttpRouter } from "effect/unstable/http"
 import { HttpApiMiddleware } from "effect/unstable/httpapi"
-import { InvalidRequestError, SessionNotFoundError } from "@pentestcode/protocol/errors"
+import { InvalidRequestError, SessionNotFoundError } from "@p25/protocol/errors"
 import type { LocationServices } from "../location"
 
 export class SessionLocationMiddleware extends HttpApiMiddleware.Service<
   SessionLocationMiddleware,
   { provides: LocationServices }
->()("@pentestcode/HttpApiSessionLocation", {
+>()("@p25/HttpApiSessionLocation", {
   error: [InvalidRequestError, SessionNotFoundError],
 }) {}
 

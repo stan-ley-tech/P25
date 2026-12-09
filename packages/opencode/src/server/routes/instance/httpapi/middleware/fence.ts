@@ -1,5 +1,5 @@
-import { Flag } from "@pentestcode/core/flag/flag"
-import { Database } from "@pentestcode/core/database/database"
+import { Flag } from "@p25/core/flag/flag"
+import { Database } from "@p25/core/database/database"
 import { Effect } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
 import * as Fence from "@/server/shared/fence"

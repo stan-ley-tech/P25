@@ -1,4 +1,4 @@
-import type { FileContent } from "@pentestcode/sdk/v2"
+import type { FileContent } from "@p25/sdk/v2"
 
 export type MediaKind = "image" | "audio" | "svg"
 

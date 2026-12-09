@@ -17,7 +17,7 @@ export const Entry = Schema.Union([
   }),
 ]).pipe((schema) => schema)
 
-// Keep this list aligned with the builtin servers in pentestcode's LSP runtime.
+// Keep this list aligned with the builtin servers in p25's LSP runtime.
 // Custom servers must declare extensions because the runtime cannot infer them.
 export const builtinServerIds = [
   "deno",

@@ -1,7 +1,7 @@
-import { Event } from "@pentestcode/schema/event"
-import { EventManifest } from "@pentestcode/schema/event-manifest"
-import { Location } from "@pentestcode/schema/location"
-import type { Definition } from "@pentestcode/schema/event"
+import { Event } from "@p25/schema/event"
+import { EventManifest } from "@p25/schema/event-manifest"
+import { Location } from "@p25/schema/location"
+import type { Definition } from "@p25/schema/event"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
 

@@ -1,4 +1,4 @@
-import { SkillV2 } from "@pentestcode/core/skill"
+import { SkillV2 } from "@p25/core/skill"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 import { response } from "../location"

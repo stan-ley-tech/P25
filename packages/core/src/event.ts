@@ -1,19 +1,19 @@
 export * as EventV2 from "./event"
 
 import { Cause, Context, Effect, Layer, Option, PubSub, Queue, Schema, Stream } from "effect"
-import { Event } from "@pentestcode/schema/event"
-import type { Data, Definition, Payload } from "@pentestcode/schema/event"
+import { Event } from "@p25/schema/event"
+import type { Data, Definition, Payload } from "@p25/schema/event"
 import { and, asc, eq, gt, inArray } from "drizzle-orm"
 import { Database } from "./database/database"
 import { EventSequenceTable, EventTable } from "./event/sql"
 import { Location } from "./location"
 import { makeGlobalNode } from "./effect/app-node"
 import { isDeepStrictEqual } from "node:util"
-import { Durable } from "@pentestcode/schema/durable-event-manifest"
+import { Durable } from "@p25/schema/durable-event-manifest"
 
 export const ID = Event.ID
-export type ID = import("@pentestcode/schema/event").ID
-export type { Data, Definition, Payload } from "@pentestcode/schema/event"
+export type ID = import("@p25/schema/event").ID
+export type { Data, Definition, Payload } from "@p25/schema/event"
 
 export type Subscriber<D extends Definition = Definition> = (event: Payload<D>) => Effect.Effect<void>
 export type Unsubscribe = Effect.Effect<void>
@@ -147,7 +147,7 @@ export interface Interface {
   readonly claim: (aggregateID: string, ownerID: string) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Event") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Event") {}
 
 export const allBounded = (events: Interface, capacity: number) =>
   Effect.gen(function* () {

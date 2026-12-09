@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { Reference } from "@pentestcode/core/reference"
-import { ReferenceGuidance } from "@pentestcode/core/reference/guidance"
-import { SystemContext } from "@pentestcode/core/system-context/index"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { AbsolutePath } from "@p25/core/schema"
+import { Reference } from "@p25/core/reference"
+import { ReferenceGuidance } from "@p25/core/reference/guidance"
+import { SystemContext } from "@p25/core/system-context/index"
 import { it } from "./lib/effect"
 
 const guidanceLayer = (referenceLayer: Layer.Layer<Reference.Service>) =>

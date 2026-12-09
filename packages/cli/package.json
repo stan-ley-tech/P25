@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/cli",
+  "name": "@p25/cli",
   "version": "0.2.8",
   "type": "module",
   "license": "MIT",
@@ -17,10 +17,10 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@pentestcode/core": "workspace:*",
-    "@pentestcode/sdk": "workspace:*",
-    "@pentestcode/server": "workspace:*",
-    "@pentestcode/tui": "workspace:*",
+    "@p25/core": "workspace:*",
+    "@p25/sdk": "workspace:*",
+    "@p25/server": "workspace:*",
+    "@p25/tui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@parcel/watcher": "2.5.1",
@@ -28,7 +28,7 @@
     "solid-js": "catalog:"
   },
   "devDependencies": {
-    "@pentestcode/script": "workspace:*",
+    "@p25/script": "workspace:*",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native-preview": "catalog:"

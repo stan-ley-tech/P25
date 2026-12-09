@@ -1,22 +1,22 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { path } from "@pentestcode/core/effect/app-node-platform"
-import { Global } from "@pentestcode/core/global"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { path } from "@p25/core/effect/app-node-platform"
+import { Global } from "@p25/core/global"
 import { InstanceStore } from "@/project/instance-store"
 import { Project } from "@/project/project"
-import { Database } from "@pentestcode/core/database/database"
+import { Database } from "@p25/core/database/database"
 import { eq } from "drizzle-orm"
-import { ProjectTable } from "@pentestcode/core/project/sql"
-import type { ProjectV2 } from "@pentestcode/core/project"
-import { Slug } from "@pentestcode/core/util/slug"
+import { ProjectTable } from "@p25/core/project/sql"
+import type { ProjectV2 } from "@p25/core/project"
+import { Slug } from "@p25/core/util/slug"
 import { errorMessage } from "../util/error"
 import { GlobalBus } from "@/bus/global"
 import { Git } from "@/git"
 import { Effect, Layer, Path, Schema, Scope, Context } from "effect"
 import { ChildProcess } from "effect/unstable/process"
-import { FSUtil } from "@pentestcode/core/fs-util"
-import { AppProcess } from "@pentestcode/core/process"
+import { FSUtil } from "@p25/core/fs-util"
+import { AppProcess } from "@p25/core/process"
 import { InstanceState } from "@/effect/instance-state"
-import { WorktreeEvent } from "@pentestcode/schema/worktree-event"
+import { WorktreeEvent } from "@p25/schema/worktree-event"
 
 export const Event = WorktreeEvent
 
@@ -125,7 +125,7 @@ export interface Interface {
   readonly reset: (input: ResetInput) => Effect.Effect<boolean, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Worktree") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Worktree") {}
 
 type GitResult = { code: number; text: string; stderr: string }
 
@@ -180,7 +180,7 @@ const layer: Layer.Layer<
       const ctx = yield* InstanceState.context
       for (const attempt of Array.from({ length: MAX_NAME_ATTEMPTS }, (_, i) => i)) {
         const name = input.name ? (attempt === 0 ? input.name : `${input.name}-${Slug.create()}`) : Slug.create()
-        const branch = input.detached ? undefined : `pentestcode/${name}`
+        const branch = input.detached ? undefined : `p25/${name}`
         const directory = pathSvc.join(input.root, name)
 
         if (yield* fs.exists(directory).pipe(Effect.orDie)) continue

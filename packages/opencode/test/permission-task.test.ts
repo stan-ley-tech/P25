@@ -1,5 +1,5 @@
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { PermissionV1 } from "@p25/core/v1/permission"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { describe, test, expect } from "bun:test"
 import { Effect } from "effect"
 import { Permission } from "../src/permission"

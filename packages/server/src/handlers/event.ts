@@ -1,5 +1,5 @@
-import { EventV2 } from "@pentestcode/core/event"
-import { OpenCodeEvent } from "@pentestcode/protocol/groups/event"
+import { EventV2 } from "@p25/core/event"
+import { OpenCodeEvent } from "@p25/protocol/groups/event"
 import { Effect, Schema, Stream } from "effect"
 import { HttpServerResponse } from "effect/unstable/http"
 import { HttpApiBuilder } from "effect/unstable/httpapi"

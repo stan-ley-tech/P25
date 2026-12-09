@@ -8,8 +8,8 @@ export function publish(port: number, domain?: string) {
   if (bonjour) unpublish()
 
   try {
-    const host = domain ?? "pentestcode.local"
-    const name = `pentestcode-${port}`
+    const host = domain ?? "p25.local"
+    const name = `p25-${port}`
     bonjour = new Bonjour()
     const service = bonjour.publish({
       name,

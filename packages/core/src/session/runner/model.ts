@@ -1,11 +1,11 @@
 export * as SessionRunnerModel from "./model"
 
 import { makeLocationNode } from "../../effect/app-node"
-import { type Model } from "@pentestcode/llm"
-import * as AnthropicMessages from "@pentestcode/llm/protocols/anthropic-messages"
-import * as OpenAICompatibleChat from "@pentestcode/llm/protocols/openai-compatible-chat"
-import * as OpenAIResponses from "@pentestcode/llm/protocols/openai-responses"
-import { Auth, type AnyRoute } from "@pentestcode/llm/route"
+import { type Model } from "@p25/llm"
+import * as AnthropicMessages from "@p25/llm/protocols/anthropic-messages"
+import * as OpenAICompatibleChat from "@p25/llm/protocols/openai-compatible-chat"
+import * as OpenAIResponses from "@p25/llm/protocols/openai-responses"
+import { Auth, type AnyRoute } from "@p25/llm/route"
 import { Context, Effect, Layer, Schema } from "effect"
 import { produce } from "immer"
 import { Catalog } from "../../catalog"
@@ -75,7 +75,7 @@ export interface Interface {
   readonly resolve: (session: SessionSchema.Info) => Effect.Effect<Model, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/SessionRunnerModel") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/SessionRunnerModel") {}
 
 /** Test or embedding seam for supplying a model resolver directly. */
 export const layerWith = (resolve: Interface["resolve"]) => Layer.succeed(Service, Service.of({ resolve }))

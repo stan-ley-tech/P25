@@ -1,6 +1,6 @@
-import { run as runTui, type TuiInput } from "@pentestcode/tui"
-import { Global } from "@pentestcode/core/global"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
+import { run as runTui, type TuiInput } from "@p25/tui"
+import { Global } from "@p25/core/global"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
 import { Effect } from "effect"
 
 export function run(input: TuiInput) {

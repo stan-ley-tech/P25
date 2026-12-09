@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/protocol",
+  "name": "@p25/protocol",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@pentestcode/schema": "workspace:*",
+    "@p25/schema": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

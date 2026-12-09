@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { LLMEvent, ToolFailure } from "@pentestcode/llm"
-import { LLMClient, RequestExecutor, WebSocketExecutor, type LLMClientShape } from "@pentestcode/llm/route"
+import { LLMEvent, ToolFailure } from "@p25/llm"
+import { LLMClient, RequestExecutor, WebSocketExecutor, type LLMClientShape } from "@p25/llm/route"
 import { jsonSchema, tool, type ModelMessage, type Tool } from "ai"
 import { Effect, Fiber, Layer, Stream } from "effect"
 import { FetchHttpClient } from "effect/unstable/http"
@@ -10,8 +10,8 @@ import type { Provider } from "@/provider/provider"
 
 import { OAUTH_DUMMY_KEY } from "@/auth"
 import { testEffect } from "../lib/effect"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { ModelV2 } from "@pentestcode/core/model"
+import { ProviderV2 } from "@p25/core/provider"
+import { ModelV2 } from "@p25/core/model"
 
 const baseModel: Provider.Model = {
   id: ModelV2.ID.make("gpt-5-mini"),

@@ -1,18 +1,18 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
-import { Slug } from "@pentestcode/core/util/slug"
-import { SessionV1 } from "@pentestcode/core/v1/session"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { PermissionV1 } from "@p25/core/v1/permission"
+import { Slug } from "@p25/core/util/slug"
+import { SessionV1 } from "@p25/core/v1/session"
+import { serviceUse } from "@p25/core/effect/service-use"
 import path from "path"
 import { BackgroundJob } from "@/background/job"
 import { Decimal } from "decimal.js"
-import type { ProviderMetadata, Usage } from "@pentestcode/llm"
-import { InstallationVersion } from "@pentestcode/core/installation/version"
-import { Database } from "@pentestcode/core/database/database"
+import type { ProviderMetadata, Usage } from "@p25/llm"
+import { InstallationVersion } from "@p25/core/installation/version"
+import { Database } from "@p25/core/database/database"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { SessionV2 } from "@pentestcode/core/session"
-import * as SessionExecutionLocal from "@pentestcode/core/session/execution/local"
-import { locationServiceMapLayer } from "@pentestcode/core/location-services"
+import { SessionV2 } from "@p25/core/session"
+import * as SessionExecutionLocal from "@p25/core/session/execution/local"
+import { locationServiceMapLayer } from "@p25/core/location-services"
 
 import { NotFoundError } from "@/storage/storage"
 import { eq } from "drizzle-orm"
@@ -26,24 +26,24 @@ import { inArray } from "drizzle-orm"
 import { lt } from "drizzle-orm"
 import { or } from "drizzle-orm"
 import type { SQL } from "drizzle-orm"
-import { PartTable, SessionTable } from "@pentestcode/core/session/sql"
-import { ProjectTable } from "@pentestcode/core/project/sql"
+import { PartTable, SessionTable } from "@p25/core/session/sql"
+import { ProjectTable } from "@p25/core/project/sql"
 import { MessageV2 } from "./message-v2"
 import type { InstanceContext } from "../project/instance-context"
 import { InstanceState } from "@/effect/instance-state"
 import { Snapshot } from "@/snapshot"
-import { ProjectV2 } from "@pentestcode/core/project"
-import { WorkspaceV2 } from "@pentestcode/core/workspace"
+import { ProjectV2 } from "@p25/core/project"
+import { WorkspaceV2 } from "@p25/core/workspace"
 import { SessionID, MessageID, PartID } from "./schema"
 
 import type { Provider } from "@/provider/provider"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import { Effect, Layer, Option, Context, Schema, Types } from "effect"
-import { NonNegativeInt, optional } from "@pentestcode/core/schema"
+import { NonNegativeInt, optional } from "@p25/core/schema"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { ModelV2 } from "@pentestcode/core/model"
-import { SessionMessage } from "@pentestcode/schema/session-message"
+import { ProviderV2 } from "@p25/core/provider"
+import { ModelV2 } from "@p25/core/model"
+import { SessionMessage } from "@p25/schema/session-message"
 
 const parentTitlePrefix = "New session - "
 const childTitlePrefix = "Child session - "
@@ -330,7 +330,7 @@ export const Event = {
 
 export function plan(input: { slug: string; time: { created: number } }, instance: InstanceContext) {
   const base = instance.project.vcs
-    ? path.join(instance.worktree, ".pentestcode", "plans")
+    ? path.join(instance.worktree, ".p25", "plans")
     : path.join(Global.Path.data, "plans")
   return path.join(base, [input.time.created, input.slug].join("-") + ".md")
 }
@@ -473,7 +473,7 @@ export interface Interface {
   ) => Effect.Effect<Option.Option<SessionV1.WithParts>, NotFound>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Session") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Session") {}
 
 export const use = serviceUse(Service)
 

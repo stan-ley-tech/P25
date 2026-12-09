@@ -2,21 +2,21 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Equal, Hash, Schema } from "effect"
-import { Tool } from "@pentestcode/core/tool/tool"
-import { define } from "@pentestcode/plugin/v2/effect"
-import { AgentV2 } from "@pentestcode/core/agent"
-import { Catalog } from "@pentestcode/core/catalog"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { LocationServiceMap } from "@pentestcode/core/location-services"
-import { Location } from "@pentestcode/core/location"
-import { PluginV2 } from "@pentestcode/core/plugin"
-import { ModelV2 } from "@pentestcode/core/model"
-import { ProjectV2 } from "@pentestcode/core/project"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { AbsolutePath } from "@pentestcode/core/schema"
-import { SessionV2 } from "@pentestcode/core/session"
-import { SessionRunnerModel } from "@pentestcode/core/session/runner/model"
+import { Tool } from "@p25/core/tool/tool"
+import { define } from "@p25/plugin/v2/effect"
+import { AgentV2 } from "@p25/core/agent"
+import { Catalog } from "@p25/core/catalog"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { LocationServiceMap } from "@p25/core/location-services"
+import { Location } from "@p25/core/location"
+import { PluginV2 } from "@p25/core/plugin"
+import { ModelV2 } from "@p25/core/model"
+import { ProjectV2 } from "@p25/core/project"
+import { ProviderV2 } from "@p25/core/provider"
+import { AbsolutePath } from "@p25/core/schema"
+import { SessionV2 } from "@p25/core/session"
+import { SessionRunnerModel } from "@p25/core/session/runner/model"
 import { tmpdir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { toolDefinitions } from "./lib/tool"
@@ -78,7 +78,7 @@ describe("LocationServiceMap", () => {
           })
           yield* Effect.promise(() =>
             fs.writeFile(
-              path.join(blocked.path, "pentestcode.json"),
+              path.join(blocked.path, "p25.json"),
               JSON.stringify({
                 experimental: { policies: [{ effect: "deny", action: "provider.use", resource: "test" }] },
               }),
@@ -144,7 +144,7 @@ describe("LocationServiceMap", () => {
           const location = Location.Ref.make({ directory: AbsolutePath.make(dir.path) })
           yield* Effect.promise(() =>
             fs.writeFile(
-              path.join(dir.path, "pentestcode.json"),
+              path.join(dir.path, "p25.json"),
               JSON.stringify({
                 providers: {
                   unavailable: {

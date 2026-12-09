@@ -1,10 +1,10 @@
 import path from "path"
 import { NodeFileSystem } from "@effect/platform-node"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { FSUtil } from "@p25/core/fs-util"
 import { describe, expect, test } from "bun:test"
 import { Effect, FileSystem, Layer } from "effect"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import {
   createVariantRuntime,
   cycleVariant,

@@ -11,8 +11,8 @@ export const ZenmuxPlugin = define({
           if (item.provider.api.package !== "@ai-sdk/openai-compatible") continue
           if (item.provider.api.url !== "https://zenmux.ai/api/v1") continue
           evt.provider.update(item.provider.id, (provider) => {
-            provider.request.headers["HTTP-Referer"] ??= "https://github.com/s0ld13rr/pentestcode"
-            provider.request.headers["X-Title"] ??= "pentestcode"
+            provider.request.headers["HTTP-Referer"] ??= "https://github.com/stan-ley-tech/P25"
+            provider.request.headers["X-Title"] ??= "p25"
           })
         }
       }),

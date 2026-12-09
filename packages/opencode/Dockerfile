@@ -7,12 +7,12 @@ ENV BUN_RUNTIME_TRANSPILER_CACHE_PATH=${BUN_RUNTIME_TRANSPILER_CACHE_PATH}
 RUN apk add libgcc libstdc++ ripgrep
 
 FROM base AS build-amd64
-COPY dist/pentestcode-linux-x64-baseline-musl/bin/pentestcode /usr/local/bin/pentestcode
+COPY dist/p25-linux-x64-baseline-musl/bin/p25 /usr/local/bin/p25
 
 FROM base AS build-arm64
-COPY dist/pentestcode-linux-arm64-musl/bin/pentestcode /usr/local/bin/pentestcode
+COPY dist/p25-linux-arm64-musl/bin/p25 /usr/local/bin/p25
 
 ARG TARGETARCH
 FROM build-${TARGETARCH}
-RUN pentestcode --version
-ENTRYPOINT ["pentestcode"]
+RUN p25 --version
+ENTRYPOINT ["p25"]

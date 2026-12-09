@@ -1,7 +1,7 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { httpClient } from "@pentestcode/core/effect/app-node-platform"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { httpClient } from "@p25/core/effect/app-node-platform"
 import { Cache, Clock, Duration, Effect, Layer, Option, Schema, SchemaGetter, Context } from "effect"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import {
   FetchHttpClient,
   HttpClient,
@@ -134,7 +134,7 @@ class TokenRefreshRequest extends Schema.Class<TokenRefreshRequest>("TokenRefres
   client_id: Schema.String,
 }) {}
 
-const clientId = "pentestcode-cli"
+const clientId = "p25-cli"
 const eagerRefreshThreshold = Duration.minutes(5)
 const eagerRefreshThresholdMs = Duration.toMillis(eagerRefreshThreshold)
 
@@ -182,7 +182,7 @@ export interface Interface {
   readonly poll: (input: Login) => Effect.Effect<PollResult, AccountError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Account") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Account") {}
 
 export const use = serviceUse(Service)
 

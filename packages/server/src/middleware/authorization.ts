@@ -1,8 +1,8 @@
 import { ServerAuth } from "../auth"
-import { UnauthorizedError } from "@pentestcode/protocol/errors"
-import { Authorization } from "@pentestcode/protocol/middleware/authorization"
-export { Authorization } from "@pentestcode/protocol/middleware/authorization"
-import { hasPtyConnectTicketURL } from "@pentestcode/protocol/groups/pty"
+import { UnauthorizedError } from "@p25/protocol/errors"
+import { Authorization } from "@p25/protocol/middleware/authorization"
+export { Authorization } from "@p25/protocol/middleware/authorization"
+import { hasPtyConnectTicketURL } from "@p25/protocol/groups/pty"
 import { Effect, Encoding, Layer, Redacted } from "effect"
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
 

@@ -70,7 +70,7 @@ scrollFX();
 const copy=$('.copy');
 copy?.addEventListener('click',async()=>{
   try{
-    await navigator.clipboard.writeText('npm install -g pentestcode-ai');
+    await navigator.clipboard.writeText('npm install -g p25');
     copy.textContent='COPIED';
     setTimeout(()=>copy.textContent='COPY',1400);
   }catch{copy.textContent='SELECT MANUALLY';}

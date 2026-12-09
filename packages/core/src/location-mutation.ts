@@ -58,7 +58,7 @@ export interface Interface {
   readonly resolve: (input: ResolveInput) => Effect.Effect<Target, PathError | FSUtil.Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/LocationMutation") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/LocationMutation") {}
 
 interface ResolvedPath {
   readonly canonical: string

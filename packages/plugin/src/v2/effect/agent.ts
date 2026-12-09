@@ -1,4 +1,4 @@
-import type { AgentV2Info } from "@pentestcode/sdk/v2/types"
+import type { AgentV2Info } from "@p25/sdk/v2/types"
 import type { Hooks } from "./registration.js"
 
 export interface AgentDraft {

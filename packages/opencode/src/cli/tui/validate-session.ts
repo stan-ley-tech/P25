@@ -1,4 +1,4 @@
-import { createOpencodeClient } from "@pentestcode/sdk/v2"
+import { createOpencodeClient } from "@p25/sdk/v2"
 import { SessionID } from "@/session/schema"
 import { Schema } from "effect"
 

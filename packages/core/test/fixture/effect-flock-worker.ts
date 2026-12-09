@@ -1,9 +1,9 @@
 import fs from "fs/promises"
 import os from "os"
 import { Effect } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { EffectFlock } from "@pentestcode/core/util/effect-flock"
-import { Global } from "@pentestcode/core/global"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { EffectFlock } from "@p25/core/util/effect-flock"
+import { Global } from "@p25/core/global"
 
 type Msg = {
   key: string

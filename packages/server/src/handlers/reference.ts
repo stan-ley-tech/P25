@@ -1,4 +1,4 @@
-import { Reference } from "@pentestcode/core/reference"
+import { Reference } from "@p25/core/reference"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
 import { response } from "../location"

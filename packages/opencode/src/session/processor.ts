@@ -1,7 +1,7 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { PermissionV1 } from "@p25/core/v1/permission"
 import { Image } from "@/image/image"
-import { SessionV1 } from "@pentestcode/core/v1/session"
+import { SessionV1 } from "@p25/core/v1/session"
 import { Cause, Deferred, Effect, Exit, Layer, Context, Scope, Schema } from "effect"
 import * as Stream from "effect/Stream"
 import { Agent } from "@/agent/agent"
@@ -23,8 +23,8 @@ import { Question } from "@/question"
 import { errorMessage } from "@/util/error"
 import { isRecord } from "@/util/record"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { Database } from "@pentestcode/core/database/database"
-import { Usage, type LLMEvent } from "@pentestcode/llm"
+import { Database } from "@p25/core/database/database"
+import { Usage, type LLMEvent } from "@p25/llm"
 
 const DOOM_LOOP_THRESHOLD = 3
 export type Result = "compact" | "stop" | "continue"
@@ -76,7 +76,7 @@ interface ProcessorContext extends Input {
 
 type StreamEvent = LLMEvent
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/SessionProcessor") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/SessionProcessor") {}
 
 const layer = Layer.effect(
   Service,

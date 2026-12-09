@@ -1,6 +1,6 @@
-import { AgentV2 } from "@pentestcode/core/agent"
-import { SessionMessage } from "@pentestcode/core/session/message"
-import { ToolRegistry } from "@pentestcode/core/tool/registry"
+import { AgentV2 } from "@p25/core/agent"
+import { SessionMessage } from "@p25/core/session/message"
+import { ToolRegistry } from "@p25/core/tool/registry"
 import { Effect } from "effect"
 
 export const toolIdentity = {

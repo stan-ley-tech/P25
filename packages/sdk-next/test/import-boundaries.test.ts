@@ -20,7 +20,7 @@ async function bundleInputs() {
   const entrypoint = join(temporary, "index.ts")
   const metafile = join(temporary, "meta.json")
   try {
-    await Bun.write(entrypoint, 'export * from "@pentestcode/sdk-next"')
+    await Bun.write(entrypoint, 'export * from "@p25/sdk-next"')
     const child = Bun.spawn(
       [
         process.execPath,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { Patch } from "@pentestcode/core/patch"
+import { Patch } from "@p25/core/patch"
 
 describe("Patch", () => {
   test("parses add, update, and delete hunks", () => {

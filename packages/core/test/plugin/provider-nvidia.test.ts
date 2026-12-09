@@ -1,11 +1,11 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@pentestcode/core/catalog"
-import { PluginV2 } from "@pentestcode/core/plugin"
-import { PluginHost } from "@pentestcode/core/plugin/host"
-import { ProviderPlugins } from "@pentestcode/core/plugin/provider"
-import { NvidiaPlugin } from "@pentestcode/core/plugin/provider/nvidia"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { Catalog } from "@p25/core/catalog"
+import { PluginV2 } from "@p25/core/plugin"
+import { PluginHost } from "@p25/core/plugin/host"
+import { ProviderPlugins } from "@p25/core/plugin/provider"
+import { NvidiaPlugin } from "@p25/core/plugin/provider/nvidia"
+import { ProviderV2 } from "@p25/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -39,9 +39,9 @@ describe("NvidiaPlugin", () => {
       yield* addPlugin()
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia")))?.request.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-        "X-Title": "pentestcode",
-        "X-BILLING-INVOKE-ORIGIN": "PentestCode",
+        "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+        "X-Title": "p25",
+        "X-BILLING-INVOKE-ORIGIN": "P25",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter))?.request.headers).toEqual({})
     }),
@@ -62,9 +62,9 @@ describe("NvidiaPlugin", () => {
       yield* addPlugin()
 
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia")))?.request.headers).toEqual({
-        "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-        "X-Title": "pentestcode",
-        "X-BILLING-INVOKE-ORIGIN": "PentestCode",
+        "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+        "X-Title": "p25",
+        "X-BILLING-INVOKE-ORIGIN": "P25",
       })
     }),
   )
@@ -88,8 +88,8 @@ describe("NvidiaPlugin", () => {
       yield* addPlugin()
 
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia")))?.request.headers).toEqual({
-        "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-        "X-Title": "pentestcode",
+        "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+        "X-Title": "p25",
         "X-BILLING-INVOKE-ORIGIN": "CustomOrigin",
       })
     }),

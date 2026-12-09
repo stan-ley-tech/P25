@@ -1,5 +1,5 @@
 import type { Argv, InferredOptionTypes } from "yargs"
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
+import { ConfigV1 } from "@p25/core/v1/config/config"
 import type { Config } from "@/config/config"
 import { Effect } from "effect"
 
@@ -21,8 +21,8 @@ const options = {
   },
   "mdns-domain": {
     type: "string" as const,
-    describe: "custom domain name for mDNS service (default: pentestcode.local)",
-    default: "pentestcode.local",
+    describe: "custom domain name for mDNS service (default: p25.local)",
+    default: "p25.local",
   },
   cors: {
     type: "string" as const,

@@ -5,7 +5,7 @@ import { createWrapper } from "@parcel/watcher/wrapper"
 import type ParcelWatcher from "@parcel/watcher"
 import { makeLocationNode } from "../effect/app-node"
 import { Cause, Context, Effect, Layer } from "effect"
-import { FileSystemWatcher } from "@pentestcode/schema/filesystem-watcher"
+import { FileSystemWatcher } from "@p25/schema/filesystem-watcher"
 import path from "path"
 import { Config } from "../config"
 import { EventV2 } from "../event"
@@ -52,7 +52,7 @@ export const hasNativeBinding = () => !!watcher()
 
 export interface Interface {}
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/FileWatcher") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/FileWatcher") {}
 
 const layer = Layer.effect(
   Service,

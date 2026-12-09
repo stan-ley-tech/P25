@@ -1,5 +1,5 @@
-import { MoveSession } from "@pentestcode/core/control-plane/move-session"
-import { SessionV2 } from "@pentestcode/core/session"
+import { MoveSession } from "@p25/core/control-plane/move-session"
+import { SessionV2 } from "@p25/core/session"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { RootHttpApi } from "../api"

@@ -1,13 +1,13 @@
 import { describe, expect } from "bun:test"
-import { makeGlobalNode } from "@pentestcode/core/effect/app-node"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { httpClient } from "@pentestcode/core/effect/app-node-platform"
+import { makeGlobalNode } from "@p25/core/effect/app-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { httpClient } from "@p25/core/effect/app-node-platform"
 import { Effect, Layer, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
 import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"
 import { Installation } from "../../src/installation"
-import { InstallationChannel } from "@pentestcode/core/installation/version"
-import { CrossSpawnSpawner } from "@pentestcode/core/cross-spawn-spawner"
+import { InstallationChannel } from "@p25/core/installation/version"
+import { CrossSpawnSpawner } from "@p25/core/cross-spawn-spawner"
 import { testEffect } from "../lib/effect"
 
 const encoder = new TextEncoder()

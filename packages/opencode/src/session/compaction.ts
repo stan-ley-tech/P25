@@ -1,6 +1,6 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { SessionV1 } from "@pentestcode/core/v1/session"
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { SessionV1 } from "@p25/core/v1/session"
+import { ConfigV1 } from "@p25/core/v1/config/config"
 import { Session } from "./session"
 import { Truncate } from "../tool/truncate"
 import { SessionID, MessageID, PartID } from "./schema"
@@ -16,13 +16,13 @@ import { NotFoundError } from "@/storage/storage"
 import { Effect, Layer, Context } from "effect"
 import { InstanceState } from "@/effect/instance-state"
 import { isOverflow as overflow, usable } from "./overflow"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { EventV2Bridge } from "@/event-v2-bridge"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { ModelV2 } from "@pentestcode/core/model"
-import { buildPrompt } from "@pentestcode/core/session/compaction"
-import { SessionCompactionEvent } from "@pentestcode/schema/session-compaction-event"
+import { ProviderV2 } from "@p25/core/provider"
+import { ModelV2 } from "@p25/core/model"
+import { buildPrompt } from "@p25/core/session/compaction"
+import { SessionCompactionEvent } from "@p25/schema/session-compaction-event"
 
 export const Event = SessionCompactionEvent
 
@@ -198,7 +198,7 @@ export interface Interface {
   }) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/SessionCompaction") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/SessionCompaction") {}
 
 export const use = serviceUse(Service)
 

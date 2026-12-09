@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { SessionProjector } from "@pentestcode/core/session/projector"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { SessionProjector } from "@p25/core/session/projector"
 import { Deferred, Effect, Layer } from "effect"
 import { Project } from "@/project/project"
 import { Session as SessionNs } from "@/session/session"
-import { CrossSpawnSpawner } from "@pentestcode/core/cross-spawn-spawner"
+import { CrossSpawnSpawner } from "@p25/core/cross-spawn-spawner"
 import { provideInstance, TestInstance, tmpdirScoped } from "../fixture/fixture"
 import { testEffect } from "../lib/effect"
 

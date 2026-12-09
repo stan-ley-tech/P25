@@ -1,16 +1,16 @@
-import { Database } from "@pentestcode/core/database/database"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { httpClient } from "@pentestcode/core/effect/app-node-platform"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { EventV2 } from "@pentestcode/core/event"
-import { Credential } from "@pentestcode/core/credential"
-import { PermissionSaved } from "@pentestcode/core/permission/saved"
-import { PtyTicket } from "@pentestcode/core/pty/ticket"
-import { SessionV2 } from "@pentestcode/core/session"
-import { SessionExecution } from "@pentestcode/core/session/execution"
-import { LocationServiceMap } from "@pentestcode/core/location-service-map"
-import { SessionExecutionLocal } from "@pentestcode/core/session/execution/local"
-import { ToolOutputStore } from "@pentestcode/core/tool-output-store"
+import { Database } from "@p25/core/database/database"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { httpClient } from "@p25/core/effect/app-node-platform"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { EventV2 } from "@p25/core/event"
+import { Credential } from "@p25/core/credential"
+import { PermissionSaved } from "@p25/core/permission/saved"
+import { PtyTicket } from "@p25/core/pty/ticket"
+import { SessionV2 } from "@p25/core/session"
+import { SessionExecution } from "@p25/core/session/execution"
+import { LocationServiceMap } from "@p25/core/location-service-map"
+import { SessionExecutionLocal } from "@p25/core/session/execution/local"
+import { ToolOutputStore } from "@p25/core/tool-output-store"
 import { HttpRouter, HttpServer } from "effect/unstable/http"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Layer, Option } from "effect"
@@ -39,13 +39,13 @@ const applicationServices = LayerNode.group([
 export function createRoutes(password?: string) {
   return makeRoutes(
     password
-      ? ServerAuth.Config.configLayer({ username: "pentestcode", password: Option.some(password) })
+      ? ServerAuth.Config.configLayer({ username: "p25", password: Option.some(password) })
       : ServerAuth.Config.layer,
   )
 }
 
 export function createEmbeddedRoutes() {
-  return makeRoutes(ServerAuth.Config.configLayer({ username: "pentestcode", password: Option.none() }))
+  return makeRoutes(ServerAuth.Config.configLayer({ username: "p25", password: Option.none() }))
 }
 
 function makeRoutes<AuthError, AuthServices>(auth: Layer.Layer<ServerAuth.Config, AuthError, AuthServices>) {

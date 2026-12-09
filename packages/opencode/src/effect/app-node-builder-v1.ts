@@ -1,5 +1,5 @@
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { InstanceBootstrap } from "@/project/bootstrap"
 import { InstanceStore } from "@/project/instance-store"
 

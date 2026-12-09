@@ -3,7 +3,7 @@ import fs from "fs/promises"
 import path from "path"
 import { promisify } from "util"
 import { pathToFileURL } from "url"
-import { Repository } from "@pentestcode/core/repository"
+import { Repository } from "@p25/core/repository"
 
 const exec = promisify(execFile)
 

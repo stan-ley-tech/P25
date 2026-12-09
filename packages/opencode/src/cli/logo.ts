@@ -1,1 +1,1 @@
-export * from "@pentestcode/tui/logo"
+export * from "@p25/tui/logo"

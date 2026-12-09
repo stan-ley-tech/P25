@@ -4,6 +4,6 @@ export interface Interface {
   readonly run: Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/InstanceBootstrap") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/InstanceBootstrap") {}
 
 export * as InstanceBootstrap from "./bootstrap-service"

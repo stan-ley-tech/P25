@@ -1,33 +1,33 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import os from "os"
-import { ConfigV1 } from "@pentestcode/core/v1/config/config"
+import { ConfigV1 } from "@p25/core/v1/config/config"
 import fuzzysort from "fuzzysort"
 import { Config } from "@/config/config"
 import { mapValues, mergeDeep, omit, pickBy, sortBy } from "remeda"
 import { NoSuchModelError, type Provider as SDK } from "ai"
-import { Npm } from "@pentestcode/core/npm"
-import { Hash } from "@pentestcode/core/util/hash"
+import { Npm } from "@p25/core/npm"
+import { Hash } from "@p25/core/util/hash"
 import { Plugin } from "../plugin"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { type LanguageModelV3 } from "@ai-sdk/provider"
-import { ModelsDev } from "@pentestcode/core/models-dev"
+import { ModelsDev } from "@p25/core/models-dev"
 import { Auth } from "../auth"
 import { Env } from "../env"
-import { InstallationVersion } from "@pentestcode/core/installation/version"
+import { InstallationVersion } from "@p25/core/installation/version"
 import { iife } from "@/util/iife"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import path from "path"
 import { pathToFileURL } from "url"
 import { Effect, Layer, Context, Schema, Types } from "effect"
 import { EffectBridge } from "@/effect/bridge"
 import { InstanceState } from "@/effect/instance-state"
 import { EffectPromise } from "@/effect/promise"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { FSUtil } from "@p25/core/fs-util"
 import { isRecord } from "@/util/record"
-import { optional } from "@pentestcode/core/schema"
+import { optional } from "@p25/core/schema"
 import { ProviderTransform } from "./transform"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { ModelV2 } from "@pentestcode/core/model"
+import { ProviderV2 } from "@p25/core/provider"
+import { ModelV2 } from "@p25/core/model"
 import { ModelStatus } from "./model-status"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { ProviderError } from "./error"
@@ -364,7 +364,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
           }
 
           // Region resolution precedence (highest to lowest):
-          // 1. options.region from pentestcode.json provider config
+          // 1. options.region from p25.json provider config
           // 2. defaultRegion from AWS_REGION environment variable
           // 3. Default "us-east-1" (baked into defaultRegion)
           const region = options?.region ?? defaultRegion
@@ -447,9 +447,9 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-            "X-Title": "pentestcode",
-            "X-Source": "pentestcode",
+            "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+            "X-Title": "p25",
+            "X-Source": "p25",
           },
         },
       }),
@@ -458,8 +458,8 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-            "X-Title": "pentestcode",
+            "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+            "X-Title": "p25",
           },
         },
       }),
@@ -468,9 +468,9 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: provider.source === "config",
         options: {
           headers: {
-            "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-            "X-Title": "pentestcode",
-            "X-BILLING-INVOKE-ORIGIN": "PentestCode",
+            "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+            "X-Title": "p25",
+            "X-BILLING-INVOKE-ORIGIN": "P25",
           },
         },
       }),
@@ -479,8 +479,8 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "http-referer": "https://github.com/s0ld13rr/pentestcode",
-            "x-title": "pentestcode",
+            "http-referer": "https://github.com/stan-ley-tech/P25",
+            "x-title": "p25",
           },
         },
       }),
@@ -585,8 +585,8 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-            "X-Title": "pentestcode",
+            "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+            "X-Title": "p25",
           },
         },
       }),
@@ -607,7 +607,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
       const directory = yield* InstanceState.directory
 
       const aiGatewayHeaders = {
-        "User-Agent": `pentestcode/${InstallationVersion} gitlab-ai-provider/${GITLAB_PROVIDER_VERSION} (${os.platform()} ${os.release()}; ${os.arch()})`,
+        "User-Agent": `p25/${InstallationVersion} gitlab-ai-provider/${GITLAB_PROVIDER_VERSION} (${os.platform()} ${os.release()}; ${os.arch()})`,
         "anthropic-beta": "context-1m-2025-08-07",
         ...providerConfig?.options?.aiGatewayHeaders,
       }
@@ -740,7 +740,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         options: {
           apiKey,
           headers: {
-            "User-Agent": `pentestcode/${InstallationVersion} cloudflare-workers-ai (${os.platform()} ${os.release()}; ${os.arch()})`,
+            "User-Agent": `p25/${InstallationVersion} cloudflare-workers-ai (${os.platform()} ${os.release()}; ${os.arch()})`,
           },
         },
         async getModel(sdk: any, modelID: string) {
@@ -785,7 +785,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
       if (!apiToken) {
         throw new Error(
           "CLOUDFLARE_API_TOKEN (or CF_AIG_TOKEN) is required for Cloudflare AI Gateway. " +
-            "Set it via environment variable or run `pentestcode auth cloudflare-ai-gateway`.",
+            "Set it via environment variable or run `p25 auth cloudflare-ai-gateway`.",
         )
       }
 
@@ -808,7 +808,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         skipCache: input.options?.skipCache,
         collectLog: input.options?.collectLog,
         headers: {
-          "User-Agent": `pentestcode/${InstallationVersion} cloudflare-ai-gateway (${os.platform()} ${os.release()}; ${os.arch()})`,
+          "User-Agent": `p25/${InstallationVersion} cloudflare-ai-gateway (${os.platform()} ${os.release()}; ${os.arch()})`,
         },
       }
 
@@ -834,7 +834,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "X-Cerebras-3rd-Party-Integration": "pentestcode",
+            "X-Cerebras-3rd-Party-Integration": "p25",
           },
         },
       }),
@@ -843,8 +843,8 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
         autoload: false,
         options: {
           headers: {
-            "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-            "X-Title": "pentestcode",
+            "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+            "X-Title": "p25",
           },
         },
       }),
@@ -871,7 +871,7 @@ function custom(dep: CustomDep): Record<string, CustomLoader> {
           autoload: false,
           async getModel() {
             throw new Error(
-              `Snowflake Cortex: missing credentials (${missing}). Provide a bearer token (OAuth, JWT, or PAT) via env var, pentestcode auth, or provider options.`,
+              `Snowflake Cortex: missing credentials (${missing}). Provide a bearer token (OAuth, JWT, or PAT) via env var, p25 auth, or provider options.`,
             )
           },
         }
@@ -1150,7 +1150,7 @@ interface State {
   varsLoaders: Record<string, CustomVarsLoader>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Provider") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Provider") {}
 
 export const use = serviceUse(Service)
 

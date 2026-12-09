@@ -1,14 +1,14 @@
-import type { PermissionV1 } from "@pentestcode/core/v1/permission"
-import { FSUtil } from "@pentestcode/core/fs-util"
-// CLI entry point for `pentestcode run` and `pentestcode --mini`.
+import type { PermissionV1 } from "@p25/core/v1/permission"
+import { FSUtil } from "@p25/core/fs-util"
+// CLI entry point for `p25 run` and `p25 --mini`.
 //
 // Handles three modes:
 //   1. Non-interactive (default): sends a single prompt, streams events to
 //      stdout, and exits when the session goes idle.
-//   2. Interactive local (`pentestcode --mini`): boots the split-footer direct mode
+//   2. Interactive local (`p25 --mini`): boots the split-footer direct mode
 //      with an in-process server (no external HTTP).
-//   3. Interactive attach (`pentestcode --mini --attach`): connects to a running
-//      pentestcode server and runs interactive mode against it.
+//   3. Interactive attach (`p25 --mini --attach`): connects to a running
+//      p25 server and runs interactive mode against it.
 //
 // Also supports `--command` for slash-command execution, `--format json` for
 // raw event streaming, `--continue` / `--session` for session resumption,
@@ -22,7 +22,7 @@ import { UI } from "../ui"
 import { effectCmd } from "../effect-cmd"
 import { EOL } from "os"
 import { Filesystem } from "@/util/filesystem"
-import { createOpencodeClient, type OpencodeClient, type ToolPart } from "@pentestcode/sdk/v2"
+import { createOpencodeClient, type OpencodeClient, type ToolPart } from "@p25/sdk/v2"
 import { FormatError, FormatUnknownError } from "../error"
 import { INTERACTIVE_INPUT_ERROR, resolveInteractiveStdin } from "./run/runtime.stdin"
 
@@ -125,7 +125,7 @@ async function toolError(part: ToolPart) {
 
 export const RunCommand = effectCmd({
   command: "run [message..]",
-  describe: "run pentestcode with a message",
+  describe: "run p25 with a message",
   // --attach connects to a remote server (no local instance needed); the
   // default path runs an in-process server and needs the project instance.
   instance: (args) => !args.attach,
@@ -189,7 +189,7 @@ export const RunCommand = effectCmd({
       })
       .option("attach", {
         type: "string",
-        describe: "attach to a running pentestcode server (e.g., http://localhost:4096)",
+        describe: "attach to a running p25 server (e.g., http://localhost:4096)",
       })
       .option("password", {
         alias: ["p"],
@@ -199,7 +199,7 @@ export const RunCommand = effectCmd({
       .option("username", {
         alias: ["u"],
         type: "string",
-        describe: "basic auth username (defaults to OPENCODE_SERVER_USERNAME or 'pentestcode')",
+        describe: "basic auth username (defaults to OPENCODE_SERVER_USERNAME or 'p25')",
       })
       .option("dir", {
         type: "string",
@@ -949,7 +949,7 @@ export const RunCommand = effectCmd({
         return Server.Default().app.fetch(new Request(request, { headers }))
       }) as typeof globalThis.fetch
       const sdk = createOpencodeClient({
-        baseUrl: "http://pentestcode.internal",
+        baseUrl: "http://p25.internal",
         fetch: fetchFn,
         directory,
       })
@@ -977,7 +977,7 @@ type MiniCommandInput = {
 export async function runMini(input: MiniCommandInput) {
   if (!RunCommand.handler) throw new Error("Mini command handler is unavailable")
   await RunCommand.handler({
-    $0: "pentestcode",
+    $0: "p25",
     _: ["mini"],
     message: input.prompt ? [input.prompt] : [],
     command: undefined,

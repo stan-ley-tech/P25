@@ -1,35 +1,35 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { AgentV2 } from "@pentestcode/core/agent"
-import { ModelV2 } from "@pentestcode/core/model"
-import { SessionV2 } from "@pentestcode/core/session"
-import { Agent } from "@pentestcode/schema/agent"
-import { Location } from "@pentestcode/schema/location"
-import { Model } from "@pentestcode/schema/model"
-import { AgentAttachment, FileAttachment, Prompt, Source } from "@pentestcode/schema/prompt"
-import { Provider } from "@pentestcode/schema/provider"
-import { Project } from "@pentestcode/schema/project"
-import { ProjectDirectories } from "@pentestcode/schema/project-directories"
-import { PermissionV1 } from "@pentestcode/schema/permission-v1"
-import { Session } from "@pentestcode/schema/session"
-import { SessionInput } from "@pentestcode/schema/session-input"
-import { SessionMessage } from "@pentestcode/schema/session-message"
-import { Workspace } from "@pentestcode/schema/workspace"
-import { Command } from "@pentestcode/schema/command"
-import { Connection } from "@pentestcode/schema/connection"
-import { Credential } from "@pentestcode/schema/credential"
-import { FileSystem } from "@pentestcode/schema/filesystem"
-import { Integration } from "@pentestcode/schema/integration"
-import { LLM } from "@pentestcode/schema/llm"
-import { Permission } from "@pentestcode/schema/permission"
-import { Plugin } from "@pentestcode/schema/plugin"
-import { Pty } from "@pentestcode/schema/pty"
-import { Reference } from "@pentestcode/schema/reference"
-import { SessionTodo } from "@pentestcode/schema/session-todo"
-import { Skill } from "@pentestcode/schema/skill"
-import { AbsolutePath, DateTimeUtcFromMillis, optional, statics } from "@pentestcode/schema/schema"
-import { ProviderV2 } from "@pentestcode/core/provider"
-import { PluginV2 } from "@pentestcode/core/plugin"
+import { AgentV2 } from "@p25/core/agent"
+import { ModelV2 } from "@p25/core/model"
+import { SessionV2 } from "@p25/core/session"
+import { Agent } from "@p25/schema/agent"
+import { Location } from "@p25/schema/location"
+import { Model } from "@p25/schema/model"
+import { AgentAttachment, FileAttachment, Prompt, Source } from "@p25/schema/prompt"
+import { Provider } from "@p25/schema/provider"
+import { Project } from "@p25/schema/project"
+import { ProjectDirectories } from "@p25/schema/project-directories"
+import { PermissionV1 } from "@p25/schema/permission-v1"
+import { Session } from "@p25/schema/session"
+import { SessionInput } from "@p25/schema/session-input"
+import { SessionMessage } from "@p25/schema/session-message"
+import { Workspace } from "@p25/schema/workspace"
+import { Command } from "@p25/schema/command"
+import { Connection } from "@p25/schema/connection"
+import { Credential } from "@p25/schema/credential"
+import { FileSystem } from "@p25/schema/filesystem"
+import { Integration } from "@p25/schema/integration"
+import { LLM } from "@p25/schema/llm"
+import { Permission } from "@p25/schema/permission"
+import { Plugin } from "@p25/schema/plugin"
+import { Pty } from "@p25/schema/pty"
+import { Reference } from "@p25/schema/reference"
+import { SessionTodo } from "@p25/schema/session-todo"
+import { Skill } from "@p25/schema/skill"
+import { AbsolutePath, DateTimeUtcFromMillis, optional, statics } from "@p25/schema/schema"
+import { ProviderV2 } from "@p25/core/provider"
+import { PluginV2 } from "@p25/core/plugin"
 
 test("Core reuses the canonical shared schemas", async () => {
   const [
@@ -55,27 +55,27 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@pentestcode/core/command"),
-    import("@pentestcode/core/integration/connection"),
-    import("@pentestcode/core/credential"),
-    import("@pentestcode/core/filesystem"),
-    import("@pentestcode/core/integration"),
-    import("@pentestcode/core/location"),
-    import("@pentestcode/llm"),
-    import("@pentestcode/core/permission"),
-    import("@pentestcode/core/v1/permission"),
-    import("@pentestcode/core/project/copy"),
-    import("@pentestcode/core/pty"),
-    import("@pentestcode/core/project/schema"),
-    import("@pentestcode/core/reference"),
-    import("@pentestcode/core/session/input"),
-    import("@pentestcode/core/session/message"),
-    import("@pentestcode/core/session/todo"),
-    import("@pentestcode/core/session/prompt"),
-    import("@pentestcode/core/skill"),
-    import("@pentestcode/core/v2-schema"),
-    import("@pentestcode/core/schema"),
-    import("@pentestcode/core/workspace"),
+    import("@p25/core/command"),
+    import("@p25/core/integration/connection"),
+    import("@p25/core/credential"),
+    import("@p25/core/filesystem"),
+    import("@p25/core/integration"),
+    import("@p25/core/location"),
+    import("@p25/llm"),
+    import("@p25/core/permission"),
+    import("@p25/core/v1/permission"),
+    import("@p25/core/project/copy"),
+    import("@p25/core/pty"),
+    import("@p25/core/project/schema"),
+    import("@p25/core/reference"),
+    import("@p25/core/session/input"),
+    import("@p25/core/session/message"),
+    import("@p25/core/session/todo"),
+    import("@p25/core/session/prompt"),
+    import("@p25/core/skill"),
+    import("@p25/core/v2-schema"),
+    import("@p25/core/schema"),
+    import("@p25/core/workspace"),
   ])
 
   const schemas = [

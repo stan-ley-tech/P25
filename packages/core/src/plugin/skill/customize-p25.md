@@ -1,13 +1,13 @@
 <!--
   Built-in skill. Name and description are registered in code at
   packages/core/src/plugin/skill.ts
-  and CUSTOMIZE_PENTESTCODE_SKILL_DESCRIPTION). The body below becomes the
+  and CUSTOMIZE_P25_SKILL_DESCRIPTION). The body below becomes the
   skill's content.
 -->
 
-# Customizing pentestcode
+# Customizing p25
 
-pentestcode validates its own config strictly and refuses to start when a field
+p25 validates its own config strictly and refuses to start when a field
 is wrong. The shapes below cover the common surface area, but they are a
 **summary, not the source of truth**.
 
@@ -20,18 +20,18 @@ defaults, and descriptions — lives in the published JSON Schema:
 
 If a field is not documented in this skill, or you need to confirm an exact
 shape before writing config, **fetch that URL and read the schema directly**
-rather than guessing. pentestcode hard-fails on invalid config, so the cost of a
+rather than guessing. p25 hard-fails on invalid config, so the cost of a
 wrong shape is a broken startup.
 
-Independently, every `pentestcode.json` should declare
+Independently, every `p25.json` should declare
 `"$schema": "https://opencode.ai/config.json"` so the user's editor catches
 mistakes as they type.
 
 ## Applying changes
 
-Config is loaded once when pentestcode starts and is not hot-reloaded. After
-saving changes to `pentestcode.json`, an agent file, a skill, a plugin, or any
-other config-time file, **tell the user to quit and restart pentestcode** for
+Config is loaded once when p25 starts and is not hot-reloaded. After
+saving changes to `p25.json`, an agent file, a skill, a plugin, or any
+other config-time file, **tell the user to quit and restart p25** for
 the changes to take effect. The running session will keep using the
 already-loaded config until then.
 
@@ -39,20 +39,20 @@ already-loaded config until then.
 
 | Scope                         | Path                                                                                                                      |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Project config                | `./pentestcode.json`, `./pentestcode.jsonc`, or `.pentestcode/pentestcode.json` (pentestcode walks up from the cwd to the worktree root) |
-| Global config                 | `~/.config/pentestcode/pentestcode.json` (NOT `~/.pentestcode/`)                                                                   |
-| Project agents                | `.pentestcode/agent/<name>.md` or `.pentestcode/agents/<name>.md`                                                               |
-| Global agents                 | `~/.config/pentestcode/agent(s)/<name>.md`                                                                                   |
-| Project commands              | `.pentestcode/command/<name>.md` or `.pentestcode/commands/<name>.md`                                                           |
-| Global commands               | `~/.config/pentestcode/command(s)/<name>.md`                                                                                 |
-| Project skills                | `.pentestcode/skill(s)/<name>/SKILL.md`                                                                                      |
-| Global skills                 | `~/.config/pentestcode/skill(s)/<name>/SKILL.md`                                                                             |
+| Project config                | `./p25.json`, `./p25.jsonc`, or `.p25/p25.json` (p25 walks up from the cwd to the worktree root) |
+| Global config                 | `~/.config/p25/p25.json` (NOT `~/.p25/`)                                                                   |
+| Project agents                | `.p25/agent/<name>.md` or `.p25/agents/<name>.md`                                                               |
+| Global agents                 | `~/.config/p25/agent(s)/<name>.md`                                                                                   |
+| Project commands              | `.p25/command/<name>.md` or `.p25/commands/<name>.md`                                                           |
+| Global commands               | `~/.config/p25/command(s)/<name>.md`                                                                                 |
+| Project skills                | `.p25/skill(s)/<name>/SKILL.md`                                                                                      |
+| Global skills                 | `~/.config/p25/skill(s)/<name>/SKILL.md`                                                                             |
 | External skills (auto-loaded) | `~/.claude/skills/<name>/SKILL.md`, `~/.agents/skills/<name>/SKILL.md`                                                    |
 
 Configs from each scope are deep-merged. Project overrides global. Unknown
-top-level keys in `pentestcode.json` are rejected with `ConfigInvalidError`.
+top-level keys in `p25.json` are rejected with `ConfigInvalidError`.
 
-## pentestcode.json
+## p25.json
 
 Every field is optional.
 
@@ -72,7 +72,7 @@ Every field is optional.
   "instructions": ["AGENTS.md", "docs/style.md"],
 
   "skills": {
-    "paths": [".pentestcode/skills", "/abs/path/to/skills"],
+    "paths": [".p25/skills", "/abs/path/to/skills"],
     "urls": ["https://example.com/.well-known/skills/"]
   },
 
@@ -123,10 +123,10 @@ Every field is optional.
   },
 
   "plugin": [
-    "pentestcode-gemini-auth",
-    "pentestcode-foo@1.2.3",
+    "p25-gemini-auth",
+    "p25-foo@1.2.3",
     "./local-plugin.ts",
-    ["pentestcode-bar", { "option": "value" }]
+    ["p25-bar", { "option": "value" }]
   ],
 
   "permission": {
@@ -162,12 +162,12 @@ Shape notes worth being explicit about:
 
 ## Skills
 
-pentestcode's skill loader scans for `**/SKILL.md` inside skill directories. The
+p25's skill loader scans for `**/SKILL.md` inside skill directories. The
 file is named `SKILL.md` exactly, and lives in its own folder named after the
 skill:
 
 ```
-.pentestcode/skills/my-skill/SKILL.md
+.p25/skills/my-skill/SKILL.md
 ```
 
 Frontmatter:
@@ -227,7 +227,7 @@ Local `path` values may be relative to the declaring config, absolute, or use
 
 Two ways to define an agent. Use the file form for anything non-trivial.
 
-### Inline (in `pentestcode.json`)
+### Inline (in `p25.json`)
 
 ```json
 {
@@ -246,7 +246,7 @@ Two ways to define an agent. Use the file form for anything non-trivial.
 ### File
 
 ```
-.pentestcode/agent/my-reviewer.md      OR     .pentestcode/agents/my-reviewer.md
+.p25/agent/my-reviewer.md      OR     .p25/agents/my-reviewer.md
 ```
 
 ```markdown
@@ -278,17 +278,17 @@ file, `disable: true` in frontmatter.
 
 ### Built-in agents
 
-pentestcode ships with `build`, `plan`, `general`, `explore`. Hidden internal agents:
+p25 ships with `build`, `plan`, `general`, `explore`. Hidden internal agents:
 `compaction`, `title`, `summary`. To override a built-in's fields, define the
 same key in `agent: { <name>: { ... } }`.
 
 ## Commands
 
-pentestcode's command loader scans for `**/*.md` inside command directories. The
+p25's command loader scans for `**/*.md` inside command directories. The
 file is named after the command, and lives directly inside the `command` folder:
 
 ```
-.pentestcode/command/deploy.md
+.p25/command/deploy.md
 ```
 
 Frontmatter:
@@ -300,10 +300,10 @@ agent: build
 model: anthropic/claude-sonnet-4-6
 ---
 
-(command body in markdown: the prompt pentestcode runs, with $ARGUMENTS for the user's input)
+(command body in markdown: the prompt p25 runs, with $ARGUMENTS for the user's input)
 ```
 
-- `template` is the command body — everything below the frontmatter — and is required: it is the prompt pentestcode runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
+- `template` is the command body — everything below the frontmatter — and is required: it is the prompt p25 runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
 - `$ARGUMENTS` is replaced with everything the user typed after the command; `$1`, `$2`, … pull individual positional arguments.
 - Optional: `description`, `agent`, `model`, `variant`, `subtask`.
 
@@ -313,16 +313,16 @@ model: anthropic/claude-sonnet-4-6
 
 ```json
 "plugin": [
-  "pentestcode-gemini-auth",            // npm spec, latest
-  "pentestcode-foo@1.2.3",              // npm spec, pinned
+  "p25-gemini-auth",            // npm spec, latest
+  "p25-foo@1.2.3",              // npm spec, pinned
   "./local-plugin.ts",               // file path, relative to the declaring config
   "file:///abs/path/plugin.js",      // file URL
-  ["pentestcode-bar", { "key": "val" }] // tuple form with options
+  ["p25-bar", { "key": "val" }] // tuple form with options
 ]
 ```
 
 Auto-discovered plugins (no config entry needed): any `*.ts` or `*.js` file in
-`.pentestcode/plugin/` or `.pentestcode/plugins/`.
+`.p25/plugin/` or `.p25/plugins/`.
 
 A plugin module exports `default` (or any named export) of type
 `Plugin = (input: PluginInput, options?) => Promise<Hooks>`. The export is a
@@ -405,7 +405,7 @@ Actions: `"allow"`, `"ask"`, `"deny"`.
 
 Per-tool value forms: `"allow"` shorthand (treated as `{"*": "allow"}`), or an
 object `{ pattern: action }`. Within an object, **insertion order matters**.
-pentestcode evaluates the LAST matching rule, so put broad rules first and narrow
+p25 evaluates the LAST matching rule, so put broad rules first and narrow
 rules last.
 
 `permission: "allow"` (a string at the top level) is shorthand for "allow
@@ -425,10 +425,10 @@ the `plan` agent's permission ruleset (`edit: deny *`).
 
 ## Escape hatches
 
-When a user's config is broken and pentestcode won't start, these env vars help:
+When a user's config is broken and p25 won't start, these env vars help:
 
-- `OPENCODE_DISABLE_PROJECT_CONFIG=1`: skip the project's local `pentestcode.json`
-  and start from globals only. Run from the project directory, pentestcode loads,
+- `OPENCODE_DISABLE_PROJECT_CONFIG=1`: skip the project's local `p25.json`
+  and start from globals only. Run from the project directory, p25 loads,
   the user edits the broken file, then they restart without the flag.
 - `OPENCODE_CONFIG=/path/to/file.json`: load an additional explicit config.
 - `OPENCODE_CONFIG_CONTENT='{"$schema":"https://opencode.ai/config.json"}'`:
@@ -446,9 +446,9 @@ When a user's config is broken and pentestcode won't start, these env vars help:
   `https://opencode.ai/config.json` and read the schema rather than guessing.
 - Preserve `$schema` and any existing fields the user did not ask to change.
 - For agent, command, skill, and plugin definitions, prefer creating new files
-  in the correct location over inlining everything in `pentestcode.json`.
+  in the correct location over inlining everything in `p25.json`.
 - If the user's existing config is malformed, point them at the env-var escape
-  hatches above so they can edit from inside pentestcode without breaking their
+  hatches above so they can edit from inside p25 without breaking their
   session.
-- After saving any config change, remind the user to quit and restart pentestcode
+- After saving any config change, remind the user to quit and restart p25
   — running sessions keep using the already-loaded config.

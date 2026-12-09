@@ -1,20 +1,20 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import path from "path"
 import { realpathSync } from "fs"
 import { Effect, Layer, Context, Schema } from "effect"
-import { NamedError } from "@pentestcode/core/util/error"
+import { NamedError } from "@p25/core/util/error"
 import type { Agent } from "@/agent/agent"
 import { EventV2Bridge } from "@/event-v2-bridge"
 import { InstanceState } from "@/effect/instance-state"
-import { Global } from "@pentestcode/core/global"
-import { SkillPlugin } from "@pentestcode/core/plugin/skill"
+import { Global } from "@p25/core/global"
+import { SkillPlugin } from "@p25/core/plugin/skill"
 import { Permission } from "@/permission"
-import { FSUtil } from "@pentestcode/core/fs-util"
+import { FSUtil } from "@p25/core/fs-util"
 import { Config } from "@/config/config"
-import { FrontmatterError } from "@pentestcode/core/v1/config/error"
+import { FrontmatterError } from "@p25/core/v1/config/error"
 import { ConfigMarkdown } from "@/config/markdown"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import { Glob } from "@pentestcode/core/util/glob"
+import { Glob } from "@p25/core/util/glob"
 import { Discovery } from "./discovery"
 import { BundledSkills } from "./bundled"
 import { SkillMigrate } from "./migrate"
@@ -30,8 +30,8 @@ const SKILL_PATTERN = "**/SKILL.md"
 // Provenance layers for a discovered skill. Precedence is by priority: a
 // higher-priority layer shadows a lower one when two skills share a `name`.
 // bundled (ships with the binary) < pack (imported/community) < user
-// (user-authored & forks) < project (repo-local .pentestcode/.claude).
-// `legacy` is the pre-layered flat ~/.pentestcode/skills root, kept as a
+// (user-authored & forks) < project (repo-local .p25/.claude).
+// `legacy` is the pre-layered flat ~/.p25/skills root, kept as a
 // deprecation fallback until migration runs; it sits just above bundled.
 // `builtin` is reserved for skills registered in-code so any on-disk skill of
 // the same name overrides them without a duplicate warning.
@@ -56,15 +56,15 @@ function canonicalize(p: string): string {
   }
 }
 
-// Built-in skill that ships with pentestcode. The model's intuition for what an
-// pentestcode.json should look like is often wrong, and pentestcode hard-fails on
+// Built-in skill that ships with p25. The model's intuition for what an
+// p25.json should look like is often wrong, and p25 hard-fails on
 // invalid config, so users hit cryptic startup errors. Loading this skill
-// when the model is asked to touch pentestcode's own config files gives it the
+// when the model is asked to touch p25's own config files gives it the
 // actual schemas instead of guesses.
-const CUSTOMIZE_PENTESTCODE_SKILL_NAME = "customize-pentestcode"
-const CUSTOMIZE_PENTESTCODE_SKILL_DESCRIPTION =
-  "Use ONLY when the user is editing or creating pentestcode's own configuration: pentestcode.json, pentestcode.jsonc, files under .pentestcode/, or files under ~/.config/pentestcode/. Also use when creating or fixing pentestcode agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring pentestcode itself."
-const CUSTOMIZE_PENTESTCODE_SKILL_BODY = SkillPlugin.CustomizePentestcodeContent
+const CUSTOMIZE_P25_SKILL_NAME = "customize-p25"
+const CUSTOMIZE_P25_SKILL_DESCRIPTION =
+  "Use ONLY when the user is editing or creating p25's own configuration: p25.json, p25.jsonc, files under .p25/, or files under ~/.config/p25/. Also use when creating or fixing p25 agents, subagents, skills, plugins, MCP servers, or permission rules. Do not use for the user's own application code, or for any project that is not configuring p25 itself."
+const CUSTOMIZE_P25_SKILL_BODY = SkillPlugin.CustomizePentestcodeContent
 
 export const Info = Schema.Struct({
   name: Schema.String,
@@ -77,7 +77,7 @@ export const Info = Schema.Struct({
   layer: Schema.optional(Schema.String),
   source: Schema.optional(Schema.String),
   // Optional metadata read from SKILL.md frontmatter (all backward-compatible;
-  // absent fields are simply undefined). `requires.pentestcode` is a min-host
+  // absent fields are simply undefined). `requires.p25` is a min-host
   // semver range — enforced as warn-and-load (see `skills doctor`), never a
   // hard failure, so a live engagement is never bricked.
   version: Schema.optional(Schema.String),
@@ -85,7 +85,7 @@ export const Info = Schema.Struct({
   author: Schema.optional(Schema.String),
   tags: Schema.optional(Schema.Array(Schema.String)),
   dependencies: Schema.optional(Schema.Array(Schema.String)),
-  requires: Schema.optional(Schema.Struct({ pentestcode: Schema.optional(Schema.String) })),
+  requires: Schema.optional(Schema.Struct({ p25: Schema.optional(Schema.String) })),
   license: Schema.optional(Schema.String),
 })
 export type Info = Schema.Schema.Type<typeof Info>
@@ -116,14 +116,14 @@ function readSkillMeta(data: Record<string, unknown>): SkillMeta {
     Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : undefined
   const tags = strArray(data.tags)
   const dependencies = strArray(data.dependencies)
-  const requiresRaw = isRecord(data.requires) ? str(data.requires.pentestcode) : undefined
+  const requiresRaw = isRecord(data.requires) ? str(data.requires.p25) : undefined
   return {
     version: str(data.version),
     id: str(data.id),
     author: str(data.author),
     tags: tags && tags.length > 0 ? tags : undefined,
     dependencies: dependencies && dependencies.length > 0 ? dependencies : undefined,
-    requires: requiresRaw ? { pentestcode: requiresRaw } : undefined,
+    requires: requiresRaw ? { p25: requiresRaw } : undefined,
     license: str(data.license),
   }
 }
@@ -228,7 +228,7 @@ const scan = Effect.fnUntraced(function* (
 
   // Canonicalize so the same physical file always yields the same key: two
   // roots reaching one file via different symlink forms (e.g. the global home
-  // and a config dir that both cover ~/.pentestcode/skills) must dedupe to one
+  // and a config dir that both cover ~/.p25/skills) must dedupe to one
   // entry, or the has()-guard misses and a lower-provenance file is claimed
   // under the wrong layer.
   const excludes = (opts.exclude ?? []).map((prefix) => {
@@ -292,16 +292,16 @@ const discoverSkills = Effect.fnUntraced(function* (
   }
 
   // Global skills home: always discoverable regardless of cwd. Engagements are
-  // global (~/.pentestcode/engagements), so sessions run from arbitrary
+  // global (~/.p25/engagements), so sessions run from arbitrary
   // directories; skills placed here load everywhere. Physically separated into
   // provenance layers — see SkillLayer. Updates only ever rewrite the layer
   // they own, so user/ and packs/ survive a bundled refresh.
   //
   // MUST run before the config-dir scan below: config.directories() includes
-  // ${home}/.pentestcode and scans it with `{skill,skills}/**`, which would
+  // ${home}/.p25 and scans it with `{skill,skills}/**`, which would
   // otherwise match these same files first and mis-claim them as `project`.
   // First-claim-wins in scan(), so claiming the correct layer here comes first.
-  const globalSkills = path.join(global.home, ".pentestcode", "skills")
+  const globalSkills = path.join(global.home, ".p25", "skills")
   if (yield* fsys.isDir(globalSkills)) {
     const bundled = path.join(globalSkills, "bundled")
     const packs = path.join(globalSkills, "packs")
@@ -322,10 +322,10 @@ const discoverSkills = Effect.fnUntraced(function* (
     })
   }
 
-  // Config directories (repo-local .pentestcode + global config) → project layer.
-  // config.directories() includes ${home}/.pentestcode, and OPENCODE_SKILL_PATTERN
+  // Config directories (repo-local .p25 + global config) → project layer.
+  // config.directories() includes ${home}/.p25, and OPENCODE_SKILL_PATTERN
   // (`{skill,skills}/**`) would otherwise reach into the managed global skills
-  // home (${home}/.pentestcode/skills/**), re-discovering bundled/pack/user and
+  // home (${home}/.p25/skills/**), re-discovering bundled/pack/user and
   // even disabled/ skills under the wrong (project) layer. That subtree is owned
   // by the global-home block above, so exclude it here.
   const configDirs = yield* config.directories()
@@ -343,7 +343,7 @@ const discoverSkills = Effect.fnUntraced(function* (
     // A relative skill path must not depend on the session cwd, which is
     // arbitrary for global engagements. Resolve it against the session
     // directory AND the project root of every discovered config dir (e.g. the
-    // parent of <root>/.pentestcode), scanning whichever exist.
+    // parent of <root>/.p25), scanning whichever exist.
     const candidates = path.isAbsolute(expanded)
       ? [expanded]
       : [path.join(directory, expanded), ...configDirs.map((d) => path.join(path.dirname(d), expanded))]
@@ -427,7 +427,7 @@ const loadSkills = Effect.fnUntraced(function* (
   yield* Effect.logInfo("init", { count: Object.keys(state.skills).length })
 })
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Skill") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Skill") {}
 
 const layer = Layer.effect(
   Service,
@@ -438,7 +438,7 @@ const layer = Layer.effect(
     const fsys = yield* FSUtil.Service
     const global = yield* Global.Service
     const flags = yield* RuntimeFlags.Service
-    // Seed/refresh ~/.pentestcode/skills/bundled from the binary-embedded set
+    // Seed/refresh ~/.p25/skills/bundled from the binary-embedded set
     // before any discovery runs. Best-effort and no-op in dev (not embedded).
     yield* BundledSkills.seed(fsys, global)
     // One-time migration of the pre-layered flat layout into user/ (runs after
@@ -466,11 +466,11 @@ const layer = Layer.effect(
         const s: State = { skills: {}, dirs: new Set() }
         // Register the built-in skill BEFORE disk discovery so a user-disk
         // skill with the same name can override it.
-        s.skills[CUSTOMIZE_PENTESTCODE_SKILL_NAME] = {
-          name: CUSTOMIZE_PENTESTCODE_SKILL_NAME,
-          description: CUSTOMIZE_PENTESTCODE_SKILL_DESCRIPTION,
+        s.skills[CUSTOMIZE_P25_SKILL_NAME] = {
+          name: CUSTOMIZE_P25_SKILL_NAME,
+          description: CUSTOMIZE_P25_SKILL_DESCRIPTION,
           location: "<built-in>",
-          content: CUSTOMIZE_PENTESTCODE_SKILL_BODY,
+          content: CUSTOMIZE_P25_SKILL_BODY,
           layer: "builtin",
           source: "built-in",
         }

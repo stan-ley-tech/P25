@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import DESCRIPTION from "./shell.txt"
-import { PositiveInt } from "@pentestcode/core/schema"
-import { Global } from "@pentestcode/core/global"
+import { PositiveInt } from "@p25/core/schema"
+import { Global } from "@p25/core/global"
 import { ShellID } from "./id"
 
 const PS = new Set(["powershell", "pwsh"])

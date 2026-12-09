@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Credential } from "@pentestcode/core/credential"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { Integration } from "@pentestcode/core/integration"
+import { Credential } from "@p25/core/credential"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { Integration } from "@p25/core/integration"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(Credential.node))

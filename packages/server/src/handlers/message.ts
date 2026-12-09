@@ -1,9 +1,9 @@
-import { SessionMessage } from "@pentestcode/core/session/message"
-import { SessionV2 } from "@pentestcode/core/session"
+import { SessionMessage } from "@p25/core/session/message"
+import { SessionV2 } from "@p25/core/session"
 import { Effect, Schema } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { Api } from "../api"
-import { InvalidCursorError, SessionNotFoundError, UnknownError } from "@pentestcode/protocol/errors"
+import { InvalidCursorError, SessionNotFoundError, UnknownError } from "@p25/protocol/errors"
 
 const DefaultMessagesLimit = 50
 

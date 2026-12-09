@@ -1,10 +1,10 @@
 import { createEffect, For, Match, on, onCleanup, onMount, Show, Switch, type Accessor, type JSX } from "solid-js"
 import { animate, type AnimationPlaybackControls } from "motion"
-import { useI18n } from "@pentestcode/ui/context/i18n"
+import { useI18n } from "@p25/ui/context/i18n"
 import { createStore } from "solid-js/store"
-import { Collapsible } from "@pentestcode/ui/collapsible"
-import type { IconProps } from "@pentestcode/ui/icon"
-import { TextShimmer } from "@pentestcode/ui/text-shimmer"
+import { Collapsible } from "@p25/ui/collapsible"
+import type { IconProps } from "@p25/ui/icon"
+import { TextShimmer } from "@p25/ui/text-shimmer"
 
 export type TriggerTitle = {
   title: string

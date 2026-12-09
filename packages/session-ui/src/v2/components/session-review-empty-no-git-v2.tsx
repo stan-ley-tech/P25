@@ -1,6 +1,6 @@
-import { FileIcon } from "@pentestcode/ui/file-icon"
-import { useI18n } from "@pentestcode/ui/context/i18n"
-import { ButtonV2 } from "@pentestcode/ui/v2/button-v2"
+import { FileIcon } from "@p25/ui/file-icon"
+import { useI18n } from "@p25/ui/context/i18n"
+import { ButtonV2 } from "@p25/ui/v2/button-v2"
 import "./session-review-v2.css"
 
 export type SessionReviewEmptyNoGitV2Props = {

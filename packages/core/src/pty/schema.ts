@@ -1,1 +1,1 @@
-export { ID as PtyID } from "@pentestcode/schema/pty"
+export { ID as PtyID } from "@p25/schema/pty"

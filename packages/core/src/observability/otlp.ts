@@ -35,13 +35,13 @@ function resourceAttributes() {
 
 export function resource(): { serviceName: string; serviceVersion: string; attributes: Record<string, string> } {
   return {
-    serviceName: "pentestcode",
+    serviceName: "p25",
     serviceVersion: InstallationVersion,
     attributes: {
       ...resourceAttributes(),
       "deployment.environment.name": InstallationChannel,
-      "pentestcode.client": Flag.OPENCODE_CLIENT,
-      "pentestcode.run": runID,
+      "p25.client": Flag.OPENCODE_CLIENT,
+      "p25.run": runID,
       "service.instance.id": runID,
     },
   }

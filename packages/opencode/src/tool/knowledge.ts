@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { KnowledgeStore } from "@pentestcode/core/knowledge/store"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
+import { KnowledgeStore } from "@p25/core/knowledge/store"
+import { EngagementStore } from "@p25/core/engagement/store"
 import DESCRIPTION from "./knowledge.txt"
 import * as Tool from "./tool"
 

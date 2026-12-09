@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/plugin",
+  "name": "@p25/plugin",
   "version": "0.2.8",
   "type": "module",
   "license": "MIT",
@@ -22,7 +22,7 @@
   ],
   "dependencies": {
     "@ai-sdk/provider": "3.0.8",
-    "@pentestcode/sdk": "workspace:*",
+    "@p25/sdk": "workspace:*",
     "effect": "catalog:",
     "zod": "catalog:"
   },

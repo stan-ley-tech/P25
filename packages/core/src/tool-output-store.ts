@@ -8,7 +8,7 @@ import { Global } from "./global"
 import { makeGlobalNode, makeLocationNode } from "./effect/app-node"
 import { SessionSchema } from "./session/schema"
 import { Identifier } from "./util/identifier"
-import type { ToolOutput } from "@pentestcode/llm"
+import type { ToolOutput } from "@p25/llm"
 
 export const MAX_LINES = 2_000
 export const MAX_BYTES = 50 * 1024
@@ -45,7 +45,7 @@ export interface Interface {
   readonly cleanup: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/ToolOutputStore") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/ToolOutputStore") {}
 
 const takePrefix = (input: string, maximumBytes: number) => {
   let bytes = 0

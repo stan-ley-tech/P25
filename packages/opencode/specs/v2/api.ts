@@ -1,7 +1,7 @@
 // @ts-nocheck
 
-import { OpenCode } from "@pentestcode/core"
-import { ReadTool } from "@pentestcode/core/tools"
+import { OpenCode } from "@p25/core"
+import { ReadTool } from "@p25/core/tools"
 
 const opencode = OpenCode.make({})
 

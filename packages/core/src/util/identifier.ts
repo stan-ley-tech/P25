@@ -1,1 +1,1 @@
-export * as Identifier from "@pentestcode/schema/identifier"
+export * as Identifier from "@p25/schema/identifier"

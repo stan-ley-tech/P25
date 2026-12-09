@@ -14,9 +14,9 @@ const hop = new Set([
 function sanitize(out: Headers) {
   for (const key of hop) out.delete(key)
   out.delete("accept-encoding")
-  out.delete("x-pentestcode-directory")
+  out.delete("x-p25-directory")
   out.delete("x-opencode-directory")
-  out.delete("x-pentestcode-workspace")
+  out.delete("x-p25-workspace")
 }
 
 export function headers(input: Request | HeadersInit | Record<string, string>, extra?: HeadersInit) {

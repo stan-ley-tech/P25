@@ -1,10 +1,10 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { ConfigPermissionV1 } from "@pentestcode/core/v1/config/permission"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { ConfigPermissionV1 } from "@p25/core/v1/config/permission"
 import { InstanceState } from "@/effect/instance-state"
-import { Wildcard } from "@pentestcode/core/util/wildcard"
+import { Wildcard } from "@p25/core/util/wildcard"
 import { Deferred, Effect, Layer, Context } from "effect"
 import os from "os"
-import { PermissionV1 } from "@pentestcode/core/v1/permission"
+import { PermissionV1 } from "@p25/core/v1/permission"
 import { EventV2Bridge } from "@/event-v2-bridge"
 
 export const Event = PermissionV1.Event
@@ -37,7 +37,7 @@ export function evaluate(permission: string, pattern: string, ...rulesets: Permi
   )
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/Permission") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/Permission") {}
 
 const layer = Layer.effect(
   Service,

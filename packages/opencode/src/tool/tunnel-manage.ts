@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { EngagementStore } from "@pentestcode/core/engagement/store"
-import type { EngagementSchema } from "@pentestcode/core/engagement/schema"
+import { EngagementStore } from "@p25/core/engagement/store"
+import type { EngagementSchema } from "@p25/core/engagement/schema"
 import DESCRIPTION from "./tunnel-manage.txt"
 import * as Tool from "./tool"
 import { shq } from "./cred-spray"

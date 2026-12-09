@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
-import { BackgroundJob } from "@pentestcode/core/background-job"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { BackgroundJob } from "@p25/core/background-job"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { Deferred, Effect, Exit, Scope } from "effect"
 import { it } from "./lib/effect"
 

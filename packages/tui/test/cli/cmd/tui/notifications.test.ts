@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import Notifications from "../../../../src/feature-plugins/system/notifications"
-import type { Event, PermissionRequest, QuestionRequest, Session } from "@pentestcode/sdk/v2"
-import type { TuiAttentionNotifyInput } from "@pentestcode/plugin/tui"
+import type { Event, PermissionRequest, QuestionRequest, Session } from "@p25/sdk/v2"
+import type { TuiAttentionNotifyInput } from "@p25/plugin/tui"
 import { createTuiPluginApi } from "../../../fixture/tui-plugin"
 
 async function setup() {

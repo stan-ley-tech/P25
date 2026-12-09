@@ -1,4 +1,4 @@
-import type { TuiPlugin, TuiPluginModule } from "@pentestcode/plugin/tui"
+import type { TuiPlugin, TuiPluginModule } from "@p25/plugin/tui"
 import HomeFooter from "./home/footer"
 import HomeTips from "./home/tips"
 import SidebarContext from "./sidebar/context"

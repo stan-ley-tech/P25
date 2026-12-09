@@ -1,6 +1,6 @@
 import { Portal } from "solid-js/web"
-import { useI18n } from "@pentestcode/ui/context/i18n"
-import { Icon } from "@pentestcode/ui/icon"
+import { useI18n } from "@p25/ui/context/i18n"
+import { Icon } from "@p25/ui/icon"
 
 export function FileSearchBar(props: {
   pos: () => { top: number; right: number }

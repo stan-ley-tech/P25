@@ -1,13 +1,13 @@
-import { AISDK } from "@pentestcode/core/aisdk"
+import { AISDK } from "@p25/core/aisdk"
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Catalog } from "@pentestcode/core/catalog"
-import { ModelV2 } from "@pentestcode/core/model"
-import { PluginV2 } from "@pentestcode/core/plugin"
-import { PluginHost } from "@pentestcode/core/plugin/host"
-import { ProviderPlugins } from "@pentestcode/core/plugin/provider"
-import { OpenRouterPlugin } from "@pentestcode/core/plugin/provider/openrouter"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { Catalog } from "@p25/core/catalog"
+import { ModelV2 } from "@p25/core/model"
+import { PluginV2 } from "@p25/core/plugin"
+import { PluginHost } from "@p25/core/plugin/host"
+import { ProviderPlugins } from "@p25/core/plugin/provider"
+import { OpenRouterPlugin } from "@p25/core/plugin/provider/openrouter"
+import { ProviderV2 } from "@p25/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -39,8 +39,8 @@ describe("OpenRouterPlugin", () => {
 
       expect((yield* catalog.provider.get(ProviderV2.ID.openrouter))?.request.headers).toEqual({
         Existing: "value",
-        "HTTP-Referer": "https://github.com/s0ld13rr/pentestcode",
-        "X-Title": "pentestcode",
+        "HTTP-Referer": "https://github.com/stan-ley-tech/P25",
+        "X-Title": "p25",
       })
       expect((yield* catalog.provider.get(ProviderV2.ID.make("nvidia")))?.request.headers).toEqual({})
     }),

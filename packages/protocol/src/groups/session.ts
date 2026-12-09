@@ -1,10 +1,10 @@
-import { SessionMessage } from "@pentestcode/schema/session-message"
-import { SessionInput } from "@pentestcode/schema/session-input"
-import { PromptInput } from "@pentestcode/schema/prompt-input"
-import { Session } from "@pentestcode/schema/session"
-import { Project } from "@pentestcode/schema/project"
-import { AbsolutePath, NonNegativeInt, PositiveInt, RelativePath, statics } from "@pentestcode/schema/schema"
-import { Workspace } from "@pentestcode/schema/workspace"
+import { SessionMessage } from "@p25/schema/session-message"
+import { SessionInput } from "@p25/schema/session-input"
+import { PromptInput } from "@p25/schema/prompt-input"
+import { Session } from "@p25/schema/session"
+import { Project } from "@p25/schema/project"
+import { AbsolutePath, NonNegativeInt, PositiveInt, RelativePath, statics } from "@p25/schema/schema"
+import { Workspace } from "@p25/schema/workspace"
 import { Context, Effect, Encoding, Result, Schema, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
 import {
@@ -16,11 +16,11 @@ import {
   SessionNotFoundError,
   UnknownError,
 } from "../errors"
-import { Agent } from "@pentestcode/schema/agent"
-import { Model } from "@pentestcode/schema/model"
-import { Location } from "@pentestcode/schema/location"
-import { Revert } from "@pentestcode/schema/revert"
-import { SessionEvent } from "@pentestcode/schema/session-event"
+import { Agent } from "@p25/schema/agent"
+import { Model } from "@p25/schema/model"
+import { Location } from "@p25/schema/location"
+import { Revert } from "@p25/schema/revert"
+import { SessionEvent } from "@p25/schema/session-event"
 
 const SessionsQueryFields = {
   workspace: Workspace.ID.pipe(Schema.optional),

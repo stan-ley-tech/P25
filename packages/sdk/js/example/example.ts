@@ -1,4 +1,4 @@
-import { createOpencodeClient, createOpencodeServer } from "@pentestcode/sdk"
+import { createOpencodeClient, createOpencodeServer } from "@p25/sdk"
 import { pathToFileURL } from "bun"
 
 const server = await createOpencodeServer()

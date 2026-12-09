@@ -1,7 +1,7 @@
 export * as PluginPromise from "./promise"
 
-import { define } from "@pentestcode/plugin/v2/effect"
-import type { Plugin, PluginContext, Registration } from "@pentestcode/plugin/v2/promise"
+import { define } from "@p25/plugin/v2/effect"
+import type { Plugin, PluginContext, Registration } from "@p25/plugin/v2/promise"
 import { Effect, Scope } from "effect"
 
 // The Effect host hands back this registration shape; mirror it structurally so

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { ScopeMatcher } from "@pentestcode/core/engagement/scope-matcher"
+import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
 
 // Regression: the dev.3 range-3 session flooded almost every python-in-bash command
 // with "[SCOPE WARNING: possible out-of-scope targets: json.load, sys.stdin,

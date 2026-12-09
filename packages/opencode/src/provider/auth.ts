@@ -1,11 +1,11 @@
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import type { AuthOAuthResult, Hooks } from "@pentestcode/plugin"
-import { serviceUse } from "@pentestcode/core/effect/service-use"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import type { AuthOAuthResult, Hooks } from "@p25/plugin"
+import { serviceUse } from "@p25/core/effect/service-use"
 import { Auth } from "@/auth"
 import { InstanceState } from "@/effect/instance-state"
-import { optional } from "@pentestcode/core/schema"
+import { optional } from "@p25/core/schema"
 import { Plugin } from "../plugin"
-import { ProviderV2 } from "@pentestcode/core/provider"
+import { ProviderV2 } from "@p25/core/provider"
 import { Array as Arr, Effect, Layer, Record, Result, Context, Schema } from "effect"
 
 const When = Schema.Struct({
@@ -102,7 +102,7 @@ interface State {
   pending: Map<ProviderV2.ID, AuthOAuthResult>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/ProviderAuth") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/ProviderAuth") {}
 
 export const use = serviceUse(Service)
 

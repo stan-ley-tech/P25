@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { SessionEvent } from "@pentestcode/core/session/event"
-import { EventManifest as SchemaEventManifest } from "@pentestcode/schema/event-manifest"
+import { SessionEvent } from "@p25/core/session/event"
+import { EventManifest as SchemaEventManifest } from "@p25/schema/event-manifest"
 import { Todo } from "@/session/todo"
 import { EventManifest } from "@/event-manifest"
 

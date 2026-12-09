@@ -1,5 +1,5 @@
-import { TuiConfig } from "@pentestcode/tui/config"
-import { isRecord } from "@pentestcode/tui/util/record"
+import { TuiConfig } from "@p25/tui/config"
+import { isRecord } from "@p25/tui/util/record"
 import { Filesystem } from "@/util/filesystem"
 import { Schema } from "effect"
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { PermissionRequest } from "@pentestcode/sdk/v2"
+import type { PermissionRequest } from "@p25/sdk/v2"
 import {
   createPermissionBodyState,
   permissionAlwaysLines,

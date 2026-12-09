@@ -2,8 +2,8 @@ export * as PluginV2 from "./plugin"
 
 import { makeLocationNode } from "./effect/app-node"
 import { Context, Deferred, Effect, Exit, Layer, Scope } from "effect"
-import type { Plugin as PluginRuntime } from "@pentestcode/plugin/v2/effect"
-import { Plugin } from "@pentestcode/schema/plugin"
+import type { Plugin as PluginRuntime } from "@p25/plugin/v2/effect"
+import { Plugin } from "@p25/schema/plugin"
 import { AgentV2 } from "./agent"
 import { AISDK } from "./aisdk"
 import { Catalog } from "./catalog"
@@ -26,7 +26,7 @@ export interface Interface {
   readonly wait: (id: ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@pentestcode/v2/Plugin") {}
+export class Service extends Context.Service<Service, Interface>()("@p25/v2/Plugin") {}
 
 const layer = Layer.effect(
   Service,

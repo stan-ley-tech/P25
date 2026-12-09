@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { Location } from "@pentestcode/core/location"
-import { Policy } from "@pentestcode/core/policy"
-import { AbsolutePath } from "@pentestcode/core/schema"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { Location } from "@p25/core/location"
+import { Policy } from "@p25/core/policy"
+import { AbsolutePath } from "@p25/core/schema"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
 

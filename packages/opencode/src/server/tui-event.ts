@@ -1,1 +1,1 @@
-export { TuiEvent } from "@pentestcode/schema/tui-event"
+export { TuiEvent } from "@p25/schema/tui-event"

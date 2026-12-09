@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@pentestcode/sdk",
+  "name": "@p25/sdk",
   "version": "0.2.8",
   "type": "module",
   "license": "MIT",

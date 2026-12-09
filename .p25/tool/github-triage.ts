@@ -1,5 +1,5 @@
 /// <reference path="../env.d.ts" />
-import { tool } from "@pentestcode/plugin"
+import { tool } from "@p25/plugin"
 
 const TEAM = {
   tui: ["kommander", "simonklee"],

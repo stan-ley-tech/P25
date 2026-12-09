@@ -5,11 +5,11 @@ import path from "path"
 import os from "os"
 import { Cause, Effect, Exit } from "effect"
 import { testEffect } from "../lib/effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
-import { EffectFlock } from "@pentestcode/core/util/effect-flock"
-import { Global } from "@pentestcode/core/global"
-import { Hash } from "@pentestcode/core/util/hash"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { LayerNode } from "@p25/core/effect/layer-node"
+import { EffectFlock } from "@p25/core/util/effect-flock"
+import { Global } from "@p25/core/global"
+import { Hash } from "@p25/core/util/hash"
 
 function lock(dir: string, key: string) {
   return path.join(dir, Hash.fast(key) + ".lock")

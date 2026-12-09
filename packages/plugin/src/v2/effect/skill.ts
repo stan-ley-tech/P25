@@ -1,4 +1,4 @@
-import type { SkillV2Source } from "@pentestcode/sdk/v2/types"
+import type { SkillV2Source } from "@p25/sdk/v2/types"
 import type { Hooks } from "./registration.js"
 
 export interface SkillDraft {

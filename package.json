@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "pentestcode",
+  "name": "p25",
   "description": "AI-powered penetration testing agent",
   "private": true,
   "type": "module",
@@ -96,14 +96,14 @@
     "turbo": "2.10.2"
   },
   "dependencies": {
-    "@pentestcode/plugin": "workspace:*",
-    "@pentestcode/script": "workspace:*",
-    "@pentestcode/sdk": "workspace:*",
+    "@p25/plugin": "workspace:*",
+    "@p25/script": "workspace:*",
+    "@p25/sdk": "workspace:*",
     "typescript": "catalog:"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/s0ld13rr/pentestcode"
+    "url": "https://github.com/stan-ley-tech/P25"
   },
   "license": "MIT",
   "prettier": {

@@ -1,15 +1,15 @@
 // Opencode publish boundary for core events. Attach routed instance location
 // so direct EventV2 consumers can isolate directory/workspace streams.
-import { LayerNode } from "@pentestcode/core/effect/layer-node"
+import { LayerNode } from "@p25/core/effect/layer-node"
 import { InstanceRef, WorkspaceRef } from "@/effect/instance-ref"
 import { GlobalBus } from "@/bus/global"
-import { EventV2 } from "@pentestcode/core/event"
-import { Location } from "@pentestcode/core/location"
-import { Project } from "@pentestcode/core/project"
-import { AbsolutePath } from "@pentestcode/core/schema"
+import { EventV2 } from "@p25/core/event"
+import { Location } from "@p25/core/location"
+import { Project } from "@p25/core/project"
+import { AbsolutePath } from "@p25/core/schema"
 import { Context, Effect, Layer } from "effect"
 
-export class Service extends Context.Service<Service, EventV2.Interface>()("@pentestcode/EventV2Bridge") {}
+export class Service extends Context.Service<Service, EventV2.Interface>()("@p25/EventV2Bridge") {}
 
 const layer = Layer.effect(
   Service,

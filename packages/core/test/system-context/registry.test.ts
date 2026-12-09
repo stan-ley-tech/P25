@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Cause, Effect, Exit, Schema, Scope } from "effect"
-import { AppNodeBuilder } from "@pentestcode/core/effect/app-node-builder"
-import { SystemContext } from "@pentestcode/core/system-context"
-import { SystemContextRegistry } from "@pentestcode/core/system-context/registry"
+import { AppNodeBuilder } from "@p25/core/effect/app-node-builder"
+import { SystemContext } from "@p25/core/system-context"
+import { SystemContextRegistry } from "@p25/core/system-context/registry"
 import { testEffect } from "../lib/effect"
 
 const entry = (key: string, text: string, sourceKey = key) => ({

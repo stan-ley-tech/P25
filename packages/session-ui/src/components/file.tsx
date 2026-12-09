@@ -1,4 +1,4 @@
-import { sampledChecksum } from "@pentestcode/core/util/encode"
+import { sampledChecksum } from "@p25/core/util/encode"
 import {
   areFilesEqual,
   areOptionsEqual,

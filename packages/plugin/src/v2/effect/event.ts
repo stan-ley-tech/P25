@@ -1,4 +1,4 @@
-import type { Event as SDKEvent } from "@pentestcode/sdk/v2/types"
+import type { Event as SDKEvent } from "@p25/sdk/v2/types"
 import type { Stream } from "effect"
 
 export type EventMap = {

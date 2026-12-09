@@ -8,9 +8,9 @@ import {
 } from "jsonc-parser"
 
 import * as ConfigPaths from "@/config/paths"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import { Filesystem } from "@/util/filesystem"
-import { Flock } from "@pentestcode/core/util/flock"
+import { Flock } from "@p25/core/util/flock"
 import { isRecord } from "@/util/record"
 
 import { parsePluginSpecifier, readPackageThemes, readPluginPackage, resolvePluginTarget } from "./shared"
@@ -31,7 +31,7 @@ export type PatchDeps = {
   readText: (file: string) => Promise<string>
   write: (file: string, text: string) => Promise<void>
   exists: (file: string) => Promise<boolean>
-  files: (dir: string, name: "pentestcode" | "tui") => string[]
+  files: (dir: string, name: "p25" | "tui") => string[]
 }
 
 export type PatchInput = {
@@ -334,11 +334,11 @@ function patchDir(input: PatchInput) {
   if (input.global) return input.config ?? Global.Path.config
   const git = input.vcs === "git" && input.worktree !== "/"
   const root = git ? input.worktree : input.directory
-  return path.join(root, ".pentestcode")
+  return path.join(root, ".p25")
 }
 
-function patchName(kind: Kind): "pentestcode" | "tui" {
-  if (kind === "server") return "pentestcode"
+function patchName(kind: Kind): "p25" | "tui" {
+  if (kind === "server") return "p25"
   return "tui"
 }
 

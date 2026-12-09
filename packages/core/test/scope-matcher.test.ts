@@ -13,7 +13,7 @@ import {
   extractTargetsFromCommand,
   extractHost,
   ipToInt,
-} from "@pentestcode/core/engagement/scope-matcher"
+} from "@p25/core/engagement/scope-matcher"
 
 describe("ipToInt", () => {
   test("valid IPs", () => {

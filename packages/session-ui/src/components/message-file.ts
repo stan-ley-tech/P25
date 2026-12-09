@@ -1,4 +1,4 @@
-import type { FilePart } from "@pentestcode/sdk/v2"
+import type { FilePart } from "@p25/sdk/v2"
 
 export function attached(part: FilePart) {
   return part.url.startsWith("data:")

@@ -1,4 +1,4 @@
-import { checksum } from "@pentestcode/core/util/encode"
+import { checksum } from "@p25/core/util/encode"
 import DOMPurify from "dompurify"
 import { project } from "./markdown-stream"
 

@@ -1,5 +1,5 @@
-import { Integration } from "@pentestcode/schema/integration"
-import { Location } from "@pentestcode/schema/location"
+import { Integration } from "@p25/schema/integration"
+import { Location } from "@p25/schema/location"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi"
 import { InvalidRequestError } from "../errors"

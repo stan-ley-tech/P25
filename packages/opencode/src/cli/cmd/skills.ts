@@ -2,7 +2,7 @@ import os from "os"
 import path from "path"
 import fs from "fs/promises"
 import { Effect } from "effect"
-import { Global } from "@pentestcode/core/global"
+import { Global } from "@p25/core/global"
 import { Skill } from "../../skill"
 import { SkillOps } from "../../skill/ops"
 import { SkillManifest } from "../../skill/manifest"
@@ -312,11 +312,11 @@ const DoctorCommand = effectCmd({
     const skills = yield* skill.all()
     const names = new Set(skills.map((s) => s.name))
     const issues: string[] = []
-    const { InstallationVersion } = yield* Effect.promise(() => import("@pentestcode/core/installation/version"))
+    const { InstallationVersion } = yield* Effect.promise(() => import("@p25/core/installation/version"))
 
     for (const s of skills) {
-      if (s.requires?.pentestcode && !satisfiesMin(InstallationVersion, s.requires.pentestcode)) {
-        issues.push(`${s.name}: requires pentestcode ${s.requires.pentestcode} (have ${InstallationVersion})`)
+      if (s.requires?.p25 && !satisfiesMin(InstallationVersion, s.requires.p25)) {
+        issues.push(`${s.name}: requires p25 ${s.requires.p25} (have ${InstallationVersion})`)
       }
       for (const dep of s.dependencies ?? []) {
         if (!names.has(dep)) issues.push(`${s.name}: missing dependency "${dep}"`)

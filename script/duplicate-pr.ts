@@ -2,7 +2,7 @@
 
 import path from "path"
 import { pathToFileURL } from "bun"
-import { createOpencode } from "@pentestcode/sdk"
+import { createOpencode } from "@p25/sdk"
 import { parseArgs } from "util"
 
 async function main() {
