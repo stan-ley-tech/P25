@@ -43,11 +43,16 @@ It's methodical where people get lazy: it sprays every credential against every 
 
 ## Install
 
+> **Note:** the packaged installers below (npm, `install.sh` release download, AUR)
+> depend on a published P25 release, which may not exist yet for this fork. Until a
+> release is published, **build from source** (see *From source* below) — it works
+> today and is the recommended path. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
 ```bash
 
 npm install -g p25
 
-# via curl
+# via curl (requires a published release)
 curl -fsSL https://raw.githubusercontent.com/stan-ley-tech/P25/main/install.sh | bash
 ```
 
@@ -86,9 +91,15 @@ bun run build --single --skip-embed-web-ui
 p25 auth login          # connect your LLM provider
 p25                     # interactive session
 p25 --prompt "scan 10.10.10.0/24 and enumerate all services"   # one-shot
+p25 dashboard           # read-only web dashboard over engagement state
 ```
 
 Works with 20+ providers through [ai-sdk](https://github.com/vercel/ai) — Anthropic, OpenAI, Google, Azure, AWS Bedrock, Ollama, and more.
+
+> ⚠️ **Authorized testing only.** P25 enforces a declared scope as a hard,
+> deny-by-default boundary, but *you* are responsible for authorization. See
+> [docs/SECURITY.md](docs/SECURITY.md). Practice against a local lab
+> ([docs/TESTING.md](docs/TESTING.md)), never unrelated systems.
 
 ## How it works
 
