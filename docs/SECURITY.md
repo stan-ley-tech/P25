@@ -80,7 +80,7 @@ The LLM must not fabricate results. The findings model enforces this:
 
 ## Secret handling
 
-- Provider API keys are stored in `~/.p25/auth.json` with mode `0600`. They are
+- Provider API keys are stored in `~/.local/share/p25/auth.json` (XDG data dir) with mode `0600`. They are
   **plaintext on disk** — protect the file with OS permissions and disk
   encryption. (Encrypting loot-at-rest is tracked in `docs/ROADMAP.md`.)
 - Discovered credentials live in engagement state. The **web dashboard redacts

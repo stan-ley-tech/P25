@@ -27,7 +27,7 @@ provider API key.
 - `free` mode bypasses scope by design (operator choice). Use it deliberately.
 
 ### Secrets at rest
-- Provider keys (`~/.p25/auth.json`) and engagement state (which can contain
+- Provider keys (`~/.local/share/p25/auth.json` (XDG data dir)) and engagement state (which can contain
   captured credentials) are stored **unencrypted** on disk (file mode `0600`).
   Encrypting loot-at-rest is planned. For now, rely on OS permissions and
   full-disk encryption, and treat `~/.p25` as sensitive.
