@@ -1,4 +1,4 @@
-# P25 dashboard — container deployment
+# P25 dashboard - container deployment
 
 The dashboard (`packages/opencode/src/dashboard/server.ts`) is normally run
 locally with `p25 dashboard`. These files package it as a container so it can run

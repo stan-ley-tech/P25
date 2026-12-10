@@ -1,11 +1,11 @@
-# P25 dashboard — minimal Bun image for a public always-on host.
+# P25 dashboard - minimal Bun image for a public always-on host.
 # Build context is this directory; copy server.ts in from the monorepo before
 # building (see README) so there is no vendored copy in git.
 FROM oven/bun:1.1-slim
 
 WORKDIR /app
 
-# Only the two source files are needed — the dashboard imports node builtins and
+# Only the two source files are needed - the dashboard imports node builtins and
 # the Bun global, nothing from the monorepo.
 COPY server.ts entry.ts ./
 

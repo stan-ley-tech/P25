@@ -68,8 +68,8 @@ export const EvidenceItem = Schema.Struct({
 }).annotate({ identifier: "Engagement.EvidenceItem" })
 export type EvidenceItem = typeof EvidenceItem.Type
 
-// I-3: derive a vulnerability's confidence from real signal — corroboration
-// (independent tools agreeing, repeated observation) and exploitation state —
+// I-3: derive a vulnerability's confidence from real signal - corroboration
+// (independent tools agreeing, repeated observation) and exploitation state -
 // NOT from severity (severity is impact, not likelihood-of-being-real) and NOT a
 // hardcoded literal. A critic/manual verification dominates when present. Keep
 // this the single source of a vuln's confidence so the number means something and
@@ -352,18 +352,18 @@ export type NetworkSegment = typeof NetworkSegment.Type
 // --- Resolved Vectors Ledger (R6 fix: don't re-test dead vectors) ---
 // A first-class, cross-agent record of attack vectors that have been probed to a
 // conclusion. Both the coordinator and every subagent query this before opening a
-// vector and record into it when a vector is settled — so the open-redirect-7x
+// vector and record into it when a vector is settled - so the open-redirect-7x
 // loop and cross-agent duplication cannot recur.
 
 export const VectorStatus = Schema.Literals([
-  "attempted", // probed, inconclusive — safe to retry only with a new technique
-  "confirmed", // vulnerable — a Vulnerability record carries the detail; do not re-confirm
-  "resolved", // definitively NOT exploitable / dead end — DO NOT RETEST
-  "blocked", // needs a precondition not yet met — revisit only when it changes
+  "attempted", // probed, inconclusive - safe to retry only with a new technique
+  "confirmed", // vulnerable - a Vulnerability record carries the detail; do not re-confirm
+  "resolved", // definitively NOT exploitable / dead end - DO NOT RETEST
+  "blocked", // needs a precondition not yet met - revisit only when it changes
 ])
 export type VectorStatus = typeof VectorStatus.Type
 
-// A single sub-attempt WITHIN a vector — the specific technique tried during a grind.
+// A single sub-attempt WITHIN a vector - the specific technique tried during a grind.
 // This is the in-vector memory: a hard exploit (deser gadget chains, payload variations,
 // shell-stabilization tricks) burns many attempts before the vector as a whole settles.
 // Logging each one means a re-spawn / post-compaction turn does not re-explore blind.
@@ -510,7 +510,7 @@ export function wordlistSummary(usages: readonly WordlistUsage[], hostIp?: strin
 }
 
 /**
- * #1 vector-ledger — the coordinator's PRIMARY strategic lens: a compact ranked
+ * #1 vector-ledger - the coordinator's PRIMARY strategic lens: a compact ranked
  * board of attack vectors so it allocates over a SHORT list (live / confirmed /
  * dead) instead of re-reading a raw multi-host state dump. Per host:
  *   IP (hostname) [OWNED-root | OWNED-user | recon]  ⚡signal (new progress this turn)
@@ -529,7 +529,7 @@ export function toVectorLedger(state: State, recentChanges: ChangelogEntry[] = [
     for (const [ip] of hosts) if (c.entity_id === ip || c.summary?.includes(ip)) signalIPs.add(ip)
   }
   const lines: string[] = [
-    "<vector-ledger> — your strategic board. Allocate over LIVE/untried vectors; FINISH or ESCALATE a confirmed vuln (never drop one that still shows progress); never retry DEAD.",
+    "<vector-ledger> - your strategic board. Allocate over LIVE/untried vectors; FINISH or ESCALATE a confirmed vuln (never drop one that still shows progress); never retry DEAD.",
   ]
   for (const [ip, h] of hosts.slice(0, 25)) {
     const anyAcc = h.access.length > 0
@@ -537,9 +537,9 @@ export function toVectorLedger(state: State, recentChanges: ChangelogEntry[] = [
     const status = rootAcc ? "OWNED-root" : anyAcc ? "OWNED-user" : h.services.length ? "recon" : "seen"
     lines.push(`  ${ip}${h.hostname ? ` (${h.hostname})` : ""} [${status}]${signalIPs.has(ip) ? " ⚡signal" : ""}`)
     for (const v of h.vulns.filter((v) => v.status === "confirmed" || v.status === "exploited").slice(0, 4))
-      lines.push(`     ! ${v.status} — ${v.title}${v.severity ? ` [${v.severity}]` : ""} → finish/escalate`)
+      lines.push(`     ! ${v.status} - ${v.title}${v.severity ? ` [${v.severity}]` : ""} → finish/escalate`)
     for (const v of h.vulns.filter((v) => v.status === "suspected" || !v.status).slice(0, 3))
-      lines.push(`     ? suspected — ${v.title}${v.confidence !== undefined ? ` conf:${v.confidence}` : ""}`)
+      lines.push(`     ? suspected - ${v.title}${v.confidence !== undefined ? ` conf:${v.confidence}` : ""}`)
     if (!anyAcc) {
       const svc = h.services
         .filter((s) => !s.state || s.state === "open")
@@ -552,7 +552,7 @@ export function toVectorLedger(state: State, recentChanges: ChangelogEntry[] = [
   const dead = (state.resolved_vectors ?? []).filter((v) => v.status === "resolved")
   if (dead.length)
     lines.push(
-      `  DEAD — do NOT retry: ${dead.slice(0, 10).map((v) => `${v.target}:${v.vector}`).join(" | ")}${dead.length > 10 ? ` +${dead.length - 10}` : ""}`,
+      `  DEAD - do NOT retry: ${dead.slice(0, 10).map((v) => `${v.target}:${v.vector}`).join(" | ")}${dead.length > 10 ? ` +${dead.length - 10}` : ""}`,
     )
   lines.push("</vector-ledger>")
   return lines.join("\n")
@@ -593,7 +593,7 @@ export function criticHint(state: State): string | undefined {
     list.push(`${vuln.title} [${(vuln.severity ?? "medium").toUpperCase()}]`)
     byHost.set(ip, list)
   }
-  const lines = [`${unvalidated.length} unvalidated finding(s) — spawn "critic" subagent to validate:`]
+  const lines = [`${unvalidated.length} unvalidated finding(s) - spawn "critic" subagent to validate:`]
   for (const [ip, vulns] of byHost) {
     lines.push(`  ${ip}: ${vulns.join(", ")}`)
   }
@@ -744,11 +744,11 @@ export function decisionSummary(decisions: Decision[]): {
 // Compact block for both coordinator and subagents. Shows vectors already settled
 // so no agent re-opens a dead end. `resolved`/`confirmed` are hard "don't retest";
 // `blocked` lists the precondition; `attempted` is advisory (retry only with a new
-// technique). Kept small — this rides in every turn's context for every role.
+// technique). Kept small - this rides in every turn's context for every role.
 // NEW-1: this block is injected EVERY turn for both roles and was the single
-// heaviest volatile block on a real engagement (~3.5k tok, 62 vectors) — the
+// heaviest volatile block on a real engagement (~3.5k tok, 62 vectors) - the
 // verbose per-vector evidence strings dominated. Keep the anti-re-test guarantee
-// but bound the cost: (a) drop CONFIRMED vectors — those are successes already
+// but bound the cost: (a) drop CONFIRMED vectors - those are successes already
 // recorded as vulnerabilities, not dead ends to avoid; (b) clip evidence/revisit
 // text; (c) tighter cap. Everything (incl. confirmed + full evidence) stays in
 // `state_query resolved_vectors`.
@@ -764,9 +764,9 @@ export function toResolvedVectorsContext(state: State, max = 30): string | undef
   const lines = [
     "<resolved-vectors>",
     // NEW-2: license informed re-testing. The ledger kills BLIND repetition, not
-    // evidence-driven reconsideration — a RESOLVED verdict only holds for the info
+    // evidence-driven reconsideration - a RESOLVED verdict only holds for the info
     // known when it was made (e.g. tested unauthenticated).
-    "Already settled — do not repeat these BLINDLY. RESOLVED = dead given the info known then; re-open one ONLY if you now have NEW leverage that wasn't available at resolution (fresh creds/access, a new technique/exploit, or the target changed). BLOCKED: honor its precondition. ATTEMPTED: retry only with a genuinely new technique.",
+    "Already settled - do not repeat these BLINDLY. RESOLVED = dead given the info known then; re-open one ONLY if you now have NEW leverage that wasn't available at resolution (fresh creds/access, a new technique/exploit, or the target changed). BLOCKED: honor its precondition. ATTEMPTED: retry only with a genuinely new technique.",
   ]
   for (const v of shown) {
     const n = v.attempts && v.attempts > 1 ? ` x${v.attempts}` : ""
@@ -774,7 +774,7 @@ export function toResolvedVectorsContext(state: State, max = 30): string | undef
       v.status === "blocked" && v.revisit_when
         ? ` (revisit: ${clip(v.revisit_when)})`
         : v.evidence
-          ? ` — ${clip(v.evidence)}`
+          ? ` - ${clip(v.evidence)}`
           : ""
     lines.push(`  [${v.status.toUpperCase()}] ${v.target} :: ${v.vector}${n}${why}`)
     // For vectors still in progress, surface the techniques already tried so a
@@ -782,12 +782,12 @@ export function toResolvedVectorsContext(state: State, max = 30): string | undef
     if (v.status === "attempted" || v.status === "blocked") {
       const failed = (v.attempt_log ?? []).filter((a) => a.outcome === "failed").slice(-6)
       for (const a of failed) {
-        lines.push(`      ✗ tried: ${a.technique}${a.detail ? ` — ${a.detail}` : ""} (don't repeat)`)
+        lines.push(`      ✗ tried: ${a.technique}${a.detail ? ` - ${a.detail}` : ""} (don't repeat)`)
       }
     }
   }
   const hidden = all.length - shown.length
-  if (hidden > 0) lines.push(`  … +${hidden} more (incl. confirmed) — state_query resolved_vectors`)
+  if (hidden > 0) lines.push(`  … +${hidden} more (incl. confirmed) - state_query resolved_vectors`)
   lines.push("</resolved-vectors>")
   return lines.join("\n")
 }

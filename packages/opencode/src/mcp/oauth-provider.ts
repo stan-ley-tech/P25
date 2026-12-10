@@ -150,7 +150,7 @@ export class McpOAuthProvider implements OAuthClientProvider {
       return entry.oauthState
     }
 
-    // Generate a new state if none exists — the SDK calls state() as a
+    // Generate a new state if none exists - the SDK calls state() as a
     // generator, not just a reader, so we need to produce a value even when
     // startAuth() hasn't pre-saved one (e.g. during automatic auth on first
     // connect).

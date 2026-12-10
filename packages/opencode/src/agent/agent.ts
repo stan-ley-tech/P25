@@ -448,7 +448,7 @@ const layer = Layer.effect(
           critic: {
             name: "critic",
             steps: 50,
-            description: `Finding validator. Checks false positives, validates evidence, assigns CVSS severity. Read-only — no bash, no write.`,
+            description: `Finding validator. Checks false positives, validates evidence, assigns CVSS severity. Read-only - no bash, no write.`,
             permission: Permission.merge(
               defaults,
               Permission.fromConfig({

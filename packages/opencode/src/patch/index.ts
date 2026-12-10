@@ -419,7 +419,7 @@ function normalizeUnicode(str: string): string {
   return str
     .replace(/[‘’‚‛]/g, "'") // single quotes
     .replace(/[“”„‟]/g, '"') // double quotes
-    .replace(/[‐‑‒–—―]/g, "-") // dashes
+    .replace(/[‐‑‒–-―]/g, "-") // dashes
     .replace(/…/g, "...") // ellipsis
     .replace(/ /g, " ") // non-breaking space
 }

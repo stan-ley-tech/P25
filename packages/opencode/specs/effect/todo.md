@@ -41,45 +41,45 @@ P6  OA
 
 ## Work Paths
 
-- `ERR` Typed errors — replace legacy `NamedError.create(...)` and
+- `ERR` Typed errors - replace legacy `NamedError.create(...)` and
   `Effect.die(...)` for expected service failures with
   `Schema.TaggedErrorClass` errors on the Effect error channel.
   Shrinks: [`NamedError`](../../../core/src/util/error.ts) usage.
-- `RENDER` User-visible error rendering — preserve structured typed-error
+- `RENDER` User-visible error rendering - preserve structured typed-error
   details at CLI, HTTP, and tool boundaries.
   Shrinks: opaque `Error: Name` rendering.
-- `HTTP` HTTP route cleanup — make route errors explicit instead of
+- `HTTP` HTTP route cleanup - make route errors explicit instead of
   relying on generic middleware to guess status/body from error names.
   Shrinks: [`middleware/error.ts`](../../src/server/routes/instance/httpapi/middleware/error.ts)
   and route-level compatibility shims.
-- `TEST` Effect test migration — use `testEffect`, `it.live`, and
+- `TEST` Effect test migration - use `testEffect`, `it.live`, and
   `it.instance` with explicit layers.
   Shrinks: Promise-style tests, sleeps, mutable global test flags.
-- `RF` RuntimeFlags / Flag deletion — move mutable
+- `RF` RuntimeFlags / Flag deletion - move mutable
   [`Flag`](../../../core/src/flag/flag.ts) reads into typed runtime/config
   services.
   Shrinks: [`flag.ts`](../../../core/src/flag/flag.ts),
   [`test/fixture/flag.ts`](../../test/fixture/flag.ts).
-- `GLOBAL` Global paths / import side effects — make global path state
+- `GLOBAL` Global paths / import side effects - make global path state
   explicit and testable instead of mutable module state.
   Shrinks: [`global.ts`](../../../core/src/global.ts) import-time side
   effects, mutable `Global.Path` overrides, and its `Flag` dependency.
-- `INST` Instance context — keep project context explicit through Effect refs
+- `INST` Instance context - keep project context explicit through Effect refs
   and bridge boundaries.
-- `BRIDGE` Promise/callback interop — keep bridge helpers, but reduce
+- `BRIDGE` Promise/callback interop - keep bridge helpers, but reduce
   legacy ALS coupling.
   Shrinks: ad hoc Promise/callback re-entry code.
-- `PROC` AppProcess migration — prefer `AppProcess.Service` over raw
+- `PROC` AppProcess migration - prefer `AppProcess.Service` over raw
   process wrappers.
   Shrinks: direct spawn callsites and legacy process helpers.
-- `FS` FSUtil migration — prefer `FSUtil.Service` over raw
+- `FS` FSUtil migration - prefer `FSUtil.Service` over raw
   filesystem APIs.
   Shrinks: direct `fs` / `Bun.file` service callsites where inappropriate.
-- `RT` Runtime/facade cleanup — remove service-local `makeRuntime`
+- `RT` Runtime/facade cleanup - remove service-local `makeRuntime`
   facades when not intentional.
   Shrinks: async facade exports around services and
   [`run-service.ts`](../../src/effect/run-service.ts) usage.
-- `OA` OpenAPI compatibility — tighten source schemas instead of
+- `OA` OpenAPI compatibility - tighten source schemas instead of
   post-processing generated OpenAPI.
   Shrinks: schema workaround blocks in
   [`public.ts`](../../src/server/routes/instance/httpapi/public.ts).
@@ -95,7 +95,7 @@ shapes and sometimes collapse rich errors into opaque strings.
 - Some expected service failures still use `NamedError.create(...)` or
   collapse to `Effect.die(...)`. The storage/worktree/provider-auth
   conversions are done; an inventory sweep is needed for the rest.
-- HTTP error middleware still guesses status codes from error names —
+- HTTP error middleware still guesses status codes from error names -
   some entries (e.g. storage `NotFound`, provider auth) can now be
   removed, but the middleware overall has not shrunk.
 - Route handlers and route groups do not consistently declare the public
@@ -144,7 +144,7 @@ shapes and sometimes collapse rich errors into opaque strings.
 - [ ] `HTTP-2` Audit one route group for explicit error contracts and
       decide which mappings stay inline vs. shared helper.
 - [ ] `ERR-4` Sweep remaining `NamedError.create(...)` and
-      `Effect.die(...)` callsites for expected failures — re-run `git
+      `Effect.die(...)` callsites for expected failures - re-run `git
 grep` to build a current inventory.
 - [ ] `RENDER-2` Audit CLI and TUI surfaces for any remaining opaque
       `Error: Name` rendering of typed errors.
@@ -186,7 +186,7 @@ Recently completed:
 
 Remaining cleanup:
 
-- [ ] Sweep lingering `Flag.*` reads — many CLI/TUI/config/observability
+- [ ] Sweep lingering `Flag.*` reads - many CLI/TUI/config/observability
       callsites still import [`flag.ts`](../../../core/src/flag/flag.ts).
       Decide per-callsite whether to route through RuntimeFlags, accept
       as legitimate env/config boundary, or migrate to typed `Config`.
@@ -229,13 +229,13 @@ Current rules:
 
 ## Lower Priority Tracks
 
-- `PROC` / `FS` — continue AppProcess and FSUtil migrations as
+- `PROC` / `FS` - continue AppProcess and FSUtil migrations as
   focused PRs when touching relevant files.
-- `RT` — remove service-local runtime facades only when they are not an
+- `RT` - remove service-local runtime facades only when they are not an
   intentional boundary.
-- `OA` — shrink [`public.ts`](../../src/server/routes/instance/httpapi/public.ts)
+- `OA` - shrink [`public.ts`](../../src/server/routes/instance/httpapi/public.ts)
   by tightening source schemas one workaround at a time.
-- `fetch` → `HttpClient` — migrate raw fetch callsites when the caller is
+- `fetch` → `HttpClient` - migrate raw fetch callsites when the caller is
   already effectful or being effectified.
-- `Tools` — remaining tool cleanup is narrow: `webfetch` HTML extraction
+- `Tools` - remaining tool cleanup is narrow: `webfetch` HTML extraction
   and `shell` raw stream/promise edges.

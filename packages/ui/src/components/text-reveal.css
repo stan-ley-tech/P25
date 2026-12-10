@@ -1,5 +1,5 @@
 /*
- * TextReveal — mask-position wipe animation
+ * TextReveal - mask-position wipe animation
  *
  * Instead of sliding text through a fixed mask (odometer style),
  * the mask itself sweeps across each span to reveal/hide text.

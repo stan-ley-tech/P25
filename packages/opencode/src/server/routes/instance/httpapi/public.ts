@@ -114,7 +114,7 @@ function matchLegacyOpenApi(input: Record<string, unknown>) {
         const body = operation.requestBody.content?.["application/json"]
         if (body?.schema) body.schema = stripOptionalNull(structuredClone(body.schema))
         if (path === "/experimental/workspace" && method === "post") {
-          // Workspace creation fields `branch` and `extra` are Schema.NullOr —
+          // Workspace creation fields `branch` and `extra` are Schema.NullOr -
           // genuinely nullable, not just optional. Re-add the null that the
           // component-level strip above removed.
           const ref = operation.requestBody.content?.["application/json"]?.schema?.$ref?.replace(
@@ -414,7 +414,7 @@ function legacyErrorResponse(description: string, name: "BadRequestError" | "Not
 }
 
 /**
- * Fix component schemas that are self-referencing `$ref`s — an Effect OpenAPI
+ * Fix component schemas that are self-referencing `$ref`s - an Effect OpenAPI
  * generation bug where annotated union arms that share AST nodes with other
  * endpoints produce `{"$ref":"#/components/schemas/X"}` as the definition of X.
  *
@@ -430,7 +430,7 @@ function fixSelfReferencingComponents(spec: OpenApiSpec) {
   }
   if (selfRefs.size === 0) return
   // Find a parent union component whose anyOf/oneOf contains a $ref to the
-  // broken component — that parent was generated correctly and holds the inline
+  // broken component - that parent was generated correctly and holds the inline
   // schema we need.
   for (const [, schema] of Object.entries(schemas)) {
     for (const member of schema.anyOf ?? schema.oneOf ?? []) {
@@ -444,7 +444,7 @@ function fixSelfReferencingComponents(spec: OpenApiSpec) {
       // Simpler approach: look through all paths for an endpoint that uses this
       // schema as a payload (it would have been expanded by the ref-expansion
       // logic above if we ran after that, but we run before). Instead, just
-      // delete the broken component — if it's referenced via $ref elsewhere,
+      // delete the broken component - if it's referenced via $ref elsewhere,
       // the ref expansion in the request body loop will inline it anyway.
     }
   }

@@ -17,7 +17,7 @@ import { InvalidRequestError } from "../errors"
 // Query fields this middleware reads from the URL. Spread into every
 // endpoint query schema in groups that apply WorkspaceRoutingMiddleware,
 // otherwise HttpApi rejects requests carrying these params with 400.
-// HttpApiMiddleware in effect-smol cannot declare query params today —
+// HttpApiMiddleware in effect-smol cannot declare query params today -
 // remove this once upstream supports middleware-declared query schemas.
 export const WorkspaceRoutingQueryFields = {
   directory: Schema.optional(Schema.String),

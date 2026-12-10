@@ -16,7 +16,7 @@ import { WorkspaceV2 } from "@p25/core/workspace"
 //   1. The Effect decoder (`Schema.decodeUnknownSync`) accepts valid input.
 //   2. Clearly-invalid input is rejected.
 
-// Representative valid IDs — the branded schemas require the right prefix
+// Representative valid IDs - the branded schemas require the right prefix
 // (see src/id/id.ts).
 const sessionID = Schema.decodeUnknownSync(SessionID)("ses_01J5Y5H0AH4Q4NXJ6P4C3P5V2K")
 const sessionIDChild = Schema.decodeUnknownSync(SessionID)("ses_01J5Y5H0AH4Q4NXJ6P4C3P5V2L")

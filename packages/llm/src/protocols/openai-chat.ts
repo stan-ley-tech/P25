@@ -473,7 +473,7 @@ const finishEvents = (state: ParserState): ReadonlyArray<LLMEvent> => {
 // Protocol And OpenAI Route
 // =============================================================================
 /**
- * The OpenAI Chat protocol — request body construction, body schema, and the
+ * The OpenAI Chat protocol - request body construction, body schema, and the
  * streaming-event state machine. Reused by every route that speaks OpenAI Chat
  * over HTTP+SSE: native OpenAI, DeepSeek, TogetherAI, Cerebras, Baseten,
  * Fireworks, DeepInfra, and (once added) Azure OpenAI Chat.

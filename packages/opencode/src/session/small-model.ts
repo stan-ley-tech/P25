@@ -6,32 +6,32 @@ import type { SessionV1 } from "@p25/core/v1/session"
 import type { LLM } from "./llm"
 import { isRecord } from "@/util/record"
 
-// AR2 (cheap-model offload) — NARROW scope: digest large raw tool outputs on the
+// AR2 (cheap-model offload) - NARROW scope: digest large raw tool outputs on the
 // small model before they enter the expensive model's transcript. The raw output
 // is kept retrievable by ref, so the strategist can always pull ground truth.
 //
 // Opt-in only: the summarizer is built solely when a small model resolves
 // (config `small_model`, or the provider's own small-model family). If none
-// resolves, no summarizer is passed and every tool output stays verbatim — we
+// resolves, no summarizer is passed and every tool output stays verbatim - we
 // never silently switch provider or drop detail.
 
 // Outputs at or above this many characters are candidates for offload. Below it,
 // the replay cost is small enough that keeping the raw output verbatim is cheaper
 // than a round-trip to the small model. Set at 10KB (not lower) to protect DEPTH:
 // mid-size raw outputs stay verbatim so a subtle-but-crucial detail on a hard
-// challenge isn't compressed away — only genuinely large dumps get digested.
+// challenge isn't compressed away - only genuinely large dumps get digested.
 export const SUMMARIZE_THRESHOLD = 10000
 
 // Cap the text actually SENT to the small model. Large scan dumps make the
 // offload call slow enough to time out (and it competes for provider
 // concurrency). The full raw output is still kept retrievable by ref, so
-// digesting a head+tail sample is safe — the digest is lossy either way and the
+// digesting a head+tail sample is safe - the digest is lossy either way and the
 // ref holds ground truth.
 export const MAX_DIGEST_INPUT = 16000
 
 // Only these tools' raw output is offloaded. Deliberately narrow: `bash` is where
 // the 10-50 KB scan/enumeration dumps come from. Structured/precision tools
-// (parsers, state_query, read, report_gen, …) are never summarized — their output
+// (parsers, state_query, read, report_gen, …) are never summarized - their output
 // is already compact and the agent needs it verbatim.
 export const SUMMARIZE_TOOLS = new Set(["bash"])
 
@@ -46,7 +46,7 @@ export const OUTPUT_HARD_CAP = 16000
 
 // C-4 (pure, tested): decide whether a tool result still needs the backstop cap.
 // Only STRING outputs strictly above the cap that the tool did NOT already handle
-// (summarized / truncated / written to a ref) are capped — so we never double-cap
+// (summarized / truncated / written to a ref) are capped - so we never double-cap
 // or clip an output a precision path already shaped.
 export function shouldCapOutput(output: unknown, metadata: unknown, cap = OUTPUT_HARD_CAP): output is string {
   if (typeof output !== "string" || output.length <= cap) return false
@@ -58,7 +58,7 @@ export function shouldCapOutput(output: unknown, metadata: unknown, cap = OUTPUT
 
 // C-4 (pure, tested): build the capped transcript copy. INVARIANT: the first `cap`
 // characters are preserved VERBATIM (no head loss), the total byte count is stated,
-// and — when a ref was written — the full text stays retrievable. Returns the new
+// and - when a ref was written - the full text stays retrievable. Returns the new
 // output plus a metadata patch to merge onto the part.
 export function buildCappedOutput(
   raw: string,
@@ -67,8 +67,8 @@ export function buildCappedOutput(
 ): { output: string; metadataPatch: { truncated: true; original_bytes: number; outputPath?: string } } {
   return {
     output: `${raw.slice(0, cap)}\n\n[Output truncated: ${raw.length} bytes total, showing the first ${cap}.${
-      ref ? ` Full output saved to ${ref} — read it for exact detail.` : ""
-    } Parser tools also write full results to engagement state — use state_query.]`,
+      ref ? ` Full output saved to ${ref} - read it for exact detail.` : ""
+    } Parser tools also write full results to engagement state - use state_query.]`,
     metadataPatch: { truncated: true, original_bytes: raw.length, ...(ref ? { outputPath: ref } : {}) },
   }
 }
@@ -105,7 +105,7 @@ export type Summarizer = (input: SummarizeInput) => Effect.Effect<SummarizeResul
 /**
  * Build a tool-output summarizer bound to a resolved small model. Returns a
  * function that yields a compact digest, or `undefined` when summarization
- * failed / was empty / not worthwhile — in which case the caller keeps the raw
+ * failed / was empty / not worthwhile - in which case the caller keeps the raw
  * output unchanged.
  */
 export function makeToolOutputSummarizer(deps: {
@@ -124,7 +124,7 @@ export function makeToolOutputSummarizer(deps: {
       const sample =
         raw.length > MAX_DIGEST_INPUT
           ? raw.slice(0, MAX_DIGEST_INPUT - 4000) +
-            "\n\n...[middle truncated for digest — full output kept in the ref]...\n\n" +
+            "\n\n...[middle truncated for digest - full output kept in the ref]...\n\n" +
             raw.slice(-4000)
           : raw
       let errReason: string | undefined
@@ -143,7 +143,7 @@ export function makeToolOutputSummarizer(deps: {
               role: "user",
               content: `Tool: ${input.tool}\nRaw output (${raw.length} bytes total${
                 raw.length > MAX_DIGEST_INPUT ? `, showing a head+tail sample` : ""
-              }) — digest it:\n\n${sample}`,
+              }) - digest it:\n\n${sample}`,
             },
           ],
         })

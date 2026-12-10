@@ -142,7 +142,7 @@ export const testEffect = <R, E>(layer: Layer.Layer<R, E>) =>
 // Variant of `testEffect` that builds the test layer through the shared
 // process-wide memoMap so services like Bus/Session resolve to the same
 // instances Server.Default uses. Use when a test needs pub/sub identity with
-// an in-process HTTP server — most tests should stick with `testEffect`.
+// an in-process HTTP server - most tests should stick with `testEffect`.
 export const testEffectShared = <R, E>(layer: Layer.Layer<R, E>) =>
   make<R, E>(Layer.provideMerge(layer, testEnv), Layer.provideMerge(layer, liveEnv), sharedRun)
 

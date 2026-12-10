@@ -3,7 +3,7 @@
   "current_phase": "exploitation",
   "mode": "guided",
   "updated_at": "2026-12-09T10:20:00Z",
-  "goal": { "text": "SAMPLE DATA — demo lab engagement, not a real assessment. Reach domain admin on the ACME training range.", "status": "in_progress" },
+  "goal": { "text": "SAMPLE DATA - demo lab engagement, not a real assessment. Reach domain admin on the ACME training range.", "status": "in_progress" },
   "scope": {
     "targets": ["10.10.20.0/24", "*.lab.acme.local"],
     "domains": ["lab.acme.local"],

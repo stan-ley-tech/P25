@@ -48,7 +48,7 @@ export const dict: Record<string, string> = {
   "ui.sessionTurn.retry.retrying": "повтор",
   "ui.sessionTurn.retry.inSeconds": "за {{seconds}}с",
   "ui.sessionTurn.retry.attempt": "спроба №{{attempt}}",
-  "ui.sessionTurn.retry.attemptLine": "{{line}} — спроба №{{attempt}}",
+  "ui.sessionTurn.retry.attemptLine": "{{line}} - спроба №{{attempt}}",
   "ui.sessionTurn.retry.geminiHot": "gemini зараз перевантажений",
   "ui.sessionTurn.error.freeUsageExceeded": "Перевищено ліміт безкоштовного використання",
   "ui.sessionTurn.error.addCredits": "Додати кредити",
@@ -62,7 +62,7 @@ export const dict: Record<string, string> = {
   "ui.sessionTurn.status.makingEdits": "Внесення змін",
   "ui.sessionTurn.status.runningCommands": "Виконання команд",
   "ui.sessionTurn.status.thinking": "Міркування",
-  "ui.sessionTurn.status.thinkingWithTopic": "Міркування — {{topic}}",
+  "ui.sessionTurn.status.thinkingWithTopic": "Міркування - {{topic}}",
   "ui.sessionTurn.status.gatheringThoughts": "Збирання думок",
   "ui.sessionTurn.status.consideringNextSteps": "Розгляд наступних кроків",
 

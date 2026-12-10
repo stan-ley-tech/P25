@@ -9,8 +9,8 @@ Inline keybind indicator that renders one or more keyboard keys in a compact row
 - Inherits native div attributes.
 
 ### Variants
-- **Neutral** — each key sits on a \`#D4D4D4\` pill with darker text.
-- **Ghost** — keys render without a background, lighter text color.
+- **Neutral** - each key sits on a \`#D4D4D4\` pill with darker text.
+- **Ghost** - keys render without a background, lighter text color.
 `
 
 export default {

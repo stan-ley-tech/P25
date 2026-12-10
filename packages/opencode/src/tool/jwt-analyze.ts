@@ -142,7 +142,7 @@ export function analyzeToken(token: string): {
     }
 
     if (!header.kid && !header.jku && !header.x5u) {
-      // No key identifier — not necessarily a weakness, but worth noting
+      // No key identifier - not necessarily a weakness, but worth noting
     }
 
     if (header.jku) {
@@ -182,7 +182,7 @@ export function analyzeToken(token: string): {
         id: "no-exp",
         title: "Missing Expiration Claim",
         severity: "medium",
-        detail: "No 'exp' claim — token never expires. If compromised, it's valid forever.",
+        detail: "No 'exp' claim - token never expires. If compromised, it's valid forever.",
       })
     }
 
@@ -191,7 +191,7 @@ export function analyzeToken(token: string): {
         id: "no-iat",
         title: "Missing Issued-At Claim",
         severity: "low",
-        detail: "No 'iat' claim — cannot determine token age for replay detection.",
+        detail: "No 'iat' claim - cannot determine token age for replay detection.",
       })
     }
 
@@ -200,7 +200,7 @@ export function analyzeToken(token: string): {
         id: "no-iss",
         title: "Missing Issuer Claim",
         severity: "low",
-        detail: "No 'iss' claim — server may not validate token origin, enabling cross-service token reuse.",
+        detail: "No 'iss' claim - server may not validate token origin, enabling cross-service token reuse.",
       })
     }
 
@@ -209,7 +209,7 @@ export function analyzeToken(token: string): {
         id: "no-sub",
         title: "Missing Subject Claim",
         severity: "info",
-        detail: "No 'sub' claim — token doesn't bind to a specific user/entity.",
+        detail: "No 'sub' claim - token doesn't bind to a specific user/entity.",
       })
     }
 

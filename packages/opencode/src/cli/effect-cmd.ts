@@ -33,7 +33,7 @@ interface EffectCmdOpts<Args, A> {
    *
    * `false`: skip the instance entirely. Saves the InstanceBootstrap work and
    * suppresses the `server.instance.disposed` IPC event. The handler runs
-   * directly under AppRuntime — it can yield any `AppServices` but must not
+   * directly under AppRuntime - it can yield any `AppServices` but must not
    * yield `InstanceRef` (it'd be undefined, causing a defect).
    *
    * Function form: `(args) => boolean` decides per-invocation. Useful for
@@ -55,7 +55,7 @@ interface EffectCmdOpts<Args, A> {
  *
  * The handler is wrapped in `Effect.ensuring(store.dispose(ctx))` so the loaded
  * InstanceContext is disposed (runDisposers + IPC `server.instance.disposed`)
- * on every Exit — success, typed failure, defect, or interruption. Matches the
+ * on every Exit - success, typed failure, defect, or interruption. Matches the
  * legacy `bootstrap()` finally-disposal semantics without per-handler boilerplate.
  *
  * Errors propagate to the existing top-level handler in `src/index.ts`; use

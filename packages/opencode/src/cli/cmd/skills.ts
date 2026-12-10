@@ -47,7 +47,7 @@ const ListCommand = effectCmd({
       out(`${layer} (${list.length})`)
       for (const s of list.sort((a, b) => a.name.localeCompare(b.name))) {
         const version = s.version ? ` v${s.version}` : ""
-        out(`  ${s.name}${version}  —  ${s.description ?? "(no description)"}`)
+        out(`  ${s.name}${version}  -  ${s.description ?? "(no description)"}`)
       }
       out()
     }
@@ -153,7 +153,7 @@ const RemoveCommand = effectCmd({
       out(`Removed pack: ${target}`)
       return
     }
-    // Otherwise treat it as a user skill name — only user-layer skills are removable.
+    // Otherwise treat it as a user skill name - only user-layer skills are removable.
     const skill = yield* Skill.Service
     const info = yield* skill.get(target)
     if (!info || info.location === "<built-in>") return yield* fail(`not found: ${target}`)
@@ -332,7 +332,7 @@ const DoctorCommand = effectCmd({
   }),
 })
 
-// Minimal ">=x.y.z" / "x.y.z" check — warn-and-load, so precision isn't critical.
+// Minimal ">=x.y.z" / "x.y.z" check - warn-and-load, so precision isn't critical.
 function satisfiesMin(current: string, requirement: string): boolean {
   const req = requirement.replace(/^[>=^~\s]+/, "")
   const norm = (v: string) =>
@@ -385,7 +385,7 @@ const SearchCommand = effectCmd({
       for (const s of data?.skills ?? []) {
         if (s.name && s.name.toLowerCase().includes(q)) {
           matches++
-          out(`  ${s.name}${s.version ? ` v${s.version}` : ""}  —  ${indexUrl}`)
+          out(`  ${s.name}${s.version ? ` v${s.version}` : ""}  -  ${indexUrl}`)
         }
       }
     }

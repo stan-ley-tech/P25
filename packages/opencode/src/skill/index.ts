@@ -71,14 +71,14 @@ export const Info = Schema.Struct({
   description: Schema.optional(Schema.String),
   location: Schema.String,
   content: Schema.String,
-  // Provenance — set by discovery. Optional so external constructors (and the
+  // Provenance - set by discovery. Optional so external constructors (and the
   // in-code built-in skill) stay valid. `layer` drives override precedence;
   // `source` records where the skill came from (for `skills list` diagnostics).
   layer: Schema.optional(Schema.String),
   source: Schema.optional(Schema.String),
   // Optional metadata read from SKILL.md frontmatter (all backward-compatible;
   // absent fields are simply undefined). `requires.p25` is a min-host
-  // semver range — enforced as warn-and-load (see `skills doctor`), never a
+  // semver range - enforced as warn-and-load (see `skills doctor`), never a
   // hard failure, so a live engagement is never bricked.
   version: Schema.optional(Schema.String),
   id: Schema.optional(Schema.String),
@@ -109,7 +109,7 @@ function isSkillFrontmatter(data: unknown): data is { name: string; description?
 type SkillMeta = Pick<Info, "version" | "id" | "author" | "tags" | "dependencies" | "requires" | "license">
 
 // Defensively read optional metadata from raw (untrusted) YAML frontmatter.
-// Wrong-typed values are ignored rather than rejected — the skill still loads.
+// Wrong-typed values are ignored rather than rejected - the skill still loads.
 function readSkillMeta(data: Record<string, unknown>): SkillMeta {
   const str = (v: unknown) => (typeof v === "string" ? v : undefined)
   const strArray = (v: unknown) =>
@@ -294,7 +294,7 @@ const discoverSkills = Effect.fnUntraced(function* (
   // Global skills home: always discoverable regardless of cwd. Engagements are
   // global (~/.p25/engagements), so sessions run from arbitrary
   // directories; skills placed here load everywhere. Physically separated into
-  // provenance layers — see SkillLayer. Updates only ever rewrite the layer
+  // provenance layers - see SkillLayer. Updates only ever rewrite the layer
   // they own, so user/ and packs/ survive a bundled refresh.
   //
   // MUST run before the config-dir scan below: config.directories() includes
@@ -513,7 +513,7 @@ const layer = Layer.effect(
 
 // Scale the advertised skill set: with hundreds of skills you cannot inject
 // every description into the prompt. A skill opts into scoping by declaring
-// `tags` — it is then advertised only when one of `relevantTags` (e.g. the
+// `tags` - it is then advertised only when one of `relevantTags` (e.g. the
 // current engagement phase) matches. Untagged skills are always advertised, so
 // this is a no-op until skills adopt tags. Empty `relevantTags` disables scoping.
 export function scopeByTags(list: Info[], relevantTags: string[]): Info[] {

@@ -9,13 +9,13 @@ export * as SkillMigrate from "./migrate"
 // under ~/.p25/skills/{phases,services,playbooks,...}) to the layered
 // layout. Non-destructive: everything is backed up first, pristine bundled
 // copies are dropped (reseeded into bundled/), and modified/unknown skills are
-// relocated into user/ so customizations survive. Idempotent — after the first
+// relocated into user/ so customizations survive. Idempotent - after the first
 // run no legacy files remain, so it is a no-op thereafter.
 
 export type MigrationReport = {
   backupDir: string
-  dropped: string[] // relPath — pristine bundled copies, safe to drop
-  movedToUser: string[] // "relPath -> user/<name>" — preserved user content
+  dropped: string[] // relPath - pristine bundled copies, safe to drop
+  movedToUser: string[] // "relPath -> user/<name>" - preserved user content
   reportPath: string
 }
 
@@ -143,18 +143,18 @@ function renderReport(input: {
     `# Skills layout migration`,
     ``,
     `The flat \`~/.p25/skills\` layout was migrated to the layered layout`,
-    `(bundled/ · packs/ · user/). A full backup was taken first — nothing was lost.`,
+    `(bundled/ · packs/ · user/). A full backup was taken first - nothing was lost.`,
     ``,
     `- Bundle version: \`${input.version}\``,
     `- Backup: \`${input.backupDir}\``,
     ``,
     `## Preserved in user/ (${input.movedToUser.length})`,
-    `Modified or user-authored skills — these now shadow any bundled skill of the same name.`,
+    `Modified or user-authored skills - these now shadow any bundled skill of the same name.`,
     ``,
     ...(input.movedToUser.length ? input.movedToUser.map((m) => `- ${m}`) : ["- (none)"]),
     ``,
     `## Dropped (${input.dropped.length})`,
-    `Pristine copies of bundled skills — identical to what ships in the binary, now served from bundled/.`,
+    `Pristine copies of bundled skills - identical to what ships in the binary, now served from bundled/.`,
     ``,
     ...(input.dropped.length ? input.dropped.map((d) => `- ${d}`) : ["- (none)"]),
     ``,

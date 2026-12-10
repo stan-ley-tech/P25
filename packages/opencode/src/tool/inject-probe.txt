@@ -1,4 +1,4 @@
-Fire a battery of HTTP probes at a parameter-bearing request to detect injection vulnerabilities. Returns structured OBSERVATIONS — leads for the agent to verify, NOT confirmed vulnerabilities.
+Fire a battery of HTTP probes at a parameter-bearing request to detect injection vulnerabilities. Returns structured OBSERVATIONS - leads for the agent to verify, NOT confirmed vulnerabilities.
 
 Supported vuln_types: xss, ssti, cmdi, sqli, nosql, lfi, ssrf, ldap, xpath.
 
@@ -11,7 +11,7 @@ Supported vuln_types: xss, ssti, cmdi, sqli, nosql, lfi, ssrf, ldap, xpath.
 - body: optional request body string
 - content_type: optional Content-Type (auto-detected from body if omitted)
 - injection_points: optional array of {location, name} to focus probing. Locations: query, body_form, body_json, header, cookie, path. Auto-enumerated if omitted.
-- target_param: optional — focus on a single parameter name across all locations
+- target_param: optional - focus on a single parameter name across all locations
 - auto_update: auto-update engagement state with findings (default: true)
 
 ## Behavior
@@ -27,7 +27,7 @@ Supported vuln_types: xss, ssti, cmdi, sqli, nosql, lfi, ssrf, ldap, xpath.
 
 - Max 120 HTTP requests per tool call
 - Max 30 seconds timeout per request
-- Closed payload set — tool does not accept arbitrary payloads
+- Closed payload set - tool does not accept arbitrary payloads
 
 ## Output
 
@@ -48,7 +48,7 @@ Returns structured observations per injection point:
 
 ## Important
 
-- This tool fires REAL HTTP requests against the target — ensure the target is in scope
-- Observations are LEADS, not confirmed findings — always verify before marking as confirmed
-- Use vuln_types selectively — testing all 9 types on every parameter wastes the request budget
+- This tool fires REAL HTTP requests against the target - ensure the target is in scope
+- Observations are LEADS, not confirmed findings - always verify before marking as confirmed
+- Use vuln_types selectively - testing all 9 types on every parameter wastes the request budget
 - The tool auto-updates engagement state with SUSPECTED findings (not confirmed)

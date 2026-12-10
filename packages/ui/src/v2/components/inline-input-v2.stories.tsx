@@ -16,10 +16,10 @@ Single-line field with an inline prefix label, vertical divider, and the same st
 - \`numeric\`: Tabular numerals on prefix and value.
 
 ### States
-- **Hover**, **Focus**, **Invalid**, **Disabled** — same as TextInput v2 on the outer shell.
+- **Hover**, **Focus**, **Invalid**, **Disabled** - same as TextInput v2 on the outer shell.
 
 ### Field
-Compose with \`Field\` for label, helper prefix/suffix, and tooltip — see the **Field** story.
+Compose with \`Field\` for label, helper prefix/suffix, and tooltip - see the **Field** story.
 `
 
 export default {

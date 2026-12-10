@@ -8,7 +8,7 @@ describe("activeToolScopeGate (hard gate for active tools, e.g. inject_probe)", 
     ).toBe("block")
   })
 
-  test("blocks an out-of-scope target in auto (autonomous) mode — no LLM bypass", () => {
+  test("blocks an out-of-scope target in auto (autonomous) mode - no LLM bypass", () => {
     expect(
       ScopePolicy.activeToolScopeGate({ mode: "auto", scopeDefined: true, inScope: false }),
     ).toBe("block")

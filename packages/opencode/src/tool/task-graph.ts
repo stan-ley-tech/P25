@@ -25,7 +25,7 @@ const TaskInput = Schema.Struct({
 
 // A single, concrete object shape shared by every action. Giving the model a
 // real JSON schema (rather than an opaque Unknown) both documents the nested
-// `tasks` array and stops providers that stringify unconstrained params — the
+// `tasks` array and stops providers that stringify unconstrained params - the
 // prior cause of malformed-JSON crashes. All fields are optional; each action
 // reads only the ones it needs.
 const Data = Schema.Struct({
@@ -94,7 +94,7 @@ export const TaskGraphTool = Tool.define(
       ]
       if (r.deferred.length > 0)
         lines.push(
-          `${r.deferred.length} ready but over the concurrency cap — the harness auto-launches them as slots free.`,
+          `${r.deferred.length} ready but over the concurrency cap - the harness auto-launches them as slots free.`,
         )
       if (r.skipped.length > 0)
         lines.push(
@@ -105,7 +105,7 @@ export const TaskGraphTool = Tool.define(
           `${r.needsAgent.length} ready task(s) have no assignedAgent and were NOT dispatched: ${r.needsAgent.map((n) => n.id).join(", ")}. Re-plan them with an agent.`,
         )
       lines.push(
-        "Subagents run in the background; the harness auto-dispatches dependent tasks as slots free — do NOT poll. You'll be notified as each finishes; plan again only when the DAG drains.",
+        "Subagents run in the background; the harness auto-dispatches dependent tasks as slots free - do NOT poll. You'll be notified as each finishes; plan again only when the DAG drains.",
       )
       return { title: `Dispatched ${r.spawnable.length}`, metadata: {}, output: lines.join("\n") } as Tool.ExecuteResult
     })
@@ -154,7 +154,7 @@ export const TaskGraphTool = Tool.define(
               }>
               if (!tasks || !Array.isArray(tasks) || tasks.length === 0) {
                 // Orchestrator (Wave-confirm): plan with no new tasks means
-                // "launch the current ready wave" — how the coordinator approves
+                // "launch the current ready wave" - how the coordinator approves
                 // the next wave after seeing the previous wave's results.
                 if (flags.experimentalOrchestrator) {
                   return yield* dispatchReadyWave(_ctx, "Launching ready wave.")
@@ -214,7 +214,7 @@ export const TaskGraphTool = Tool.define(
               }
               const ready = TaskGraph.getReady(graph)
               const skipNote = skipped.length > 0 ? ` Skipped ${skipped.length} malformed: ${skipped.join(", ")}.` : ""
-              // Orchestrator: adding tasks atomically launches the ready wave —
+              // Orchestrator: adding tasks atomically launches the ready wave -
               // collapses the old plan→task→dispatch dance into one call. The
               // coordinator still authored the plan; the harness only runs the
               // mechanics. Flag OFF → unchanged manual behavior below.
@@ -309,14 +309,14 @@ export const TaskGraphTool = Tool.define(
               yield* store.setTaskGraph(graph)
               const updated = yield* store.get()
               if (updated) yield* store.save(updated)
-              // De-track only. If its subagent is still running, LET IT FINISH —
+              // De-track only. If its subagent is still running, LET IT FINISH -
               // an "abandoned" (thought-redundant) agent can still succeed, and its
               // result is still reported for the coordinator to use or ignore.
               // Reclaiming tokens on a stuck agent is `kill`, a separate deliberate act.
               return {
                 title: `Abandoned ${id}`,
                 metadata: {},
-                output: `Task ${id} abandoned (de-tracked). If its subagent is still running it will FINISH and its result will still be reported — use it if useful, ignore if truly redundant. To hard-stop a stuck/looping/wrong subagent and reclaim tokens now, use action=kill instead.`,
+                output: `Task ${id} abandoned (de-tracked). If its subagent is still running it will FINISH and its result will still be reported - use it if useful, ignore if truly redundant. To hard-stop a stuck/looping/wrong subagent and reclaim tokens now, use action=kill instead.`,
               }
             }
 
@@ -327,7 +327,7 @@ export const TaskGraphTool = Tool.define(
               if (!graph[id]) return { title: "Error", metadata: {}, output: `Task ${id} not found.` }
               // De-track AND hard-stop the running subagent (kill its background job,
               // free its tokens). Only for agents you're sure are stuck/looping/wrong
-              // — killing loses whatever they might still have produced.
+              // - killing loses whatever they might still have produced.
               yield* store.setTaskGraph(TaskGraph.abandonTask(graph, id))
               const updated = yield* store.get()
               if (updated) yield* store.save(updated)
@@ -338,7 +338,7 @@ export const TaskGraphTool = Tool.define(
                 metadata: { killed },
                 output:
                   killed > 0
-                    ? `Task ${id} hard-stopped — ${killed} subagent(s) killed, no more tokens spent on it. Siblings unaffected.`
+                    ? `Task ${id} hard-stopped - ${killed} subagent(s) killed, no more tokens spent on it. Siblings unaffected.`
                     : `Task ${id} marked killed, but no running subagent was found (already finished, or not orchestrator-spawned).`,
               }
             }

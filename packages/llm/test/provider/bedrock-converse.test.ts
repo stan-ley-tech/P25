@@ -659,7 +659,7 @@ describe("Bedrock Converse route", () => {
 //
 // Region is pinned to us-east-1 in tests so the request URL is stable across
 // machines on replay. If you need to record from a different region (e.g. your
-// account has access elsewhere), pass `BEDROCK_RECORDING_REGION=eu-west-1` —
+// account has access elsewhere), pass `BEDROCK_RECORDING_REGION=eu-west-1` -
 // but then commit the resulting cassette and others should record from the
 // same region too.
 const RECORDING_REGION = process.env.BEDROCK_RECORDING_REGION ?? "us-east-1"

@@ -2,7 +2,7 @@
 
 ## Running the test suites
 
-Tests use `bun test`. Run per package (do not run `bun test` from the repo root —
+Tests use `bun test`. Run per package (do not run `bun test` from the repo root -
 it is intentionally disabled).
 
 ```bash
@@ -33,10 +33,10 @@ The following suites were run and pass on Linux (bun 1.4.x):
 
 \* The 2 remaining failures are **inherited test-infrastructure gaps** from the
 upstream fork, not product defects:
-- `tool.skill > execute returns skill content block with files` — the test's
+- `tool.skill > execute returns skill content block with files` - the test's
   temp-directory skill is not discovered by the skill loader in the sandbox.
 - `tool.registry > preserves Zod arg descriptions from older config-scoped plugin
-  packages` — a temp-dir module can't resolve the `@p25/plugin` workspace package
+  packages` - a temp-dir module can't resolve the `@p25/plugin` workspace package
   from outside the repo.
 
 Both are harness/resolution issues isolated to the test temp directories; they do
@@ -68,12 +68,12 @@ installed for this test (`apt-get install -y nmap`).
 ## Local lab targets
 
 P25 is meant to be practiced against intentionally-vulnerable, locally-controlled
-targets — never unrelated production systems. Recommended:
+targets - never unrelated production systems. Recommended:
 
-- **OWASP Juice Shop** — `docker run --rm -p 3000:3000 bkimminich/juice-shop`
-- **DVWA** — `docker run --rm -p 8080:80 vulnerables/web-dvwa`
-- **WebGoat** — `docker run --rm -p 8081:8080 webgoat/webgoat`
-- **Custom HTTP fixtures** — the e2e test's in-process fixture is the minimal
+- **OWASP Juice Shop** - `docker run --rm -p 3000:3000 bkimminich/juice-shop`
+- **DVWA** - `docker run --rm -p 8080:80 vulnerables/web-dvwa`
+- **WebGoat** - `docker run --rm -p 8081:8080 webgoat/webgoat`
+- **Custom HTTP fixtures** - the e2e test's in-process fixture is the minimal
   example; any local server you control works.
 
 Then scope the engagement to the loopback address/port and drive P25 against it.
@@ -89,10 +89,10 @@ p25                                  # start interactive TUI
 #   create an engagement, set scope to your local lab target,
 #   /scope to confirm, then ask P25 to scan & enumerate the target.
 #   /status /targets /vulns /creds to inspect state, /report to generate a report.
-# quit, relaunch `p25`, resume the engagement — state is restored from ~/.p25.
+# quit, relaunch `p25`, resume the engagement - state is restored from ~/.p25.
 p25 dashboard                        # watch engagement state live in the browser
 ```
 
-The agent orchestration step requires a working LLM provider API key — the one
+The agent orchestration step requires a working LLM provider API key - the one
 external dependency for the full autonomous flow. The deterministic pipeline
 above (and the e2e test) needs no provider.

@@ -62,7 +62,7 @@ export const totalTokens = (
  * Subtract `subtrahend` from `total`, clamping to zero if the provider
  * reports a non-sensical breakdown (e.g. `cached_tokens > prompt_tokens`).
  * Used by protocol mappers when deriving a non-overlapping breakdown field
- * from a provider's inclusive total — `nonCachedInputTokens` from
+ * from a provider's inclusive total - `nonCachedInputTokens` from
  * `inputTokens - cacheReadInputTokens - cacheWriteInputTokens`.
  *
  * If `total` is `undefined`, returns `undefined` (we don't fabricate
@@ -148,7 +148,7 @@ export const wrappedSystemUpdate = Effect.fn("ProviderShared.wrappedSystemUpdate
 
 /**
  * Parse the streamed JSON input of a tool call. Treats an empty string as
- * `"{}"` — providers occasionally finish a tool call without ever emitting
+ * `"{}"` - providers occasionally finish a tool call without ever emitting
  * input deltas (e.g. zero-arg tools). The error message is uniform across
  * routes: `Invalid JSON input for <route> tool call <name>`.
  */

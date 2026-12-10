@@ -4,7 +4,7 @@ import { TaskGraph } from "./task-graph"
 import type { ResolvedVector } from "./schema"
 
 // Deterministic, LLM-free scheduling core for AR1. This module NEVER spawns and
-// NEVER decides that the engagement is finished — it only computes, from the
+// NEVER decides that the engagement is finished - it only computes, from the
 // task DAG, what MAY run next. Every strategic decision stays with the
 // coordinator (the LLM). The three quality risks of moving orchestration into
 // the harness are encoded here as testable invariants:
@@ -15,7 +15,7 @@ import type { ResolvedVector } from "./schema"
 //     (Wave-confirm).
 //   Risk 3 (over-eager dispatch): `selectWave()` enforces the concurrency cap and
 //     skips nodes whose vector is already settled in the resolved-vectors ledger.
-//   Premature completion: there is deliberately NO `isComplete()` — the harness
+//   Premature completion: there is deliberately NO `isComplete()` - the harness
 //     cannot end an engagement. `hasOutstandingWork()` only reports pending work;
 //     whether the engagement is done is the coordinator's call against objectives.
 
@@ -60,7 +60,7 @@ export function matchResolvedVector(
 export interface WaveSelection {
   /** Launch these now (ready, under the cap, not a settled dead end). */
   spawn: TaskGraph.TaskNode[]
-  /** Ready but over the concurrency cap — eligible for the next wave. */
+  /** Ready but over the concurrency cap - eligible for the next wave. */
   deferred: TaskGraph.TaskNode[]
   /** Ready but blocked by the resolved-vectors ledger, with the reason. */
   skipped: { node: TaskGraph.TaskNode; reason: string }[]
@@ -110,7 +110,7 @@ export interface WaveStatus {
   total: number
   /**
    * True when nothing is in flight. This is the ONLY signal the harness uses to
-   * decide it is time to wake the coordinator for the next wave — it never
+   * decide it is time to wake the coordinator for the next wave - it never
    * launches the next wave itself (Wave-confirm / Risk 1 mitigation).
    */
   quiescent: boolean
@@ -139,7 +139,7 @@ export function waveStatus(graph: TaskGraph.TaskNodes): WaveStatus {
 /**
  * Whether the DAG still has work pending (in flight, ready, or blocked-and-
  * recoverable). This ONLY reports; it is not a completion verdict. The harness
- * must never treat `false` as "engagement done" — that judgment belongs to the
+ * must never treat `false` as "engagement done" - that judgment belongs to the
  * coordinator, weighed against objectives and coverage.
  */
 export function hasOutstandingWork(graph: TaskGraph.TaskNodes): boolean {
@@ -155,7 +155,7 @@ export interface Stall {
   /** How long the stalled task has been in flight (ms), from its updatedAt (dispatch time). */
   ageMs: number
   /**
-   * How long the stalled task has been SILENT (ms) — time since its subagent last
+   * How long the stalled task has been SILENT (ms) - time since its subagent last
    * produced output. This, not `ageMs`, is what gates a stall: a task that is old
    * but still emitting tool-calls is WORKING, not hung. Falls back to `ageMs` when
    * no activity signal is available.
@@ -165,26 +165,26 @@ export interface Stall {
 
 /**
  * A subagent task only completes (and thus unblocks its dependents) when its
- * background job settles — a subagent that scope-creeps into open-ended work and
+ * background job settles - a subagent that scope-creeps into open-ended work and
  * never returns leaves its dependents `planned`/`blocked` FOREVER, and because
  * something is still "in flight" the wave is never `quiescent`, so the coordinator
  * is never woken. This is the DAG-deadlock we saw in the field (a pivot task that
  * never returned stranded exploit-dubbo/exploit-cacti).
  *
- * `detectStall` finds those cases so the HARNESS can WAKE the coordinator — it does
+ * `detectStall` finds those cases so the HARNESS can WAKE the coordinator - it does
  * NOT resolve them (honoring the module invariant: harness computes, coordinator
  * decides). Pure: `nowMs` is supplied by the caller.
  *
  * A task counts as stalled only when (a) it is in flight (dispatched|running),
- * (b) it has been SILENT for at least its threshold — idle time is `nowMs` minus the
+ * (b) it has been SILENT for at least its threshold - idle time is `nowMs` minus the
  * subagent's last activity (`lastActivityMs[node.id]`, the MAX part timestamp of its
  * child session); we fall back to `updatedAt` (dispatch time) only when no activity
  * signal is available. This is the key fix: a task that is OLD but still emitting
- * tool-calls is WORKING, not hung — killing it (as the field run did to a reverse
+ * tool-calls is WORKING, not hung - killing it (as the field run did to a reverse
  * shell at 5 min and an exploit build at 38 min) destroys real progress. Operational
  * roles get a larger threshold via `roleStallMultiplier` (shell/gadget/tunnel builds
  * are legitimately slow-and-silent). AND (c) at least one `planned`/`blocked` task
- * depends on it — scoping wakes to the HARMFUL case (an independent long-runner with
+ * depends on it - scoping wakes to the HARMFUL case (an independent long-runner with
  * no dependents is left alone). Sorted most-idle-first. Pure: `nowMs` supplied by the
  * caller.
  */

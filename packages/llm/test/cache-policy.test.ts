@@ -91,7 +91,7 @@ describe("applyCachePolicy", () => {
       )
 
       const body = prepared.body as { messages: Array<{ content: unknown }> }
-      // OpenAI doesn't accept cache_control on messages — policy must skip.
+      // OpenAI doesn't accept cache_control on messages - policy must skip.
       const flat = JSON.stringify(body)
       expect(flat).not.toContain("cache_control")
       expect(flat).not.toContain("cachePoint")

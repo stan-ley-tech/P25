@@ -186,15 +186,15 @@ Purpose:
 
 These should become `Schema.TaggedErrorClass` when touched:
 
-- [ ] `src/provider/provider.ts` — `ProviderInitError`.
-- [ ] `src/storage/db.ts` — database `NotFoundError`.
-- [ ] `src/mcp/index.ts` — `MCPFailed`.
-- [ ] `src/skill/index.ts` — `SkillInvalidError`,
+- [ ] `src/provider/provider.ts` - `ProviderInitError`.
+- [ ] `src/storage/db.ts` - database `NotFoundError`.
+- [ ] `src/mcp/index.ts` - `MCPFailed`.
+- [ ] `src/skill/index.ts` - `SkillInvalidError`,
       `SkillNameMismatchError`.
-- [ ] `src/lsp/client.ts` — `LSPInitializeError`.
-- [ ] `src/ide/index.ts` — install errors.
+- [ ] `src/lsp/client.ts` - `LSPInitializeError`.
+- [ ] `src/ide/index.ts` - install errors.
 - [ ] `src/config/error.ts`, `src/config/config.ts`,
-      `src/config/markdown.ts` — config errors. These already render well
+      `src/config/markdown.ts` - config errors. These already render well
       in the CLI, so migrate carefully and preserve diagnostics.
 
 ### Session / Message Wire Errors

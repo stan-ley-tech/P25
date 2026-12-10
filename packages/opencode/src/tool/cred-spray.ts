@@ -295,7 +295,7 @@ export const CredSprayTool = Tool.define(
 
           const lines: string[] = [
             ...warnings,
-            `Spray plan for ${username} (${credType}${isHash ? " — using hash" : ""}):`,
+            `Spray plan for ${username} (${credType}${isHash ? " - using hash" : ""}):`,
             `${targets.length} combinations across ${Object.keys(grouped).length} service types`,
             "",
           ]

@@ -5,7 +5,7 @@ import { shouldCapOutput, buildCappedOutput, OUTPUT_HARD_CAP } from "@/session/s
 // unhandled string outputs, (b) NEVER double-cap something a precision path
 // already shaped, and (c) preserve the head verbatim + keep the full text
 // retrievable by ref. These are the invariants that protect against silent
-// information loss — the whole point of C-4.
+// information loss - the whole point of C-4.
 
 describe("shouldCapOutput (C-4 predicate)", () => {
   const big = "x".repeat(OUTPUT_HARD_CAP + 1)
@@ -29,7 +29,7 @@ describe("shouldCapOutput (C-4 predicate)", () => {
 
   test("does NOT double-cap output a precision path already handled", () => {
     // A parser/read that summarized, truncated, or ref'd its own output must be
-    // left alone — re-capping would clip an already-shaped result.
+    // left alone - re-capping would clip an already-shaped result.
     expect(shouldCapOutput(big, { summarized: true })).toBe(false)
     expect(shouldCapOutput(big, { truncated: true })).toBe(false)
     expect(shouldCapOutput(big, { outputPath: "/refs/abc" })).toBe(false)

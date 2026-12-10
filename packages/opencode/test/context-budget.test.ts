@@ -3,7 +3,7 @@ import { EngagementSchema } from "@p25/core/engagement/schema"
 import { buildCappedOutput, OUTPUT_HARD_CAP } from "@/session/small-model"
 
 // TOKEN CHECK (deterministic, no live target): the context/token work only helps
-// if per-turn context is BOUNDED — i.e. a 30x-larger engagement state must NOT
+// if per-turn context is BOUNDED - i.e. a 30x-larger engagement state must NOT
 // produce a 30x-larger context block. These tests measure the pure formatters on
 // a small vs a deliberately-oversized state and assert the caps hold, and quantify
 // the C-4 output cap on a realistic 50KB scan dump. Sizes are printed so the

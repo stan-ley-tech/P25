@@ -15,13 +15,13 @@ Supported query types:
 - domain: Show Active Directory domain info (domain name, DCs, admins, trusts, password policy)
 - engagements: List all saved engagements and which is currently loaded
 - changelog: Show recent state changes (filter = number of entries to show, default 50)
-- diff: Show changes since last prompt injection — what happened since the LLM last saw the state
+- diff: Show changes since last prompt injection - what happened since the LLM last saw the state
 - relationships: Show entity relationships/edges (filter by rel_type, source_id, or target_id)
 - decisions: Show strategic decision log (filter = number of entries, default 20)
 - alerts: Show active (un-acknowledged, non-expired) alerts from all agents
-- sessions: Show live sessions — shells, tunnels, listeners, proxies currently alive
+- sessions: Show live sessions - shells, tunnels, listeners, proxies currently alive
 - segments: Show discovered network segments, VLANs, pivot paths
 - wordlists: Show wordlists already used (filter: "host_ip" or "host_ip:port" or "host_ip:port:tool_type"). Prevents repeating wordlists on the same target:port:tool_type combination.
-- resolved_vectors: Show attack vectors already settled (filter by status "attempted"|"confirmed"|"resolved"|"blocked", or a target/vector substring). Check BEFORE opening a vector — do not re-test RESOLVED/CONFIRMED, honor BLOCKED preconditions.
-- ooda: Full situation-awareness context — changes, coverage gaps, alerts, sessions, segments, tasks, objectives
-- subagents: REAL running/finished subagent processes for this session, from the live job registry. Use this (NOT task_graph status) to check what is actually running — task_graph "dispatched" does not mean a subagent was launched.
+- resolved_vectors: Show attack vectors already settled (filter by status "attempted"|"confirmed"|"resolved"|"blocked", or a target/vector substring). Check BEFORE opening a vector - do not re-test RESOLVED/CONFIRMED, honor BLOCKED preconditions.
+- ooda: Full situation-awareness context - changes, coverage gaps, alerts, sessions, segments, tasks, objectives
+- subagents: REAL running/finished subagent processes for this session, from the live job registry. Use this (NOT task_graph status) to check what is actually running - task_graph "dispatched" does not mean a subagent was launched.

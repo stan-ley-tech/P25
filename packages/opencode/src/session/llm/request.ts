@@ -108,7 +108,7 @@ export const prepare = Effect.fn("LLMRequestPrep.prepare")(function* (input: Pre
 
   // Anthropic SDKs benefit from split system blocks (prompt caching matches
   // the static prefix independently of the volatile tail). All other providers
-  // get a single joined system message — many OpenAI-compatible endpoints
+  // get a single joined system message - many OpenAI-compatible endpoints
   // (Ollama/Qwen, vLLM, llama.cpp) reject multiple system messages.
   const splitSystem =
     input.model.api.npm === "@ai-sdk/anthropic" || input.model.api.npm === "@ai-sdk/google-vertex/anthropic"

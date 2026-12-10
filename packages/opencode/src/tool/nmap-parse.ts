@@ -368,9 +368,9 @@ export const NmapParseTool = Tool.define(
             // Appearing together in one nmap scan means the scanner reached each host,
             // NOT that the hosts can reach each other. Fabricating all-pairs reachability
             // poisoned attack_path_suggest (Dijkstra/Yen over invented edges). Reachability
-            // is recorded only from OBSERVED evidence — a successful connection/route/pivot
+            // is recorded only from OBSERVED evidence - a successful connection/route/pivot
             // (e.g. cme_parse AUTHENTICATES_TO, an explicit state_update add_relationship,
-            // or bloodhound edges) — never inferred from co-scanning.
+            // or bloodhound edges) - never inferred from co-scanning.
 
             // Persist to disk
             const updatedState = yield* store.get()

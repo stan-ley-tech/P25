@@ -135,7 +135,7 @@ export function formatOutput(findings: ParsedFinding[], autoUpdated: boolean): s
     lines.push(`[${sev}] (${group.length})`)
     for (const f of group) {
       const portStr = f.port ? `:${f.port}` : ""
-      lines.push(`  ${f.ip}${portStr} — ${f.title} (${f.templateId})`)
+      lines.push(`  ${f.ip}${portStr} - ${f.title} (${f.templateId})`)
       if (f.matchedAt) lines.push(`    matched: ${f.matchedAt}`)
     }
     lines.push("")
@@ -212,7 +212,7 @@ export const NucleiParseTool = Tool.define(
                 .filter(Boolean)
                 .join(" | ")
 
-              // I-3: nuclei is a scanner — a template match is UNVERIFIED until a
+              // I-3: nuclei is a scanner - a template match is UNVERIFIED until a
               // critic/manual check confirms it. Do not fabricate "verified" from
               // severity, and derive confidence from real signal, not severity.
               const evidenceItem = {

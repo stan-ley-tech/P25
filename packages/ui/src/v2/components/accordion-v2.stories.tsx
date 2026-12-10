@@ -5,11 +5,11 @@ const docs = `### Overview
 Compound accordion built on Kobalte's \`Accordion\` primitive. The trigger automatically renders a chevron that rotates open.
 
 ### API
-- \`AccordionV2\` — root; forwards Kobalte props (\`multiple\`, \`collapsible\`, \`value\`, \`defaultValue\`, \`onChange\`, etc.).
-- \`AccordionV2.Item\` — one expandable row; requires a unique \`value: string\`.
-- \`AccordionV2.Header\` — wraps the trigger; preserves heading semantics.
-- \`AccordionV2.Trigger\` — auto-renders a trailing chevron; pass \`hideChevron\` to opt out.
-- \`AccordionV2.Content\` — body shown when the item is expanded; height-animated.
+- \`AccordionV2\` - root; forwards Kobalte props (\`multiple\`, \`collapsible\`, \`value\`, \`defaultValue\`, \`onChange\`, etc.).
+- \`AccordionV2.Item\` - one expandable row; requires a unique \`value: string\`.
+- \`AccordionV2.Header\` - wraps the trigger; preserves heading semantics.
+- \`AccordionV2.Trigger\` - auto-renders a trailing chevron; pass \`hideChevron\` to opt out.
+- \`AccordionV2.Content\` - body shown when the item is expanded; height-animated.
 
 ### Behavior
 - Single-select by default (\`collapsible\` allows closing the active item). Use \`multiple\` to let several items open at once.
@@ -132,7 +132,7 @@ export const LongContent = {
                 semantics and announce open/closed state to screen readers.
               </p>
               <p style={{ margin: 0 }}>
-                The body can hold arbitrary content — paragraphs, lists, even nested components.
+                The body can hold arbitrary content - paragraphs, lists, even nested components.
               </p>
               <ul style={{ margin: 0, "padding-left": "16px" }}>
                 <li>Keyboard navigable</li>

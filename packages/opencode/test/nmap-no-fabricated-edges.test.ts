@@ -11,12 +11,12 @@ import { readFileSync } from "node:fs"
 //
 // It's a source-invariant guard (not behavioral) on purpose: the fix is the
 // ABSENCE of a code path, and the cheapest faithful check is "that code path
-// stays absent" — no engagement-store harness, fully deterministic.
+// stays absent" - no engagement-store harness, fully deterministic.
 
 const SRC = readFileSync(join(import.meta.dir, "../src/tool/nmap-parse.ts"), "utf8")
 
 // Strip line comments so the explanatory NOTE (which legitimately names
-// REACHABLE_FROM / add_relationship) doesn't trip the guard — we only inspect
+// REACHABLE_FROM / add_relationship) doesn't trip the guard - we only inspect
 // executable code.
 const CODE = SRC.split("\n")
   .map((l) => {

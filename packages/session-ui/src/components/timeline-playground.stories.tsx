@@ -568,7 +568,7 @@ const BT = "basic-tool.css"
 /**
  * Source mapping for a CSS control.
  * - `anchor`: immutable text near the property (comment, selector, etc.) that
- *   won't change when values change — used to locate the right rule block.
+ *   won't change when values change - used to locate the right rule block.
  * - `prop`: the CSS property name whose value gets replaced.
  * - `format`: turns the slider number into a CSS value string.
  */
@@ -1170,10 +1170,10 @@ function Playground() {
         ? styles.getPropertyValue(ctrl.property).trim()
         : ((styles as any)[ctrl.property] as string)
       if (!raw) continue
-      // Shorthands may return "24px 0px" — take the first value
+      // Shorthands may return "24px 0px" - take the first value
       const num = parseFloat(raw.split(" ")[0])
       if (!Number.isFinite(num)) continue
-      // line-height returns px — convert back to % relative to font-size
+      // line-height returns px - convert back to % relative to font-size
       if (ctrl.unit === "%") {
         const fs = parseFloat(styles.fontSize)
         if (fs > 0) {

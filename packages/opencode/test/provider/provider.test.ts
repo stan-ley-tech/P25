@@ -329,7 +329,7 @@ it.instance("getModel throws ModelNotFoundError for invalid provider", () =>
   }),
 )
 
-// Pure synchronous unit tests — no Effect runtime needed.
+// Pure synchronous unit tests - no Effect runtime needed.
 
 test("parseModel correctly parses provider/model string", () => {
   const result = Provider.parseModel("anthropic/claude-sonnet-4")
@@ -987,7 +987,7 @@ it.instance(
     expect(providers[ProviderV2.ID.google]).toBeUndefined()
   }),
   {
-    // enabled_providers takes precedence — only these are considered
+    // enabled_providers takes precedence - only these are considered
     // Then disabled_providers filters from the enabled set
     config: { enabled_providers: ["anthropic", "openai"], disabled_providers: ["openai"] },
   },

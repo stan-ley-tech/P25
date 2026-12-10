@@ -37,8 +37,8 @@ const BACKGROUND_DESCRIPTION = [
 // real session). The full "don't poll / don't duplicate" guidance already lives
 // in the tool description (sent once, cached), so repeating it per-result is
 // pure transcript bloat. See redesign QW3.
-const BACKGROUND_STARTED = "Task launched in background — you'll be notified on completion. Continue with non-overlapping work."
-const BACKGROUND_UPDATED = "Context sent to the running background task — you'll be notified on completion."
+const BACKGROUND_STARTED = "Task launched in background - you'll be notified on completion. Continue with non-overlapping work."
+const BACKGROUND_UPDATED = "Context sent to the running background task - you'll be notified on completion."
 
 // Injected into every fresh subagent prompt so the coordinator doesn't have to
 // re-paste findings/creds/context (which bloats its output and re-plays every
@@ -46,17 +46,17 @@ const BACKGROUND_UPDATED = "Context sent to the running background task — you'
 // See redesign QW3.
 const CONTEXT_PROTOCOL = [
   "<context-protocol>",
-  "Your engagement state (hosts, confirmed vulns, credentials, already-tested vectors) is shared and visible to you. Before acting, query it with state_query. Do NOT re-test or re-report anything already confirmed in state, and do NOT expect findings/creds/tokens to be pasted into this prompt — pull them yourself.",
+  "Your engagement state (hosts, confirmed vulns, credentials, already-tested vectors) is shared and visible to you. Before acting, query it with state_query. Do NOT re-test or re-report anything already confirmed in state, and do NOT expect findings/creds/tokens to be pasted into this prompt - pull them yourself.",
   "",
-  "## STATE RECORDING — MANDATORY",
-  "You MUST call state_update (add_vuln, add_credential, add_host, add_access) for EVERY finding as you discover it — not at the end, not in a batch, IMMEDIATELY. A subagent that completes with zero state_update calls is a FAILED subagent — the coordinator sees nothing and has to re-dispatch your work, wasting budget. Your text output is ephemeral; only state_update calls persist.",
+  "## STATE RECORDING - MANDATORY",
+  "You MUST call state_update (add_vuln, add_credential, add_host, add_access) for EVERY finding as you discover it - not at the end, not in a batch, IMMEDIATELY. A subagent that completes with zero state_update calls is a FAILED subagent - the coordinator sees nothing and has to re-dispatch your work, wasting budget. Your text output is ephemeral; only state_update calls persist.",
   "- Found a credential/key/token → state_update add_credential IMMEDIATELY",
   "- Found a vulnerability → state_update add_vuln with evidence IMMEDIATELY",
   "- Discovered a host/service → state_update add_host IMMEDIATELY",
   "- Gained access → state_update add_access IMMEDIATELY",
-  "If you ran tools and found NOTHING noteworthy, that is also a finding — record it in your <agent-result> dead_ends so the coordinator doesn't re-dispatch.",
+  "If you ran tools and found NOTHING noteworthy, that is also a finding - record it in your <agent-result> dead_ends so the coordinator doesn't re-dispatch.",
   "",
-  "## SEVERITY — Do Not Inflate",
+  "## SEVERITY - Do Not Inflate",
   "When recording vulns, use PROVEN impact, not theoretical worst-case:",
   "- Exposed admin login page (WordPress /wp-admin, phpMyAdmin, etc.) = INFO unless default creds work or a CVE applies. A login page existing is NOT a vulnerability.",
   "- Directory listing without sensitive files = INFO/LOW.",
@@ -65,13 +65,13 @@ const CONTEXT_PROTOCOL = [
   "- Public identifiers (Firebase keys, reCAPTCHA site keys, public keys) = NOT vulnerabilities.",
   "- CRITICAL/HIGH requires DEMONSTRATED impact: RCE proof, data extraction, auth bypass, credential compromise. 'Could theoretically...' = LOW at best.",
   "",
-  "SCOPE: complete your PRIMARY deliverable and RETURN — do not open-endedly expand. When you uncover follow-on work (a new segment/host/vector, deeper exhaustion), record it via state_update and list it under `next:` for the coordinator to plan as its own task; do NOT chase it yourself. Other tasks may DEPEND on you — they stay blocked until you return, so returning promptly after your deliverable is met is part of the job.",
+  "SCOPE: complete your PRIMARY deliverable and RETURN - do not open-endedly expand. When you uncover follow-on work (a new segment/host/vector, deeper exhaustion), record it via state_update and list it under `next:` for the coordinator to plan as its own task; do NOT chase it yourself. Other tasks may DEPEND on you - they stay blocked until you return, so returning promptly after your deliverable is met is part of the job.",
   "When the coordinator assigns you a SPECIFIC target (host/service/path), work ONLY on that target. Do NOT discover or probe other targets even if you find them. Report them via state_update add_note or add_alert.",
-  "When you find a FLAG, token, key marker, or critical objective completion — raise an interrupt alert IMMEDIATELY: state_update add_alert with priority: \"interrupt\". Then STOP and return results.",
+  "When you find a FLAG, token, key marker, or critical objective completion - raise an interrupt alert IMMEDIATELY: state_update add_alert with priority: \"interrupt\". Then STOP and return results.",
   "",
-  "END your FINAL message with this machine-read result block so your work is filed accurately for the coordinator and later agents (this is parsed verbatim — do not rely on prose being interpreted):",
+  "END your FINAL message with this machine-read result block so your work is filed accurately for the coordinator and later agents (this is parsed verbatim - do not rely on prose being interpreted):",
   "<agent-result>",
-  "findings: confirmed facts you established — vulns/creds/access/live hosts+services; one per '|', or 'none'",
+  "findings: confirmed facts you established - vulns/creds/access/live hosts+services; one per '|', or 'none'",
   "dead_ends: vectors you tried that did NOT work (so no one retries them); one per '|', or 'none'",
   "next: concrete recommended next steps; one per '|', or 'none'",
   "</agent-result>",
@@ -117,23 +117,23 @@ function renderOutput(input: {
 }
 
 // P3b: condense a subagent's FINAL result before it is injected into the COORDINATOR
-// (where it replays every subsequent turn — a top context-rot driver). Head+tail cap
+// (where it replays every subsequent turn - a top context-rot driver). Head+tail cap
 // keeps the intro (what it did) and the tail (which carries the <agent-result> trailer
 // + conclusion), dropping the bulky middle. The subagent's FULL output stays in its own
-// session and its findings are in engagement state (state_query), so nothing is lost —
+// session and its findings are in engagement state (state_query), so nothing is lost -
 // only the coordinator's replayed copy shrinks. Independent of trailer compliance.
 const COORD_RESULT_CAP = 3000
 function condenseResult(text: string): string {
   if (text.length <= COORD_RESULT_CAP) return text
   const head = text.slice(0, 900)
   const tail = text.slice(-2000)
-  return `${head}\n\n…[${text.length - 2900} chars truncated — full output in the subagent session; query engagement state for recorded findings]…\n\n${tail}`
+  return `${head}\n\n…[${text.length - 2900} chars truncated - full output in the subagent session; query engagement state for recorded findings]…\n\n${tail}`
 }
 
 // I-1: parse the machine-read <agent-result> trailer that CONTEXT_PROTOCOL asks
 // every subagent to emit. This replaces guessing findings/failures from prose by
 // substring match (which silently misfiled a real finding as a "failure"). Returns
-// undefined when no trailer is present, so the legacy heuristic still runs —
+// undefined when no trailer is present, so the legacy heuristic still runs -
 // graceful degradation for non-compliant / older output.
 export function parseResultTrailer(
   text: string,
@@ -272,13 +272,13 @@ function formatPriorContext(contexts: EngagementSchema.AgentContextSummary[]): s
   return lines.join("\n")
 }
 
-// What OTHER specialist agents already did — so a fresh agent doesn't re-run
+// What OTHER specialist agents already did - so a fresh agent doesn't re-run
 // enumeration a different agent type has already covered. Compact on purpose.
 function formatOtherAgentsWork(contexts: EngagementSchema.AgentContextSummary[]): string {
-  const lines: string[] = ["<other-agents-work>", "Work already done by OTHER agents this engagement — do NOT repeat it:"]
+  const lines: string[] = ["<other-agents-work>", "Work already done by OTHER agents this engagement - do NOT repeat it:"]
   for (const ctx of contexts) {
     const findings = ctx.key_findings.slice(0, 3).join("; ")
-    lines.push(`  - [${ctx.agent_type}] ${ctx.task_description}${findings ? ` — found: ${findings}` : ""}`)
+    lines.push(`  - [${ctx.agent_type}] ${ctx.task_description}${findings ? ` - found: ${findings}` : ""}`)
   }
   lines.push("Check state_query for the full picture before enumerating.")
   lines.push("</other-agents-work>")
@@ -289,7 +289,7 @@ function formatOtherAgentsWork(contexts: EngagementSchema.AgentContextSummary[])
 // not the self-reported task graph), so a fresh agent picks different work
 // rather than colliding with a live sibling.
 function formatInFlightSiblings(jobs: BackgroundJob.Info[]): string {
-  const lines: string[] = ["<in-flight-agents>", "Subagents running RIGHT NOW — do NOT duplicate their work:"]
+  const lines: string[] = ["<in-flight-agents>", "Subagents running RIGHT NOW - do NOT duplicate their work:"]
   for (const j of jobs) {
     const sid = typeof j.metadata?.sessionId === "string" ? j.metadata.sessionId : j.id
     lines.push(`  - [${j.status}] ${j.title ?? "task"} (session ${sid})`)
@@ -311,7 +311,7 @@ function formatInterruptAlert(alert: EngagementSchema.Alert): string {
 
 // A-4 stall watchdog wake. The harness DETECTS a gating task that has run too
 // long with starved dependents and wakes the coordinator to DECIDE (it never
-// resolves the stall itself — harness computes, coordinator decides). Modeled on
+// resolves the stall itself - harness computes, coordinator decides). Modeled on
 // formatInterruptAlert; injected via the same synthetic-prompt path.
 function formatStalledTask(stall: Orchestrator.Stall): string {
   const idleMin = Math.floor(stall.idleMs / 60_000)
@@ -325,11 +325,11 @@ function formatStalledTask(stall: Orchestrator.Stall): string {
   return [
     `<stalled-task task="${id}" silent="${idle}" running="${ageMin} min">`,
     `Task "${id}"${who} has produced NO output for ${idle} (in flight ${ageMin} min). ${stall.starvedDependents.length} task(s) depend on it and cannot start: ${deps}.`,
-    `Silence ≠ stuck: operational work (reverse shell, gadget build, tunnel) is legitimately slow and quiet. Weigh before acting — killing a working agent loses ALL its in-context progress:`,
-    `- PREFER WAIT if it's a shell/exploit/tunnel build — check state_query first (a live_session or new access may be landing).`,
-    `- task_graph complete {"data":{"id":"${id}","result":"..."}} — if its deliverable is ALREADY met (verify, e.g. the live_session is up), so dependents launch.`,
-    `- task_graph plan {"tasks":[...]} — re-scope its open-ended follow-on into a NEW task so this gate closes.`,
-    `- task_graph kill {"data":{"id":"${id}"}} — ONLY if truly hung/looping. Then RE-DELEGATE a fresh subagent — do NOT take the work over yourself (that's the solo-grind failure).`,
+    `Silence ≠ stuck: operational work (reverse shell, gadget build, tunnel) is legitimately slow and quiet. Weigh before acting - killing a working agent loses ALL its in-context progress:`,
+    `- PREFER WAIT if it's a shell/exploit/tunnel build - check state_query first (a live_session or new access may be landing).`,
+    `- task_graph complete {"data":{"id":"${id}","result":"..."}} - if its deliverable is ALREADY met (verify, e.g. the live_session is up), so dependents launch.`,
+    `- task_graph plan {"tasks":[...]} - re-scope its open-ended follow-on into a NEW task so this gate closes.`,
+    `- task_graph kill {"data":{"id":"${id}"}} - ONLY if truly hung/looping. Then RE-DELEGATE a fresh subagent - do NOT take the work over yourself (that's the solo-grind failure).`,
     `</stalled-task>`,
   ].join("\n")
 }
@@ -347,13 +347,13 @@ const OPERATIONAL_STALL_MULTIPLIER: Record<string, number> = {
 }
 
 // B: changelog actions that count as genuine forward motion in an attack branch.
-// add_vuln is deliberately EXCLUDED — a branch can spam suspected vulns without
+// add_vuln is deliberately EXCLUDED - a branch can spam suspected vulns without
 // ever converting to access, which would mask a real dead end.
 const PROGRESS_ACTIONS = new Set(["add_access", "add_credential", "add_host", "complete_objective"])
 
 // B: no-progress early-cut wake. The harness detects that the fleet keeps spending
 // while ZERO new state markers land, and wakes the coordinator to DECIDE (cut the
-// dead-end branch and pivot, or justify a real grind). Advisory — never auto-kills;
+// dead-end branch and pivot, or justify a real grind). Advisory - never auto-kills;
 // progress-gated (state markers), NOT raw step count, so a hard-but-real grind on a
 // confirmed target isn't murdered (the dev.6 cacti-root grind took ~2h).
 function formatNoProgress(idleMs: number, inFlight: number): string {
@@ -361,7 +361,7 @@ function formatNoProgress(idleMs: number, inFlight: number): string {
   return [
     `<no-progress idle="${mins} min" active-agents="${inFlight}">`,
     `No NEW access, credential, host, or completed objective has landed in engagement state for ${mins} min while ${inFlight} subagent(s) keep spending. A branch that burns budget with ZERO new markers is usually a dead end (the dev.9 failure: ~80% of the run poured into a pivot that scored nothing and killed the foothold).`,
-    `DECIDE now — do NOT just keep pouring agents in:`,
+    `DECIDE now - do NOT just keep pouring agents in:`,
     `- Dead end → task_graph kill its tasks, BANK any reachable-but-unattacked host/segment (state_query hosts / reachable), and pivot the freed budget there.`,
     `- Genuinely hard-but-REAL grind on a confirmed-vulnerable target you're methodically working → say so and continue. This is advisory, not a stop.`,
     `- Out of leads → conclude this branch and consolidate findings.`,
@@ -371,13 +371,13 @@ function formatNoProgress(idleMs: number, inFlight: number): string {
 
 // Compact objective prompt for an orchestrated node. Heavy context-carry
 // (CONTEXT_PROTOCOL, prior/other-agent work) is prepended by the spawner, so
-// this stays lean — objectives, not scripts.
+// this stays lean - objectives, not scripts.
 function buildObjectivePrompt(node: TaskGraph.TaskNode): string {
   const parts = [node.description.trim()]
   if (node.target) parts.push(`Target: ${node.target}.`)
   if (node.technique) parts.push(`Technique/approach: ${node.technique}.`)
   parts.push(
-    "Confirmed vulns, credentials, and already-settled vectors are in engagement state — query with state_query before acting, do NOT re-test what is resolved/confirmed, and record every finding via state_update / the parser tools.",
+    "Confirmed vulns, credentials, and already-settled vectors are in engagement state - query with state_query before acting, do NOT re-test what is resolved/confirmed, and record every finding via state_update / the parser tools.",
   )
   return parts.join(" ")
 }
@@ -391,14 +391,14 @@ export interface PumpResult {
 
 // AR1 deterministic orchestrator, ROLLING PIPELINE. Built once at tool
 // construction (where layer requirements are satisfied) and returns a `pump`
-// with R=never so a tool's execute can call it. TaskTool itself is untouched —
+// with R=never so a tool's execute can call it. TaskTool itself is untouched -
 // the flag-off path can never regress.
 //
 // `pump(ctx)` fills free concurrency slots with any task whose deps are already
 // satisfied (not the whole "wave"), paced by a stagger to avoid bursting the
 // provider into rate limits, and serialized by a semaphore so concurrent
 // completions can't over-fill. Each spawned subagent, on settle, marks its node
-// done atomically and calls `pump` again to refill freed slots immediately — so
+// done atomically and calls `pump` again to refill freed slots immediately - so
 // the pipeline never stalls on a straggler. The coordinator steers at PLAN
 // boundaries (it declared the DAG; it's told to plan again only when the DAG
 // drains) and via interrupt alerts; it never has to hand-dispatch.
@@ -422,7 +422,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
   // new state markers). Shares the watchdog poll cadence.
   const noProgressMs = flags.orchestratorNoProgressMs ?? 25 * 60_000
 
-  // REAL in-flight count from the background-job registry — the source of truth
+  // REAL in-flight count from the background-job registry - the source of truth
   // for free slots (graph status can lag).
   const realInFlight = (ctx: Tool.Context) =>
     background
@@ -439,7 +439,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
   // S-1: coalesce coordinator wake-ups. Each subagent completion goes onto this
   // queue instead of immediately re-driving the coordinator (which replays the
   // whole transcript). A single flusher fiber batches everything that lands in a
-  // short window into ONE synthetic coordinator turn. Dispatch is untouched — the
+  // short window into ONE synthetic coordinator turn. Dispatch is untouched - the
   // rolling `pump` still refills slots on every settle. Interrupt alerts do NOT
   // go here; they inject immediately (separate, urgent path).
   const coalesceMs = flags.orchestratorCoalesceMs ?? 1500
@@ -482,8 +482,8 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
       const ws = Orchestrator.waveStatus(yield* engagementStore.getTaskGraph())
       const drained = running === 0 && ws.ready.length === 0 && ws.inFlight.length === 0
       const note = drained
-        ? `\n\n[orchestrator] All planned tasks are settled and nothing is running (blocked: ${ws.blocked.length}). Give the next objectives via task_graph plan, or conclude against coverage/objectives — do NOT stop early if objectives remain.`
-        : `\n\n[orchestrator] ${running} subagent(s) running; the harness auto-dispatches dependent tasks as slots free. You'll be notified as each finishes — do not poll.`
+        ? `\n\n[orchestrator] All planned tasks are settled and nothing is running (blocked: ${ws.blocked.length}). Give the next objectives via task_graph plan, or conclude against coverage/objectives - do NOT stop early if objectives remain.`
+        : `\n\n[orchestrator] ${running} subagent(s) running; the harness auto-dispatches dependent tasks as slots free. You'll be notified as each finishes - do not poll.`
       yield* ops
         .prompt({
           sessionID: ctx.sessionID,
@@ -635,7 +635,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
           .pipe(Effect.ignore, Effect.forkIn(scope, { startImmediately: true }))
       })
 
-      // On settle: atomically mark the node done, refill freed slots (rolling —
+      // On settle: atomically mark the node done, refill freed slots (rolling -
       // no straggler wait), then inject the result. When the whole DAG has
       // drained, nudge the coordinator for the next plan (completion is its call).
       const onSettle = Effect.fn("Orchestrator.onSettle")(function* (status: "completed" | "error", text: string) {
@@ -651,7 +651,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
         )
 
         // Rolling refill: dependents whose deps just cleared start now. This is
-        // what keeps the pipeline moving — it does NOT depend on the coordinator
+        // what keeps the pipeline moving - it does NOT depend on the coordinator
         // being woken, so coalescing the wake-up (below) never stalls dispatch.
         yield* pump(ctx)
 
@@ -706,7 +706,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
       if (!ops) continue
       const graph = yield* engagementStore.getTaskGraph()
       // #1: build the per-task last-activity map so detectStall gates on SILENCE, not
-      // dispatch-age — a subagent still emitting tool-calls is working, not hung. Map
+      // dispatch-age - a subagent still emitting tool-calls is working, not hung. Map
       // node→child-session via job metadata, then MAX(part.time_created) per session.
       const jobs = yield* background.list()
       const nodeToSession: Record<string, SessionID> = {}
@@ -769,7 +769,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
             { description: node.description, subagent_type: node.assignedAgent ?? "unknown" },
             "",
             "error",
-            `Task "${nodeId}" stuck in dispatched for ${Math.floor(dispatchAge / 1000)}s — no background job found. Likely killed by 503/session death.`,
+            `Task "${nodeId}" stuck in dispatched for ${Math.floor(dispatchAge / 1000)}s - no background job found. Likely killed by 503/session death.`,
           ),
         )
         const currentParent = yield* sessions.get(ctx.sessionID)
@@ -781,7 +781,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
             parts: [{
               type: "text",
               synthetic: true,
-              text: `<orphaned-task id="${nodeId}">\nTask "${nodeId}" (${node.assignedAgent ?? "?"}) was dispatched ${Math.floor(dispatchAge / 1000)}s ago but has no live background job — it was likely killed by a provider error (503/rate-limit). It has been marked failed. Re-dispatch if the work is still needed, or re-plan.\n</orphaned-task>`,
+              text: `<orphaned-task id="${nodeId}">\nTask "${nodeId}" (${node.assignedAgent ?? "?"}) was dispatched ${Math.floor(dispatchAge / 1000)}s ago but has no live background job - it was likely killed by a provider error (503/rate-limit). It has been marked failed. Re-dispatch if the work is still needed, or re-plan.\n</orphaned-task>`,
             }],
           })
           .pipe(Effect.ignore)
@@ -872,7 +872,7 @@ export const makeOrchestratedSpawner = Effect.fn("Orchestrator.makeSpawner")(fun
   // Hard-stop the running subagent(s) for a task node. Each orchestrated job is
   // tagged with metadata.taskNodeId, so we find its live background job and
   // cancel BOTH the session prompt (ops.cancel) and the background fiber
-  // (background.cancel) — the same combo TaskTool uses on abort. Independent per
+  // (background.cancel) - the same combo TaskTool uses on abort. Independent per
   // job, so cancelling one never touches sibling subagents. Returns how many
   // were stopped.
   const cancel = (ctx: Tool.Context, nodeId: string) =>

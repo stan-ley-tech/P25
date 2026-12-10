@@ -26,7 +26,7 @@ function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v))
 }
 
-/** v2 ramps: 100 = lightest, 1200 = darkest — wider spread than v1 `generateScale`. */
+/** v2 ramps: 100 = lightest, 1200 = darkest - wider spread than v1 `generateScale`. */
 function generateV2HueScale(seed: HexColor, isDark: boolean): HexColor[] {
   const base = hexToOklch(seed)
   const chromaBoost = isDark ? 1 : 1.05

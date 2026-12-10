@@ -44,7 +44,7 @@ broad `*: allow` permission plus explicit `allow` for every pentest tool.
   including `bash`, subject to the scope gates described below.
 
 ### `recon` (primary)
-- Role: reconnaissance — passive and active recon, information gathering,
+- Role: reconnaissance - passive and active recon, information gathering,
   attack-surface mapping.
 - Prompt: `recon.txt`. Steps: 300.
 - Permissions (`agent.ts:190-224`): `question`, `plan_exit`, `bash`, `read`,
@@ -90,7 +90,7 @@ isolated context and persists findings to shared engagement state.
   **`bash: deny`**, `state_query`, `report_gen`.
 
 ### `identity` (subagent)
-- Role: identity & access — AD, LDAP, Kerberos, IAM, NTLM, certificate-based
+- Role: identity & access - AD, LDAP, Kerberos, IAM, NTLM, certificate-based
   auth attacks.
 - Prompt: `identity.txt`. Steps: 150.
 - Permissions (`agent.ts:335-361`): `bash`, `read`, `write`, `grep`, `glob`,
@@ -123,14 +123,14 @@ isolated context and persists findings to shared engagement state.
   `glob`, `state_query`, `state_update`, `os_hook`.
 
 ### `critic` (subagent)
-- Role: finding validator — checks false positives, validates evidence, assigns
+- Role: finding validator - checks false positives, validates evidence, assigns
   severity. Read-only.
 - Prompt: `critic.txt`. Steps: 50.
 - Permissions (`agent.ts:448-470`): `state_query`, `read`, `grep`, `glob`,
   `knowledge`, with **`bash: deny`, `write: deny`, `edit: deny`**.
 
 ### `reflector` (subagent)
-- Role: post-engagement reflection — extracts reusable patterns and generates
+- Role: post-engagement reflection - extracts reusable patterns and generates
   learned skill files. Read-only engagement access.
 - Prompt: `reflector.txt`. Steps: 50.
 - Permissions (`agent.ts:471-494`): `state_query`, `read`, `write`, `grep`,
@@ -138,7 +138,7 @@ isolated context and persists findings to shared engagement state.
   (it may write skill files but not mutate engagement state).
 
 ### `webapp` (subagent)
-- Role: web application security — OWASP Top 10, API security, XSS, SQLi, SSRF,
+- Role: web application security - OWASP Top 10, API security, XSS, SQLi, SSRF,
   auth flaws.
 - Prompt: `webapp.txt`. Steps: 150.
 - Permissions (`agent.ts:495-526`): `bash`, `read`, `write`, `edit`, `grep`,

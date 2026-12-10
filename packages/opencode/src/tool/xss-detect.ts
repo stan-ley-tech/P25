@@ -128,15 +128,15 @@ function analyze(params: {
   if (headers.contentType) {
     const isHtml = /text\/html/i.test(headers.contentType)
     if (isHtml) {
-      evidence.push(`Content-Type: ${headers.contentType} (HTML context — XSS payload will render)`)
+      evidence.push(`Content-Type: ${headers.contentType} (HTML context - XSS payload will render)`)
     } else {
-      evidence.push(`Content-Type: ${headers.contentType} (non-HTML — reduced XSS impact)`)
+      evidence.push(`Content-Type: ${headers.contentType} (non-HTML - reduced XSS impact)`)
     }
   }
 
   if (headers.xssProtection) {
     if (/^0/.test(headers.xssProtection)) {
-      evidence.push(`X-XSS-Protection: ${headers.xssProtection} (DISABLED — browser XSS filter off)`)
+      evidence.push(`X-XSS-Protection: ${headers.xssProtection} (DISABLED - browser XSS filter off)`)
     } else if (/^1/.test(headers.xssProtection)) {
       evidence.push(`X-XSS-Protection: ${headers.xssProtection} (enabled)`)
     }
@@ -148,7 +148,7 @@ function analyze(params: {
     if (hasScriptSrc && !allowsUnsafeInline) {
       evidence.push(`CSP present with script-src (blocks inline scripts)`)
     } else if (allowsUnsafeInline) {
-      evidence.push(`CSP allows 'unsafe-inline' — inline scripts permitted`)
+      evidence.push(`CSP allows 'unsafe-inline' - inline scripts permitted`)
     } else if (!hasScriptSrc) {
       evidence.push(`CSP present but no script-src directive`)
     }
@@ -162,28 +162,28 @@ function analyze(params: {
   if (wafDetected && !payloadReflected) {
     classification = "blocked"
     severity = "info"
-    evidence.push("Classification: blocked — WAF prevented payload reflection")
+    evidence.push("Classification: blocked - WAF prevented payload reflection")
   } else if (payloadReflected) {
     classification = "reflected"
     severity = headers.csp && /script-src/i.test(headers.csp) && !/unsafe-inline/i.test(headers.csp)
       ? "medium"
       : "high"
-    evidence.push(`Classification: reflected XSS — payload "${defaultPayload}" found unescaped in response`)
+    evidence.push(`Classification: reflected XSS - payload "${defaultPayload}" found unescaped in response`)
   } else if (payloadEscaped) {
     classification = "not_vulnerable"
     severity = "info"
-    evidence.push("Classification: not vulnerable — payload was HTML-escaped")
+    evidence.push("Classification: not vulnerable - payload was HTML-escaped")
   } else {
     const hasFormOrInput = /<form|<input|<textarea/i.test(output)
     const http2xx = /HTTP\/\d\.\d\s+2\d{2}/.test(output) || !(/HTTP\/\d/.test(output))
     if (hasFormOrInput && http2xx) {
       classification = "potential_stored"
       severity = "medium"
-      evidence.push("Classification: potential stored XSS — input accepted (no immediate reflection, check other pages)")
+      evidence.push("Classification: potential stored XSS - input accepted (no immediate reflection, check other pages)")
     } else {
       classification = "not_vulnerable"
       severity = "info"
-      evidence.push("Classification: not vulnerable — no payload reflection detected")
+      evidence.push("Classification: not vulnerable - no payload reflection detected")
     }
   }
 
@@ -281,7 +281,7 @@ export const XssDetectTool = Tool.define(
             lines.push(`[Auto-updated engagement state: ${vulnTitle} on ${ip}]`)
           } else if (!isVuln) {
             lines.push("")
-            lines.push("[No vulnerability detected — state not updated]")
+            lines.push("[No vulnerability detected - state not updated]")
           }
 
           if (isVuln) {

@@ -1848,7 +1848,7 @@ const layer = Layer.effect(
 
       if (cfg.small_model) {
         // Accept a bare "model" (no provider prefix) by resolving it against the
-        // CURRENT provider — so `small_model: "glm-4.7"` works, not only
+        // CURRENT provider - so `small_model: "glm-4.7"` works, not only
         // "provider/glm-4.7". If it STILL doesn't resolve, warn LOUDLY instead of
         // silently returning undefined: the prior silent no-op made a mis-set
         // small_model run EVERYTHING (compaction/offload/title) on the expensive model.
@@ -1860,7 +1860,7 @@ const layer = Layer.effect(
         )
         if (!resolved)
           yield* Effect.logWarning(
-            `[small_model] "${cfg.small_model}" is configured but did NOT resolve (${parsed.providerID}/${parsed.modelID}) — cheap-model offload/tiering is DISABLED. Use a "provider/model" value the provider actually serves.`,
+            `[small_model] "${cfg.small_model}" is configured but did NOT resolve (${parsed.providerID}/${parsed.modelID}) - cheap-model offload/tiering is DISABLED. Use a "provider/model" value the provider actually serves.`,
           )
         return resolved
       }

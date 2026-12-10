@@ -11,7 +11,7 @@ export const Parameters = Schema.Struct({
       "plan: generate a COMPLETE runnable tunnel recipe (attacker-IP filled, binary staging + verify). register: record an established tunnel. list: show active tunnels. remove: mark session dead. healthcheck: record a liveness probe result (last_seen/alive).",
   }),
   host_ip: Schema.optional(Schema.String).annotate({
-    description: "Target host IP (required for plan/register) — the FOOTHOLD the tunnel runs through",
+    description: "Target host IP (required for plan/register) - the FOOTHOLD the tunnel runs through",
   }),
   attacker_ip: Schema.optional(Schema.String).annotate({
     description:
@@ -123,7 +123,7 @@ function findCredsForHost(
   return undefined
 }
 
-// Staged base64-chunked binary transfer — for LANDING a pivot binary (chisel /
+// Staged base64-chunked binary transfer - for LANDING a pivot binary (chisel /
 // ligolo-agent) on an egress-restricted, curl-less foothold whose RCE truncates
 // output (the field-run killer). Chunk on the attacker box, append chunk-by-chunk
 // through the RCE, reassemble + chmod on the target. This is the make-or-break step:
@@ -215,7 +215,7 @@ export function buildTunnelCommand(
         lines.push(`# then route the internal subnet through the agent:`)
         lines.push(`sudo ip route add ${subnet} dev ligolo`)
       }
-      lines.push(`# Verify: proxychains not needed (route-based) — nmap -sT -Pn <internal-host> should now reach it.`)
+      lines.push(`# Verify: proxychains not needed (route-based) - nmap -sT -Pn <internal-host> should now reach it.`)
       break
     }
     default:
@@ -283,7 +283,7 @@ export const TunnelManageTool = Tool.define(
 
               if (needsAttacker && !attackerIp) {
                 lines.push(
-                  "WARNING: attacker_ip unknown — pass attacker_ip or set $OPENCODE_ATTACKER_IP. Using <ATTACKER_IP> placeholder; fill it before running the reverse tunnel.",
+                  "WARNING: attacker_ip unknown - pass attacker_ip or set $OPENCODE_ATTACKER_IP. Using <ATTACKER_IP> placeholder; fill it before running the reverse tunnel.",
                 )
                 lines.push("")
               }

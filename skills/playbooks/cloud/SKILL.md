@@ -3,7 +3,7 @@ name: playbook-cloud
 description: Cloud IAM privesc paths and metadata endpoints per provider. Load when the target is cloud or you obtain cloud creds/metadata. Triggers - AWS/GCP/Azure, IAM, S3/blob, 169.254.169.254, access key.
 ---
 
-# Cloud — Privesc Paths & Metadata
+# Cloud - Privesc Paths & Metadata
 
 ## Metadata endpoints (different per cloud!)
 **AWS IMDSv1** (no header): `curl http://169.254.169.254/latest/meta-data/iam/security-credentials/`
@@ -17,7 +17,7 @@ curl -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-da
 
 IMDSv1 vs v2 matters: v1 = any SSRF gives cloud creds. v2 requires PUT first (harder via SSRF).
 
-## AWS IAM privesc — dangerous permission combos
+## AWS IAM privesc - dangerous permission combos
 - `iam:CreatePolicyVersion` → attach admin policy to self
 - `iam:AttachUserPolicy` → attach AdministratorAccess
 - `lambda:CreateFunction` + `iam:PassRole` → execute as privileged role
@@ -38,7 +38,7 @@ Tools: `pacu` (automated), `pmapper` (permission graph)
 - Automation account runbooks → execute as automation identity
 
 ## What to check everywhere
-- Public storage (S3/GCS/Blob) — `--no-sign-request` / anonymous
+- Public storage (S3/GCS/Blob) - `--no-sign-request` / anonymous
 - Secrets in repos / CI variables / build logs
 - User-data scripts (bootstrap credentials)
 - MFA not enforced on admin accounts
@@ -47,12 +47,12 @@ Tools: `pacu` (automated), `pmapper` (permission graph)
 ## Post-creds audit tools
 - **AWS**: `pacu` (exploitation framework, modular), `pmapper` (privesc graph)
 - **Multi-cloud posture**: `scoutsuite` (inventory + misconfig report per provider), `prowler` (AWS/GCP/Azure compliance checks, CIS benchmarks)
-- Run posture scan FIRST after getting creds — misconfig findings often beat privesc chains.
+- Run posture scan FIRST after getting creds - misconfig findings often beat privesc chains.
 
 ## 2024-2025 cloud-specific additions
 
 ### AWS
-- **IMDSv2 enforcement**: Check `aws ec2 describe-instances --query 'Reservations[].Instances[].MetadataOptions.HttpTokens'` — `required` = v2 enforced, `optional` = v1 fallback possible.
+- **IMDSv2 enforcement**: Check `aws ec2 describe-instances --query 'Reservations[].Instances[].MetadataOptions.HttpTokens'` - `required` = v2 enforced, `optional` = v1 fallback possible.
 - **IAM Condition keys bypass**: `aws:SourceVpce` / `aws:SourceVpc` conditions can be bypassed if VPC endpoint allows. `pacu module run iam__enum_permissions`.
 - **Lambda URL function URL auth bypass**: `FunctionUrlAuthType: NONE` → public invoke. `aws lambda list-function-url-configs`.
 - **STS AssumeRole chain**: Cross-account role trust with `sts:ExternalId` missing → confusion. `pacu module run iam__enum_roles`.

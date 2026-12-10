@@ -137,7 +137,7 @@ export const resolve = Effect.fn("SessionTools.resolve")(function* (input: {
                 processed = {
                   ...result,
                   output: `${res.digest}\n\n[Cheap-model digest of ${raw.length}-byte raw output.${
-                    ref ? ` Full raw output saved to ${ref} — read that file if you need exact detail.` : ""
+                    ref ? ` Full raw output saved to ${ref} - read that file if you need exact detail.` : ""
                   }]`,
                   metadata: {
                     ...(isRecord(result.metadata) ? result.metadata : {}),
@@ -147,11 +147,11 @@ export const resolve = Effect.fn("SessionTools.resolve")(function* (input: {
                   },
                 }
               } else if (res && "error" in res) {
-                // Offload was attempted but the small model failed — keep the raw
+                // Offload was attempted but the small model failed - keep the raw
                 // output and surface the reason inline so it's not a silent no-op.
                 processed = {
                   ...result,
-                  output: `${result.output}\n\n[AR2 cheap-model offload UNAVAILABLE: ${res.error} — using raw output. Check small_model config / plan entitlement.]`,
+                  output: `${result.output}\n\n[AR2 cheap-model offload UNAVAILABLE: ${res.error} - using raw output. Check small_model config / plan entitlement.]`,
                   metadata: {
                     ...(isRecord(result.metadata) ? result.metadata : {}),
                     ar2_error: res.error,

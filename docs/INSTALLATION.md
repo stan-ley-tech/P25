@@ -10,7 +10,7 @@ from source. Linux is the primary platform; macOS is supported.
   <https://bun.sh>.
 - **Git**, to clone the repository for a source build.
 - **Optional external security tools** (nmap, nuclei, gobuster, netexec,
-  sqlmap, and others). P25 does not require these at install time — they are
+  sqlmap, and others). P25 does not require these at install time - they are
   detected (and optionally installed) at runtime by the `ensure_tools` tool. See
   `docs/TOOL-INTEGRATIONS.md`.
 
@@ -75,7 +75,7 @@ Environment overrides: `P25_VERSION` (specific version), `P25_INSTALL` (install
 directory, default `~/.local/bin`), `P25_REPO` (default `stan-ley-tech/P25`).
 
 > **Note:** the install script requires published GitHub Releases. If no release
-> has been published yet, the script will fail to resolve a version or download —
+> has been published yet, the script will fail to resolve a version or download -
 > in that case use the source build (Option A), which is the reliable path.
 
 ## First run

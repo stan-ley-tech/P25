@@ -17,7 +17,7 @@ const TMP = os.tmpdir()
 const REAL_TMP = fs.realpathSync(TMP)
 
 /**
- * Collapses CRLF to LF. Bun's subprocess pipes emit native line endings —
+ * Collapses CRLF to LF. Bun's subprocess pipes emit native line endings -
  * snapshots captured on macOS/Linux contain LF, so a Windows run without
  * this step always diffs.
  */
@@ -46,14 +46,14 @@ export function withTmpdirStripped(text: string, marker = "<TMPDIR>"): string {
 /**
  * Separator-agnostic match class for path-style strings. Use inside a
  * larger regex when you want to match both `/` (POSIX) and `\` (Windows)
- * boundaries — e.g. `<TMPDIR>${PATH_SEP}oc-cli-[a-z0-9]+`.
+ * boundaries - e.g. `<TMPDIR>${PATH_SEP}oc-cli-[a-z0-9]+`.
  */
 export const PATH_SEP = "[/\\\\]"
 
 /**
  * One-shot normalization for the common case: strip CRLF, strip tmpdir,
  * then apply any caller-supplied path regex substitutions. Does NOT
- * blanket-replace `\` with `/` — that would mangle non-path backslash
+ * blanket-replace `\` with `/` - that would mangle non-path backslash
  * content (regex literals in help text, etc.). Use `toPosixPath` or
  * `PATH_SEP` in your own regex when you need separator agnosticism.
  */

@@ -435,7 +435,7 @@ export function Session() {
   // A subagent is navigable only while live. A finished run flips its status to
   // "idle", which deletes the session_status entry (see session/status.ts), so a
   // present entry means the subagent is still busy/retrying. This keeps ←/→
-  // cycling to active subagents only — completed ones drop out of the rotation
+  // cycling to active subagents only - completed ones drop out of the rotation
   // (they stay reachable via the session list).
   const isActiveChild = (id: string) => sync.data.session_status[id] !== undefined
 
@@ -2325,7 +2325,7 @@ export function formatSubagentToolcalls(count: number) {
 }
 
 export function formatSubagentTitle(agent: string, description: string, background: boolean) {
-  return `${agent} Task${background ? " (background)" : ""} — ${description}`
+  return `${agent} Task${background ? " (background)" : ""} - ${description}`
 }
 
 export function formatSubagentRetry(attempt: number, message: string) {

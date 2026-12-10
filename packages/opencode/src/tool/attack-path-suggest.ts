@@ -216,7 +216,7 @@ function computeEdgeCost(
     opsecPenalty = 20
     opsecLevel = "noisy"
   } else if (rel.rel_type === "REACHABLE_FROM" && !credentialId) {
-    // Blind reachability without credentials — noisy probing likely
+    // Blind reachability without credentials - noisy probing likely
     opsecPenalty = 10
     opsecLevel = "noisy"
   } else if (
@@ -316,7 +316,7 @@ function buildWeightedGraph(state: EngagementSchema.State): Map<string, Weighted
             from: userHost,
             to: dcHost,
             relType: rel.rel_type,
-            cost: cost * 0.8, // AD relationship bonus — known path
+            cost: cost * 0.8, // AD relationship bonus - known path
             metadata: `${rel.source_type}:${srcId} ${rel.rel_type} domain:${dstId}`,
             opsecLevel,
           })
@@ -797,7 +797,7 @@ function findCredsDescription(state: EngagementSchema.State, hostIp: string): st
     )
     if (cred) return `${cred.username} (${cred.cred_type ?? "password"})`
   }
-  return "no credentials — enumerate/exploit first"
+  return "no credentials - enumerate/exploit first"
 }
 
 function scoreHost(
@@ -830,7 +830,7 @@ function formatWeightedPath(
   const lines: string[] = []
   const label = idx === 0 ? " (RECOMMENDED)" : ""
   const costStr = path.totalCost === Infinity ? "UNREACHABLE" : path.totalCost.toFixed(1)
-  lines.push(`=== Path ${idx + 1}${label} — Cost: ${costStr} | Difficulty: ${path.difficulty} ===`)
+  lines.push(`=== Path ${idx + 1}${label} - Cost: ${costStr} | Difficulty: ${path.difficulty} ===`)
 
   for (let i = 0; i < path.edges.length; i++) {
     const edge = path.edges[i]!
@@ -842,7 +842,7 @@ function formatWeightedPath(
       const cred = state.credentials[edge.credentialId]
       if (cred) {
         const conf = cred.confidence !== undefined ? cred.confidence.toFixed(2) : "0.50"
-        lines.push(`    Credentials: ${cred.username ?? "unknown"} (${cred.cred_type ?? "password"}) — confidence: ${conf}`)
+        lines.push(`    Credentials: ${cred.username ?? "unknown"} (${cred.cred_type ?? "password"}) - confidence: ${conf}`)
       }
     } else {
       const credsDesc = findCredsDescription(state, edge.from)
@@ -857,7 +857,7 @@ function formatWeightedPath(
       if (dstHost) {
         const vuln = dstHost.vulns.find((v) => v.id === edge.vulnId)
         if (vuln) {
-          lines.push(`    Exploit: ${vuln.title} [${(vuln.severity ?? "medium").toUpperCase()}] — confidence: ${(vuln.confidence ?? 0.5).toFixed(2)}`)
+          lines.push(`    Exploit: ${vuln.title} [${(vuln.severity ?? "medium").toUpperCase()}] - confidence: ${(vuln.confidence ?? 0.5).toFixed(2)}`)
         }
       }
     }
@@ -1022,7 +1022,7 @@ export const AttackPathSuggestTool = Tool.define(
           }
 
           // Sort by: objective match first, then by cost-adjusted score
-          // Score formula: hostScore / (1 + totalCost/50) — balances value vs. difficulty
+          // Score formula: hostScore / (1 + totalCost/50) - balances value vs. difficulty
           candidates.sort((a, b) => {
             const aScore = a.hostScore / (1 + a.bestPath.totalCost / 50)
             const bScore = b.hostScore / (1 + b.bestPath.totalCost / 50)
@@ -1068,14 +1068,14 @@ export const AttackPathSuggestTool = Tool.define(
             const complexity = estimateComplexity(avgEdgeCost)
             const isObjective = objectiveTargets.includes(c.ip)
             const reason = c.node.isDC
-              ? "DOMAIN CONTROLLER — highest priority"
+              ? "DOMAIN CONTROLLER - highest priority"
               : isObjective
                 ? "OBJECTIVE TARGET"
                 : c.node.serviceCount > 5
-                  ? `${c.node.serviceCount} services — likely important server`
+                  ? `${c.node.serviceCount} services - likely important server`
                   : "unexplored host"
 
-            lines.push(`${i + 1}. ${c.ip} [${complexity.toUpperCase()}] — ${reason}`)
+            lines.push(`${i + 1}. ${c.ip} [${complexity.toUpperCase()}] - ${reason}`)
             lines.push(`   Path: ${path.nodes.join(" -> ")} (${path.edges.length} hops)`)
             lines.push(`   Cost: ${costStr} | Difficulty: ${path.difficulty}`)
             lines.push(`   Tunnel: ${suggestTunnelType(state, fromIp)} | Creds: ${findCredsDescription(state, fromIp)}`)
@@ -1091,7 +1091,7 @@ export const AttackPathSuggestTool = Tool.define(
           }
 
           if (segments.length === 0) {
-            lines.push("[NOTE] No network segments defined — paths based on explicit relationships only.")
+            lines.push("[NOTE] No network segments defined - paths based on explicit relationships only.")
             lines.push("Use state_update add_segment to define network topology for reachability-based suggestions.")
             lines.push("")
           }

@@ -13,7 +13,7 @@ test("match with trailing space+wildcard matches command with or without args", 
   expect(Wildcard.match("ls -la", "ls *")).toBe(true)
   expect(Wildcard.match("ls foo bar", "ls *")).toBe(true)
 
-  // "ls*" (no space) should NOT match "ls" alone — wait, it should because .* matches empty
+  // "ls*" (no space) should NOT match "ls" alone - wait, it should because .* matches empty
   // but it WILL match "lstmeval" which is the dangerous case users should avoid
   expect(Wildcard.match("ls", "ls*")).toBe(true)
   expect(Wildcard.match("lstmeval", "ls*")).toBe(true)

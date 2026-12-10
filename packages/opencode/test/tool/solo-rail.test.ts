@@ -4,7 +4,7 @@ import { soloRailStep } from "../../src/tool/tool"
 // #2a: the graduated anti-solo-takeover rail decision (pure). Counts a coordinator's
 // consecutive operational tool-calls (bash/write/edit) without a dispatch; advisory at
 // WARN, hard block at BLOCK; any delegation resets.
-describe("#2a soloRailStep — anti-solo-takeover rail", () => {
+describe("#2a soloRailStep - anti-solo-takeover rail", () => {
   const WARN = 6
   const BLOCK = 12
 

@@ -82,7 +82,7 @@ type AnthropicServerToolUseBlock = Schema.Schema.Type<typeof AnthropicServerTool
 
 // Server tool result blocks: web_search_tool_result, code_execution_tool_result,
 // and web_fetch_tool_result. The provider executes the tool and inlines the
-// structured result into the assistant turn — there is no client tool_result
+// structured result into the assistant turn - there is no client tool_result
 // round-trip. We round-trip the structured `content` payload as opaque JSON so
 // the next request can echo it back when continuing the conversation.
 const AnthropicServerToolResultType = Schema.Literals([
@@ -104,7 +104,7 @@ type AnthropicServerToolResultBlock = Schema.Schema.Type<typeof AnthropicServerT
 // blocks inside `tool_result.content`. The array form is required when a tool
 // returns image bytes (screenshot, image search, etc.) so they can be passed
 // to the model as proper image inputs instead of being JSON-stringified into
-// the prompt — which silently inflates context by megabytes and can push the
+// the prompt - which silently inflates context by megabytes and can push the
 // conversation over the model's token limit.
 const AnthropicToolResultContent = Schema.Union([AnthropicTextBlock, AnthropicImageBlock])
 
@@ -233,7 +233,7 @@ const invalid = ProviderShared.invalidRequest
 // =============================================================================
 // Anthropic accepts at most 4 explicit cache_control breakpoints per request,
 // across `tools`, `system`, and `messages`. Beyond the cap the API returns a
-// 400 — so the lowering layer counts emitted markers and silently drops any
+// 400 - so the lowering layer counts emitted markers and silently drops any
 // that exceed it.
 const ANTHROPIC_BREAKPOINT_CAP = 4
 
@@ -563,11 +563,11 @@ const mapFinishReason = (reason: string | null | undefined): FinishReason => {
   return "unknown"
 }
 
-// Anthropic reports the non-overlapping breakdown natively — its
+// Anthropic reports the non-overlapping breakdown natively - its
 // `input_tokens` is the *non-cached* count per the Messages API docs, with
 // cache reads and writes as separate fields. We sum them to derive the
 // inclusive `inputTokens` the rest of the contract expects. Extended
-// thinking tokens are *not* broken out by Anthropic — they're billed as
+// thinking tokens are *not* broken out by Anthropic - they're billed as
 // part of `output_tokens`, so `reasoningTokens` stays `undefined` and
 // `outputTokens` carries the combined total.
 const mapUsage = (usage: AnthropicUsage | undefined): Usage | undefined => {
@@ -587,7 +587,7 @@ const mapUsage = (usage: AnthropicUsage | undefined): Usage | undefined => {
   })
 }
 
-// Anthropic emits usage on `message_start` and again on `message_delta` — the
+// Anthropic emits usage on `message_start` and again on `message_delta` - the
 // final delta carries the authoritative totals. Right-biased merge: each
 // field prefers `right` when defined, falls back to `left`. `inputTokens` is
 // recomputed from the merged breakdown so the inclusive total stays
@@ -825,7 +825,7 @@ const step = (state: ParserState, event: AnthropicEvent) => {
 // Protocol And Anthropic Route
 // =============================================================================
 /**
- * The Anthropic Messages protocol — request body construction, body schema,
+ * The Anthropic Messages protocol - request body construction, body schema,
  * and the streaming-event state machine. Used by native Anthropic Cloud and
  * (once registered) Vertex Anthropic / Bedrock-hosted Anthropic passthrough.
  */

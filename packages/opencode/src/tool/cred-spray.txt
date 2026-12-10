@@ -1,11 +1,11 @@
-Plan a credential spray operation. Given a credential ID (or username+password), generates a list of (host, service, command) combinations to test, based on the current engagement state. Does NOT execute — returns the plan for the agent to review and execute.
+Plan a credential spray operation. Given a credential ID (or username+password), generates a list of (host, service, command) combinations to test, based on the current engagement state. Does NOT execute - returns the plan for the agent to review and execute.
 
 Parameters:
 - action: "plan" to generate spray plan from engagement state, "suggest" to check if new creds should be sprayed
 - credential_id: ID of the credential to spray (from engagement state)
-- username: Alternative to credential_id — specify username directly
-- password: Alternative to credential_id — specify password/hash directly
-- service_filter: Optional — limit to specific service types (smb, winrm, rdp, ssh, mssql, mysql, postgresql, ftp, web)
+- username: Alternative to credential_id - specify username directly
+- password: Alternative to credential_id - specify password/hash directly
+- service_filter: Optional - limit to specific service types (smb, winrm, rdp, ssh, mssql, mysql, postgresql, ftp, web)
 
 For "plan" action: Returns a list of commands to test the credential against all discovered hosts with matching services. The agent should review and execute them.
 

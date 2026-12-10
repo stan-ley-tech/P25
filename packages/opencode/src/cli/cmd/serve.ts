@@ -7,7 +7,7 @@ export const ServeCommand = effectCmd({
   command: "serve",
   builder: (yargs) => withNetworkOptions(yargs),
   describe: "starts a headless p25 server",
-  // Server loads instances per-request via x-p25-directory header — no
+  // Server loads instances per-request via x-p25-directory header - no
   // need for an ambient project InstanceContext at startup.
   instance: false,
   handler: Effect.fn("Cli.serve")(function* (args) {

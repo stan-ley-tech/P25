@@ -188,7 +188,7 @@ const normalize = (value: string) =>
   value
     .replace(/[‘’‚‛]/g, "'")
     .replace(/[“”„‟]/g, '"')
-    .replace(/[‐‑‒–—―]/g, "-")
+    .replace(/[‐‑‒–-―]/g, "-")
     .replace(/…/g, "...")
     .replace(/ /g, " ")
 const splitBom = (text: string) =>

@@ -34,21 +34,21 @@ for (const filepath of files.toSorted()) {
   const content = await Bun.file(filepath).text()
   const markdown = ConfigMarkdown.parseOption(content)
   if (!markdown) {
-    rejected.push(`${filepath} — markdown parse failed`)
+    rejected.push(`${filepath} - markdown parse failed`)
     continue
   }
   const frontmatter = frontmatterSchema(markdown.data)
   if (!frontmatter) {
-    rejected.push(`${filepath} — invalid frontmatter schema`)
+    rejected.push(`${filepath} - invalid frontmatter schema`)
     continue
   }
   const name = frontmatter.name ?? (path.dirname(filepath) === SKILLS_DIR ? path.basename(filepath, ".md") : undefined)
   if (!name) {
-    rejected.push(`${filepath} — missing name (and not a directory-based skill)`)
+    rejected.push(`${filepath} - missing name (and not a directory-based skill)`)
     continue
   }
   if (!markdown.content.trim()) {
-    rejected.push(`${filepath} — empty body`)
+    rejected.push(`${filepath} - empty body`)
     continue
   }
   loaded.push({ name, description: frontmatter.description })

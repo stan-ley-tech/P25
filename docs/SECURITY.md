@@ -10,7 +10,7 @@ their current limits. Read it before running P25 against anything.
 P25 automates reconnaissance, enumeration, and controlled validation. It does not
 establish legal authorization for you. Before any active assessment you must have
 written permission covering every target in scope. P25's scope engine is a
-safety rail that enforces *your* declared scope — it is not a substitute for
+safety rail that enforces *your* declared scope - it is not a substitute for
 authorization.
 
 ## Scope: a hard, deny-by-default boundary
@@ -37,7 +37,7 @@ The shared decision logic lives in
 - Once a scope is defined, a target that does not match it is **refused** in all
   modes **except `free`**.
 - `free` mode is an explicit operator choice (set via `/mode`) that bypasses
-  scope checks. It is the only bypass, and it is a human decision — not something
+  scope checks. It is the only bypass, and it is a human decision - not something
   the model can select to escape scope during an autonomous run.
 - Before any scope is defined the gate is open, matching the normal engagement
   lifecycle (recon may begin before scope is formally recorded). The moment scope
@@ -46,7 +46,7 @@ The shared decision logic lives in
 ### The model cannot widen its own scope
 
 - `EngagementStore.updateScope()` **deliberately refuses** direct writes to
-  `scope.targets` (`packages/core/src/engagement/store.ts`) — a tool or the model
+  `scope.targets` (`packages/core/src/engagement/store.ts`) - a tool or the model
   cannot silently add itself new targets. Targets are set through the authorized
   engagement-setup path or by explicit operator approval.
 - The gates read mode/scope from engagement state and the process environment,
@@ -64,7 +64,7 @@ environment. The default (unset, or any other value) is `block`. See
 
 The LLM must not fabricate results. The findings model enforces this:
 
-- **Confidence is derived**, not asserted — computed from corroboration and
+- **Confidence is derived**, not asserted - computed from corroboration and
   verification state (`packages/core/src/engagement/schema.ts`,
   `deriveConfidence`), so the model cannot simply declare high confidence.
 - A **write-time evidence gate** (`resolveVulnWrite` in
@@ -81,7 +81,7 @@ The LLM must not fabricate results. The findings model enforces this:
 ## Secret handling
 
 - Provider API keys are stored in `~/.local/share/p25/auth.json` (XDG data dir) with mode `0600`. They are
-  **plaintext on disk** — protect the file with OS permissions and disk
+  **plaintext on disk** - protect the file with OS permissions and disk
   encryption. (Encrypting loot-at-rest is tracked in `docs/ROADMAP.md`.)
 - Discovered credentials live in engagement state. The **web dashboard redacts
   secret values** (passwords, hashes, secrets) before they leave the process

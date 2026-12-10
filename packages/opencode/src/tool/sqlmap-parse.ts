@@ -226,7 +226,7 @@ function formatOutput(findings: ParsedInjection[], autoUpdated: boolean): string
   lines.push("")
 
   for (const f of findings) {
-    lines.push(`[${f.dbms ? f.dbms.toUpperCase() : "SQLI"}] ${f.ip}:${f.port} — ${f.title}`)
+    lines.push(`[${f.dbms ? f.dbms.toUpperCase() : "SQLI"}] ${f.ip}:${f.port} - ${f.title}`)
     lines.push(`  Place: ${f.place} | Parameter: ${f.parameter} | Technique: ${f.technique}`)
     if (f.url) lines.push(`  URL: ${f.url}`)
     if (f.databases.length > 0) lines.push(`  Databases: ${f.databases.join(", ")}`)

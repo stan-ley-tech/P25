@@ -280,7 +280,7 @@ const layer = Layer.effect(
                       needsContinuation = false
                       result = {
                         ...result,
-                        value: `${result.value} [CIRCUIT BREAKER: ${unknownToolErrors} consecutive unknown-tool errors — this agent does not have access to the requested tool. Stopping to avoid wasting steps. Return your findings and let the coordinator re-plan.]`,
+                        value: `${result.value} [CIRCUIT BREAKER: ${unknownToolErrors} consecutive unknown-tool errors - this agent does not have access to the requested tool. Stopping to avoid wasting steps. Return your findings and let the coordinator re-plan.]`,
                       }
                     }
                   } else {

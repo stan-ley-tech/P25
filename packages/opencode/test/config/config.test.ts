@@ -1942,7 +1942,7 @@ describe("OPENCODE_CONFIG_CONTENT token substitution", () => {
   )
 })
 
-// parseManagedPlist unit tests — pure function, no OS interaction
+// parseManagedPlist unit tests - pure function, no OS interaction
 
 test("parseManagedPlist strips MDM metadata keys", async () => {
   const config = ConfigParse.schema(

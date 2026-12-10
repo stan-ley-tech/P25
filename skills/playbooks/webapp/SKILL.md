@@ -4,9 +4,9 @@ description: Web application pentest methodology + ROUTER to the per-vuln-class 
 tags: [vuln_assess, exploitation]
 ---
 
-# Web App Pentest — methodology + skill router
+# Web App Pentest - methodology + skill router
 
-This is the ORDER of operations and the map to the deep skills. Each vuln CLASS has a dedicated `web-<class>` skill with exact payloads + detect→exploit→PROVE — load the one matching the surface; don't test from this index.
+This is the ORDER of operations and the map to the deep skills. Each vuln CLASS has a dedicated `web-<class>` skill with exact payloads + detect→exploit→PROVE - load the one matching the surface; don't test from this index.
 
 ## 1. Recon + active scan FIRST
 Fingerprint stack+version (whatweb/httpx, headers), CMS (wpscan/etc.), APIs (/swagger, /graphql, /.well-known). Then a content-matched `nuclei -u <t>` pass BEFORE exhaustive dir-fuzz (framework-runtime RCEs don't appear as routes) → `nuclei_parse`. Version + a known CVE → fetch & vet a public PoC (shared exploitation methodology).
@@ -39,4 +39,4 @@ Also-check (no dedicated skill yet): XSS (`dalfox`, `xss_detect`), command injec
 - **OAuth/OIDC**: `redirect_uri` validation bypass (path traversal, open redirect chain), PKCE downgrade, implicit flow token leak. `oauth2-proxy` / `oidc-recon`.
 
 ## 4. PROVE + Report
-A finding is `suspected` until you reproduce concrete impact (dumped canary row / `id` / file bytes / cloud creds / cross-user data) — then `add_vuln` `confirmed` with the evidence. Never mark a host resolved/"safe" without a completed active scan. Report: reproduction steps + request/response evidence + CVSS + OWASP-WSTG mapping.
+A finding is `suspected` until you reproduce concrete impact (dumped canary row / `id` / file bytes / cloud creds / cross-user data) - then `add_vuln` `confirmed` with the evidence. Never mark a host resolved/"safe" without a completed active scan. Report: reproduction steps + request/response evidence + CVSS + OWASP-WSTG mapping.

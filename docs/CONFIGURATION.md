@@ -46,7 +46,7 @@ A sample project config ships at `/home/user/P25/.p25/p25.jsonc`:
 }
 ```
 
-> The `$schema` URL still points at `opencode.ai` — an inherited-fork artifact,
+> The `$schema` URL still points at `opencode.ai` - an inherited-fork artifact,
 > not a P25 endpoint.
 
 ## Provider configuration
@@ -74,9 +74,9 @@ Select a provider/model in `.p25/p25.jsonc` under the `provider` key, e.g.:
 
 Use the CLI rather than hand-editing secret files:
 
-- `p25 auth login` / the `console` command — interactive key/OAuth entry.
-- `p25 providers` — manage provider credentials.
-- `p25 models` — list available models.
+- `p25 auth login` / the `console` command - interactive key/OAuth entry.
+- `p25 providers` - manage provider credentials.
+- `p25 models` - list available models.
 
 API keys are stored as **plaintext JSON** at mode `0600` in the app's data
 directory: `auth.json` under `Global.Path.data`, i.e.

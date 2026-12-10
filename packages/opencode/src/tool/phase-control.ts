@@ -49,28 +49,28 @@ function evaluateQualityGate(state: EngagementSchema.State, fromPhase: Engagemen
 
   switch (fromPhase) {
     case "recon": {
-      if (s.hosts_discovered === 0) missing.push("No hosts discovered — recon incomplete")
+      if (s.hosts_discovered === 0) missing.push("No hosts discovered - recon incomplete")
       if (state.scope.targets.length === 0) warnings.push("Scope has no targets defined")
       const noServices = Object.values(state.hosts).every((h) => h.services.length === 0)
-      if (s.hosts_discovered > 0 && noServices) missing.push("Hosts found but no services enumerated — run port scans first")
+      if (s.hosts_discovered > 0 && noServices) missing.push("Hosts found but no services enumerated - run port scans first")
       break
     }
     case "enumeration": {
-      if (s.unchecked_services > 0) warnings.push(`${s.unchecked_services} service(s) without version info — may miss vulnerabilities`)
+      if (s.unchecked_services > 0) warnings.push(`${s.unchecked_services} service(s) without version info - may miss vulnerabilities`)
       const totalServices = Object.values(state.hosts).reduce((sum, h) => sum + h.services.length, 0)
-      if (totalServices === 0) missing.push("No services found — enumeration incomplete")
+      if (totalServices === 0) missing.push("No services found - enumeration incomplete")
       break
     }
     case "vuln_assess": {
-      if (s.vulnerabilities === 0) missing.push("No vulnerabilities found — cannot proceed to exploitation without findings")
+      if (s.vulnerabilities === 0) missing.push("No vulnerabilities found - cannot proceed to exploitation without findings")
       const confirmedVulns = Object.values(state.hosts).some((h) => h.vulns.some((v) => v.status === "confirmed" || v.status === "exploited"))
-      if (s.vulnerabilities > 0 && !confirmedVulns) missing.push("All vulnerabilities are unvalidated — run critic or manually confirm at least one before exploitation")
+      if (s.vulnerabilities > 0 && !confirmedVulns) missing.push("All vulnerabilities are unvalidated - run critic or manually confirm at least one before exploitation")
       const unvalidated = EngagementSchema.unvalidatedVulns(state)
-      if (unvalidated.length > 0) warnings.push(`${unvalidated.length} unvalidated finding(s) — spawn critic before proceeding`)
+      if (unvalidated.length > 0) warnings.push(`${unvalidated.length} unvalidated finding(s) - spawn critic before proceeding`)
       break
     }
     case "exploitation": {
-      if (s.hosts_compromised === 0) missing.push("No hosts compromised — need at least one foothold for post-exploitation")
+      if (s.hosts_compromised === 0) missing.push("No hosts compromised - need at least one foothold for post-exploitation")
       const exploitedVulns = Object.values(state.hosts).flatMap((h) => h.vulns.filter((v) => v.status === "exploited"))
       if (exploitedVulns.length === 0 && s.vulnerabilities > 0) warnings.push("Vulnerabilities exist but none marked as exploited")
       const critHighConfirmed = Object.values(state.hosts).flatMap((h) => h.vulns.filter((v) => (v.severity === "critical" || v.severity === "high") && v.status === "confirmed"))
@@ -83,22 +83,22 @@ function evaluateQualityGate(state: EngagementSchema.State, fromPhase: Engagemen
       const hostsWithAccess = Object.values(state.hosts).filter((h) => h.access.length > 0)
       const totalHosts = Object.keys(state.hosts).length
       if (hostsWithAccess.length < totalHosts && totalHosts > 1) {
-        warnings.push(`Only ${hostsWithAccess.length}/${totalHosts} hosts have access — consider lateral movement`)
+        warnings.push(`Only ${hostsWithAccess.length}/${totalHosts} hosts have access - consider lateral movement`)
       }
       const lateralMoves = (state.relationships ?? []).filter((r) => r.rel_type === "LATERAL_MOVE" || r.rel_type === "PIVOT_TO")
       if (hostsWithAccess.length <= 1 && totalHosts >= 3 && lateralMoves.length === 0) {
         const failedLateral = state.attack_path.filter((s) => s.success === false)
         if (failedLateral.length > 0) {
-          warnings.push(`Only ${hostsWithAccess.length} of ${totalHosts} hosts compromised — lateral movement was attempted (${failedLateral.length} failed) but not successful`)
+          warnings.push(`Only ${hostsWithAccess.length} of ${totalHosts} hosts compromised - lateral movement was attempted (${failedLateral.length} failed) but not successful`)
         } else {
-          missing.push(`Only ${hostsWithAccess.length} of ${totalHosts} hosts compromised with no lateral movement attempted — try lateral movement before reporting`)
+          missing.push(`Only ${hostsWithAccess.length} of ${totalHosts} hosts compromised with no lateral movement attempted - try lateral movement before reporting`)
         }
       }
       if (state.objectives) {
         const allObj = Object.values(state.objectives)
         const completedOrAbandoned = allObj.filter((o) => o.status === "completed" || o.status === "abandoned")
         if (allObj.length > 0 && completedOrAbandoned.length === 0) {
-          missing.push("No objectives completed or abandoned — finish at least one objective before reporting")
+          missing.push("No objectives completed or abandoned - finish at least one objective before reporting")
         } else {
           const incompleteObj = allObj.filter((o) => o.status !== "completed" && o.status !== "abandoned")
           if (incompleteObj.length > 0) warnings.push(`${incompleteObj.length} objective(s) not completed`)
@@ -120,7 +120,7 @@ function evaluateQualityGate(state: EngagementSchema.State, fromPhase: Engagemen
 function formatGateResult(gate: QualityGateResult): string {
   const lines: string[] = []
   if (gate.missing.length > 0) {
-    lines.push("BLOCKED — quality gate requirements not met:")
+    lines.push("BLOCKED - quality gate requirements not met:")
     for (const m of gate.missing) lines.push(`  ✗ ${m}`)
   }
   if (gate.warnings.length > 0) {

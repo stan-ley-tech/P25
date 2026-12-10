@@ -2,8 +2,8 @@
 
 ## What This Is
 
-P25 — AI pentesting agent, hard fork of [OpenCode](https://github.com/anomalyco/opencode) (dev branch, MIT).
-OpenCode — coding agent (183k stars). We stripped code-editing focus and rebuilt it for penetration testing.
+P25 - AI pentesting agent, hard fork of [OpenCode](https://github.com/anomalyco/opencode) (dev branch, MIT).
+OpenCode - coding agent (183k stars). We stripped code-editing focus and rebuilt it for penetration testing.
 
 **Stack**: TypeScript, Bun, Effect library, Turbo monorepo.
 **TUI**: React/Ink (via @opentui). **LLM**: ai-sdk (20+ providers). **DB**: SQLite (drizzle-orm).
@@ -119,25 +119,25 @@ bun turbo typecheck
 - **system.ts**: Always uses pentest.txt (bypasses model-specific coding prompts)
 - **Engagement state module**: schema.ts (Effect Schema models), store.ts (file persistence), context.ts (SystemContext source)
 - **19 skill files**: 6 phases, 9 services, 4 playbooks
-- **Global engagement store**: `~/.p25/engagements/` — NOT per-directory (security work isn't tied to a cwd)
+- **Global engagement store**: `~/.p25/engagements/` - NOT per-directory (security work isn't tied to a cwd)
 - **EngagementStore.node** registered in V1 app-runtime (`app-runtime.ts`) and V2 location-services (`location-services.ts`)
-- **Engagement context injected** into V1 system prompt (`prompt.ts`) — compact JSON with phase, mode, hosts, vulns
+- **Engagement context injected** into V1 system prompt (`prompt.ts`) - compact JSON with phase, mode, hosts, vulns
 - **Auto-load**: session start loads last engagement from `.last` file
-- **Skills config**: `.p25/p25.jsonc` has `skills.paths: ["./skills"]`. Relative skill paths resolve against the session cwd, each config-dir project root, and the global `~/.p25/skills` home — so bundled skills load regardless of cwd (see `packages/opencode/src/skill/index.ts` `discoverSkills`)
+- **Skills config**: `.p25/p25.jsonc` has `skills.paths: ["./skills"]`. Relative skill paths resolve against the session cwd, each config-dir project root, and the global `~/.p25/skills` home - so bundled skills load regardless of cwd (see `packages/opencode/src/skill/index.ts` `discoverSkills`)
 
 ### Phase 3: Pentest Tools (6 tools, 12 files)
-- **state_query** — query engagement state (11 query types: summary, hosts, vulns, creds, scope, phase, flags, tasks, host, full, engagements)
-- **state_update** — structured mutations (20+ actions: CRUD for hosts/vulns/credentials/access, phases, modes, scope, flags, notes, attack steps, domain, objectives)
-- **nmap_parse** — parse nmap XML/greppable output via htmlparser2 SAX, auto-updates engagement state
-- **nuclei_parse** — parse Nuclei JSON output, auto-create vulns with severity
-- **gobuster_parse** — parse gobuster/feroxbuster output, classify sensitive files/admin panels/backups
-- **cme_parse** — parse CrackMapExec/NetExec output, auto-update creds/access/hosts
-- **bloodhound_parse** — parse SharpHound JSON, populate AD domain model
-- **cred_spray** — credential reuse planning (plan/suggest spray commands across discovered services)
-- **scope_check** — CIDR containment, wildcard domain matching, excludes priority
-- **phase_control** — status/next/set phase management
-- **report_gen** — markdown/JSON reports with 6 sections (executive_summary, scope, findings, attack_path, credentials, recommendations)
-- **task_graph** — Pentesting Task Tree (PTT) management
+- **state_query** - query engagement state (11 query types: summary, hosts, vulns, creds, scope, phase, flags, tasks, host, full, engagements)
+- **state_update** - structured mutations (20+ actions: CRUD for hosts/vulns/credentials/access, phases, modes, scope, flags, notes, attack steps, domain, objectives)
+- **nmap_parse** - parse nmap XML/greppable output via htmlparser2 SAX, auto-updates engagement state
+- **nuclei_parse** - parse Nuclei JSON output, auto-create vulns with severity
+- **gobuster_parse** - parse gobuster/feroxbuster output, classify sensitive files/admin panels/backups
+- **cme_parse** - parse CrackMapExec/NetExec output, auto-update creds/access/hosts
+- **bloodhound_parse** - parse SharpHound JSON, populate AD domain model
+- **cred_spray** - credential reuse planning (plan/suggest spray commands across discovered services)
+- **scope_check** - CIDR containment, wildcard domain matching, excludes priority
+- **phase_control** - status/next/set phase management
+- **report_gen** - markdown/JSON reports with 6 sections (executive_summary, scope, findings, attack_path, credentials, recommendations)
+- **task_graph** - Pentesting Task Tree (PTT) management
 - All tools registered in `packages/opencode/src/tool/registry.ts`
 - Agent permissions configured per-agent in `packages/opencode/src/agent/agent.ts`
 
@@ -145,52 +145,52 @@ bun turbo typecheck
 
 ### Phase 3 Cleanup
 - [x] Deleted stale test files: `code-mode.test.ts`, `code-mode-integration.test.ts`, `apply_patch.test.ts`, `lsp.test.ts`
-- [x] Cleaned `parameters.test.ts` — removed apply_patch/lsp/todo imports, schemas, and describe blocks
+- [x] Cleaned `parameters.test.ts` - removed apply_patch/lsp/todo imports, schemas, and describe blocks
 - [x] Deleted orphaned snapshot file `__snapshots__/parameters.test.ts.snap`
 - [x] Verified `@opencode-ai/codemode` dependency already removed
 - [x] Deleted orphaned description `todowrite.txt`
 
 ### Phase 4: Code-Editing Remnant Removal (partial)
-- [x] Removed `LspTool` from registry init and builtin array (kept `LSP.node` in deps — EditTool depends on LSP.Service)
+- [x] Removed `LspTool` from registry init and builtin array (kept `LSP.node` in deps - EditTool depends on LSP.Service)
 - [x] Deleted `src/tool/lsp.ts` and `src/tool/lsp.txt` (tool file + description)
-- [x] Cleaned CLI tool rendering (`cmd/run/tool.ts`) — removed ApplyPatchTool, LspTool, TodoWriteTool imports, types, render functions, TOOL_RULES entries (~300 lines)
+- [x] Cleaned CLI tool rendering (`cmd/run/tool.ts`) - removed ApplyPatchTool, LspTool, TodoWriteTool imports, types, render functions, TOOL_RULES entries (~300 lines)
 - [x] Kept LSP/Format/Worktree service modules intact (deeply integrated, removal breaks types)
 
 ### Phase 5: Flow System
 - [x] 8 slash commands: `/status`, `/targets`, `/vulns`, `/creds`, `/scope`, `/phase`, `/mode`, `/report`
   - Template files in `packages/opencode/src/command/template/pentest-*.txt`
   - Registered as built-in commands in `packages/opencode/src/command/index.ts`
-- [x] Mode switching — mode directives injected into system prompt per engagement mode (auto/free/guided)
-- [x] Phase auto-transition hints — `phaseTransitionHint()` in `prompt.ts` suggests next phase based on engagement state
+- [x] Mode switching - mode directives injected into system prompt per engagement mode (auto/free/guided)
+- [x] Phase auto-transition hints - `phaseTransitionHint()` in `prompt.ts` suggests next phase based on engagement state
 - [x] TUI `/status` renamed to `/sysinfo` to avoid conflict with pentest `/status`
 
-## What Was Done (Quality Plan — dapper-percolating-badger.md)
+## What Was Done (Quality Plan - dapper-percolating-badger.md)
 
 ### P1: Skill Auto-Loading
-- [x] `phase_control.ts` — hints to load phase skill after phase change
-- [x] `nmap-parse.ts` — suggests relevant service skills after parsing
-- [x] `pentest.txt` — skill names listed, mapped to phases/services
-- [x] Subagent prompts — added "Load relevant skills before starting" instructions
+- [x] `phase_control.ts` - hints to load phase skill after phase change
+- [x] `nmap-parse.ts` - suggests relevant service skills after parsing
+- [x] `pentest.txt` - skill names listed, mapped to phases/services
+- [x] Subagent prompts - added "Load relevant skills before starting" instructions
 
 ### P2: Deepen Subagent Prompts
-- [x] `critic.txt` — full rewrite (27→80+ lines) with validation methodology, false positive patterns
+- [x] `critic.txt` - full rewrite (27→80+ lines) with validation methodology, false positive patterns
 - [x] All subagents deepened with decision trees, failure handling, context management
 
 ### P3: State Enforcement Reinforcement
-- [x] `state-update.txt` — added urgency: "IMMEDIATELY after discovering"
-- [x] `prompt.ts` engagement context — added inline reminder
-- [x] `orchestrator-mode.txt` — added state_update mandate
+- [x] `state-update.txt` - added urgency: "IMMEDIATELY after discovering"
+- [x] `prompt.ts` engagement context - added inline reminder
+- [x] `orchestrator-mode.txt` - added state_update mandate
 
 ### P4: Tool Parsers
-- [x] **nuclei_parse** — parse Nuclei JSON output, auto-create vulns with severity mapping
-- [x] **gobuster_parse** — parse gobuster/feroxbuster output, classify sensitive files/admin panels/backups
-- [x] **cme_parse** — parse CrackMapExec/NetExec output, auto-update creds/access/hosts
-- [x] **bloodhound_parse** — parse SharpHound JSON, populate AD domain model
+- [x] **nuclei_parse** - parse Nuclei JSON output, auto-create vulns with severity mapping
+- [x] **gobuster_parse** - parse gobuster/feroxbuster output, classify sensitive files/admin panels/backups
+- [x] **cme_parse** - parse CrackMapExec/NetExec output, auto-update creds/access/hosts
+- [x] **bloodhound_parse** - parse SharpHound JSON, populate AD domain model
 - [x] All parsers registered in registry.ts with agent permissions
 
 ### P5: Schema CRUD & Dedup
-- [x] `addVuln` dedup by (title, service_port) — updates existing on match
-- [x] `addAccess` dedup by (access_type, username) — updates existing on match
+- [x] `addVuln` dedup by (title, service_port) - updates existing on match
+- [x] `addAccess` dedup by (access_type, username) - updates existing on match
 - [x] `addHost` merges services by port (not overwrite) via `mergeServices()`
 - [x] Added `deleteHost`, `updateVuln`, `deleteVuln`, `deleteCredential` to store + state_update
 
@@ -201,12 +201,12 @@ bun turbo typecheck
 - [x] `setDomain`/`updateDomain` in store.ts and state_update tool
 
 ### P7: Credential Reuse Tool
-- [x] **cred_spray** — plan/suggest actions, generates spray commands for discovered services
+- [x] **cred_spray** - plan/suggest actions, generates spray commands for discovered services
 - [x] Supports NTLM hash spraying, service filtering, existing-access dedup
 - [x] Registered with permissions on pentest, identity, infrastructure, post_exploit
 
 ### P8: Prompt Realism
-- [x] `exploit-dev.txt` — realistic capability claims (no ROP chains, honest about LLM limitations)
+- [x] `exploit-dev.txt` - realistic capability claims (no ROP chains, honest about LLM limitations)
 - [x] Host Exhaustion Protocol added to pentest.txt (ACCESS → EXHAUST → PIVOT)
 - [x] Anti-patterns explicitly documented (tunnel vision, skipping post-exploit)
 
@@ -215,18 +215,18 @@ bun turbo typecheck
 - [x] Task graph tool for PTT (Pentesting Task Tree)
 - [x] Objectives system (add/update/complete objectives)
 
-## What Was Done (Architecture Roadmap — Waves 1-2)
+## What Was Done (Architecture Roadmap - Waves 1-2)
 
 ### Wave 1: Foundation
-- [x] **Confidence Scoring** — `confidence: number` (0.0-1.0) on Vuln, Credential, Access. Parsers set base values (0.9-0.95). Displayed in state_query output and compact context.
-- [x] **Structured Evidence** — `evidence_items: Array<{tool, command, output, timestamp, confidence}>` on Vuln. Parsers populate with tool name and output. Summary in `evidence` string field, full data in `evidence_items`.
-- [x] **Changelog** — separate `changelog.json`, every store mutation logged via `logChange()`. `state_query changelog` retrieves entries. Retention capped at 500 entries (`CHANGELOG_MAX_ENTRIES`). Loaded/saved alongside engagement state.
+- [x] **Confidence Scoring** - `confidence: number` (0.0-1.0) on Vuln, Credential, Access. Parsers set base values (0.9-0.95). Displayed in state_query output and compact context.
+- [x] **Structured Evidence** - `evidence_items: Array<{tool, command, output, timestamp, confidence}>` on Vuln. Parsers populate with tool name and output. Summary in `evidence` string field, full data in `evidence_items`.
+- [x] **Changelog** - separate `changelog.json`, every store mutation logged via `logChange()`. `state_query changelog` retrieves entries. Retention capped at 500 entries (`CHANGELOG_MAX_ENTRIES`). Loaded/saved alongside engagement state.
 
 ### Wave 2: Intelligence
-- [x] **State Diff Injection** (#4) — `toDiffContext()` in schema.ts computes delta from changelog entries. `prompt.ts` tracks last injection timestamp via `markInjected()`/`getLastInjectedTimestamp()`. Each LLM turn sees "Changes since last turn:" before the full state dump, showing what's new. `state_query diff` also available.
-- [x] **Auto-Critic** (#5) — `criticHint()` in schema.ts detects unvalidated vulns (status=suspected, confidence<0.8). Injected into prompt as `<auto-critic>` section with vuln list and instructions to spawn critic subagent. Parser outputs (nmap, nuclei, cme) include `[Auto-critic]` hints suggesting critic validation. Critic agent stays READ-ONLY, returns verdict → coordinator updates state.
-- [x] **Entity Relationships** (#6) — `Relationship` schema with typed edges: EXPLOITED_VIA, CREDENTIAL_FROM, REACHABLE_FROM, TRUSTS, MEMBER_OF, ADMIN_OF, PIVOT_TO, AUTHENTICATES_TO, LATERAL_MOVE, CONTROLS. `relationships[]` on State. Store methods: `addRelationship()` (dedup by source+type+target), `getRelationships()` (filter by entity_id or rel_type), `deleteRelationship()`. Tools: `state_update add_relationship/delete_relationship`, `state_query relationships`. Auto-created by parsers: nmap→REACHABLE_FROM, cme→AUTHENTICATES_TO/ADMIN_OF, bloodhound→MEMBER_OF/ADMIN_OF/TRUSTS. Displayed in compact context.
-- [x] **Phase Quality Gates** (#7) — `evaluateQualityGate()` in phase-control.ts checks coverage metrics per phase before transition. Missing items block transition; warnings allow with notice. `force:true` parameter skips all gates. Gates: recon (hosts+services), enumeration (version coverage), vuln_assess (confirmed vulns, unvalidated check), exploitation (compromised hosts), post_exploit (creds, lateral coverage, objectives).
+- [x] **State Diff Injection** (#4) - `toDiffContext()` in schema.ts computes delta from changelog entries. `prompt.ts` tracks last injection timestamp via `markInjected()`/`getLastInjectedTimestamp()`. Each LLM turn sees "Changes since last turn:" before the full state dump, showing what's new. `state_query diff` also available.
+- [x] **Auto-Critic** (#5) - `criticHint()` in schema.ts detects unvalidated vulns (status=suspected, confidence<0.8). Injected into prompt as `<auto-critic>` section with vuln list and instructions to spawn critic subagent. Parser outputs (nmap, nuclei, cme) include `[Auto-critic]` hints suggesting critic validation. Critic agent stays READ-ONLY, returns verdict → coordinator updates state.
+- [x] **Entity Relationships** (#6) - `Relationship` schema with typed edges: EXPLOITED_VIA, CREDENTIAL_FROM, REACHABLE_FROM, TRUSTS, MEMBER_OF, ADMIN_OF, PIVOT_TO, AUTHENTICATES_TO, LATERAL_MOVE, CONTROLS. `relationships[]` on State. Store methods: `addRelationship()` (dedup by source+type+target), `getRelationships()` (filter by entity_id or rel_type), `deleteRelationship()`. Tools: `state_update add_relationship/delete_relationship`, `state_query relationships`. Auto-created by parsers: nmap→REACHABLE_FROM, cme→AUTHENTICATES_TO/ADMIN_OF, bloodhound→MEMBER_OF/ADMIN_OF/TRUSTS. Displayed in compact context.
+- [x] **Phase Quality Gates** (#7) - `evaluateQualityGate()` in phase-control.ts checks coverage metrics per phase before transition. Missing items block transition; warnings allow with notice. `force:true` parameter skips all gates. Gates: recon (hosts+services), enumeration (version coverage), vuln_assess (confirmed vulns, unvalidated check), exploitation (compromised hosts), post_exploit (creds, lateral coverage, objectives).
 
 ### Wave 3 Completion (2026-07-10)
 
@@ -258,16 +258,16 @@ bun turbo typecheck
 ### Storage Layout (updated)
 ```
 ~/.p25/engagements/<name>/
-├── state.json          # core (compact) — now includes relationships[]
+├── state.json          # core (compact) - now includes relationships[]
 ├── changelog.json      # deletable, retention 500
-├── decisions.json      # Wave 3 — deletable, retention 100
-├── agent-contexts.json # Wave 3 — deletable, retention 10 per agent type
-├── evidence/           # Wave 3 — deletable folder, files per vuln_id
-├── wordlists.json      # UX — deletable, retention 1000
-└── findings.md         # UX — deletable, auto-appended markdown
+├── decisions.json      # Wave 3 - deletable, retention 100
+├── agent-contexts.json # Wave 3 - deletable, retention 10 per agent type
+├── evidence/           # Wave 3 - deletable folder, files per vuln_id
+├── wordlists.json      # UX - deletable, retention 1000
+└── findings.md         # UX - deletable, auto-appended markdown
 ```
 
-## What Was Done (Competitive Gap Closure — 2026-07-09)
+## What Was Done (Competitive Gap Closure - 2026-07-09)
 
 ### Gap 1: Decision Memory Context Injection
 - [x] `prompt.ts` now injects `<decision-history>` section into engagement context every turn
@@ -284,19 +284,19 @@ bun turbo typecheck
 - [x] Compact context shows evidence_count + verified_by agents for each vuln
 
 ### Gap 3: Web Application Tools (3 new tools)
-- [x] **sqlmap_parse** — parse sqlmap JSON/text output, extract injection points/params/techniques/databases, auto-create vulns
-- [x] **xss_detect** — analyze HTTP responses for reflected/stored XSS, check CSP/X-XSS-Protection headers, classify findings
-- [x] **jwt_analyze** — decode JWT, check alg:none/weak HMAC secrets/JKU injection/expiry/missing claims/admin escalation
+- [x] **sqlmap_parse** - parse sqlmap JSON/text output, extract injection points/params/techniques/databases, auto-create vulns
+- [x] **xss_detect** - analyze HTTP responses for reflected/stored XSS, check CSP/X-XSS-Protection headers, classify findings
+- [x] **jwt_analyze** - decode JWT, check alg:none/weak HMAC secrets/JKU injection/expiry/missing claims/admin escalation
 - [x] All 3 registered in registry.ts, permissions granted to pentest/webapp/exploiter agents
 - [x] Each tool auto-updates engagement state with findings + evidence chain
 
 ### Gap 4: Network Pivoting & Tunnel Tools (2 new tools)
-- [x] **tunnel_manage** — plan tunnel commands (SSH/chisel/ligolo), register/list/remove live sessions in state
-- [x] **attack_path_suggest** (renamed from pivot_suggest) — cost-based Dijkstra + Yen's K-Shortest path-finding, all 10 relationship types, entity projection, objective targeting
+- [x] **tunnel_manage** - plan tunnel commands (SSH/chisel/ligolo), register/list/remove live sessions in state
+- [x] **attack_path_suggest** (renamed from pivot_suggest) - cost-based Dijkstra + Yen's K-Shortest path-finding, all 10 relationship types, entity projection, objective targeting
 - [x] Both registered in registry.ts, permissions granted to pentest/post_exploit/infrastructure agents
 
 ### Gap 5: Benchmark Infrastructure
-- [x] `bench/verify-claims.ts` — validates tool availability (17/17), schema coverage (14/14), decision injection
+- [x] `bench/verify-claims.ts` - validates tool availability (17/17), schema coverage (14/14), decision injection
 - [x] 5 benchmark challenges: nmap-parse, nuclei-parse, cred-spray-plan, scope-check, cme-parse-ad
 - [x] `bench/challenges/` directory with JSON challenge definitions
 - [x] `bench/results/` directory for benchmark run outputs
@@ -307,47 +307,47 @@ bun turbo typecheck
 - [x] `cme_parse` tool: evidence references updated to "netexec"
 - [x] `cred-spray.txt` and `cme-parse.txt` descriptions updated
 
-### Session Critique Fixes (from Standoff365 session analysis — 2026-07-09)
-- [x] **Mandatory Parser Workflow** — added MANDATORY section to pentest.txt + all 8 subagent prompts binding nmap→nmap_parse, netexec→cme_parse, nuclei→nuclei_parse, gobuster→gobuster_parse, sqlmap→sqlmap_parse, bloodhound→bloodhound_parse, creds→cred_spray. Anti-patterns documented.
-- [x] **Batch state_update** — new `batch` action accepts `{operations: [{action,data},...]}` array (max 100). Turns 40 sequential LLM steps into 1 for initial engagement setup. Prompt guidance added.
-- [x] **Context Size Reduction** — `toCompactContext()` now has caps: 10 vulns/host (by severity), 15 services/host, 30 relationships, 10 objectives. OODA fields (alerts/sessions/segments) excluded by default (already in `toOODAContext()`). Conditional injection: full state on step 1 + every 8th step, summary-only on other steps. ~75% token reduction.
-- [x] **Parallel Dispatch Strengthening** — added CORRECT/WRONG examples with multi-tool-use blocks to orchestrator-mode.txt and pentest.txt. Explicit anti-pattern: "dispatch one per turn → WRONG".
+### Session Critique Fixes (from Standoff365 session analysis - 2026-07-09)
+- [x] **Mandatory Parser Workflow** - added MANDATORY section to pentest.txt + all 8 subagent prompts binding nmap→nmap_parse, netexec→cme_parse, nuclei→nuclei_parse, gobuster→gobuster_parse, sqlmap→sqlmap_parse, bloodhound→bloodhound_parse, creds→cred_spray. Anti-patterns documented.
+- [x] **Batch state_update** - new `batch` action accepts `{operations: [{action,data},...]}` array (max 100). Turns 40 sequential LLM steps into 1 for initial engagement setup. Prompt guidance added.
+- [x] **Context Size Reduction** - `toCompactContext()` now has caps: 10 vulns/host (by severity), 15 services/host, 30 relationships, 10 objectives. OODA fields (alerts/sessions/segments) excluded by default (already in `toOODAContext()`). Conditional injection: full state on step 1 + every 8th step, summary-only on other steps. ~75% token reduction.
+- [x] **Parallel Dispatch Strengthening** - added CORRECT/WRONG examples with multi-tool-use blocks to orchestrator-mode.txt and pentest.txt. Explicit anti-pattern: "dispatch one per turn → WRONG".
 
-## What Was Done (Community Feedback UX — 2026-07-12)
+## What Was Done (Community Feedback UX - 2026-07-12)
 
 ### Wordlist Usage Tracking
-- [x] `WordlistUsage` schema: `(host_ip, port, tool_type, wordlist_path)` granularity — tracks what was tried where
+- [x] `WordlistUsage` schema: `(host_ip, port, tool_type, wordlist_path)` granularity - tracks what was tried where
 - [x] `WordlistToolType`: dir_fuzz, brute, vhost, subdomain, user_enum, param_fuzz, password_spray
-- [x] `wordlists.json` persistence (deletable, retention 1000) — loaded/saved alongside engagement
+- [x] `wordlists.json` persistence (deletable, retention 1000) - loaded/saved alongside engagement
 - [x] `addWordlistUsage()` dedup by full tuple, `getWordlistUsages()` with optional filter
-- [x] `state_update record_wordlist` / `state_query wordlists` — tools for agents to track usage
+- [x] `state_update record_wordlist` / `state_query wordlists` - tools for agents to track usage
 - [x] `wordlistSummary()` helper groups by host:port → tool_type → paths
 - [x] `<wordlist-usage>` context injection in prompt.ts (capped at 50 entries)
-- [x] "Wordlist Tracking — MANDATORY" sections in pentest.txt, enumerator.txt, webapp.txt, infrastructure.txt
+- [x] "Wordlist Tracking - MANDATORY" sections in pentest.txt, enumerator.txt, webapp.txt, infrastructure.txt
 
 ### Findings Journal (findings.md)
-- [x] `appendFinding()` in store.ts — write-only append, no Ref, best-effort I/O
+- [x] `appendFinding()` in store.ts - write-only append, no Ref, best-effort I/O
 - [x] Auto-appended on `addVuln` (severity icon, title, host, status, evidence chain)
 - [x] Auto-appended on `addCredential` (type, source, valid_for, domain)
 - [x] Auto-appended on `addAccess` (type, user, level, details)
-- [x] Human-readable markdown with timestamps — reviewable during sessions
+- [x] Human-readable markdown with timestamps - reviewable during sessions
 - [x] Mentioned in pentest.txt so agent tells user about it
 
 ### Pause on Finding
-- [x] `PauseBehavior` type: "never" | "always" | "checkpoint" — orthogonal to mode (auto/free/guided)
+- [x] `PauseBehavior` type: "never" | "always" | "checkpoint" - orthogonal to mode (auto/free/guided)
 - [x] `pause_on_finding` field on State (optional, default "never")
 - [x] `setPauseBehavior()` in store, `state_update set_pause` action
 - [x] `/pause` slash command (template + registration in command/index.ts)
-- [x] `pauseDirectives` in prompt.ts — injected after engagement context when not "never"
-- [x] Subagents do NOT pause individually — findings flow to coordinator via alerts
+- [x] `pauseDirectives` in prompt.ts - injected after engagement context when not "never"
+- [x] Subagents do NOT pause individually - findings flow to coordinator via alerts
 
 ### Output Overflow Prevention
-- [x] "Output Management — MANDATORY" section in pentest.txt with 15+ tool-specific patterns
-- [x] "Context Management — MANDATORY" sections in all subagent prompts (scanner, enumerator, exploiter, infrastructure, webapp, post-exploit)
+- [x] "Output Management - MANDATORY" section in pentest.txt with 15+ tool-specific patterns
+- [x] "Context Management - MANDATORY" sections in all subagent prompts (scanner, enumerator, exploiter, infrastructure, webapp, post-exploit)
 - [x] "Output Rules" reminders in 4 skill files (enumeration, exploitation, smb, web-server)
 
 ### Slash Command Discoverability
-- [x] "Available Commands — Mention to Users" section in pentest.txt
+- [x] "Available Commands - Mention to Users" section in pentest.txt
 - [x] Contextual `<command-hints>` injection in prompt.ts based on engagement state
 - [x] 3 new tips in TUI tips-view.tsx (/creds, /mode, /pause)
 
@@ -368,50 +368,50 @@ bun turbo typecheck
   skills/user/learned/    # auto-generated skills from reflector
 ```
 
-## What Was Done (CyberStrike Competitive Analysis — 2026-08-15)
+## What Was Done (CyberStrike Competitive Analysis - 2026-08-15)
 
 ### P3: Prompt Improvements (from CyberStrike analysis)
-- [x] **ReAct discipline** — Thought→Action→Observation + `[CONFIRMED]/[LIKELY]/[UNVERIFIED]` confidence labels in kernel.txt (all agents)
-- [x] **Evidence quality gates** — structural validation before add_vuln HIGH/CRITICAL: web=method+URL+param+response, network=service+version+CVE+proof, credential=source+tested-target
-- [x] **Candidate→Confirmed** — execution-dependent vulns (XSS/SSTI/cmdi/upload/deser) without execution evidence → suspected, confidence ≤0.7
-- [x] **Long-running commands** — script + background strategy for >30s operations in kernel.txt
-- [x] **Delegation quality examples** — good/bad side-by-side with concrete prompt text + error analysis in pentest.txt
-- [x] **Chain detection** — 8 patterns (credential_endpoint, info→SSRF, redirect→OAuth, IDOR+enum, XSS→CSRF, SSTI→RCE, race→business, cred_reuse→lateral) in pentest.txt + orchestrator-mode.txt ORIENT phase
-- [x] **Confidence tagging** — coordinator-level CONFIRMED/LIKELY/UNVERIFIED assessment of subagent results in pentest.txt
+- [x] **ReAct discipline** - Thought→Action→Observation + `[CONFIRMED]/[LIKELY]/[UNVERIFIED]` confidence labels in kernel.txt (all agents)
+- [x] **Evidence quality gates** - structural validation before add_vuln HIGH/CRITICAL: web=method+URL+param+response, network=service+version+CVE+proof, credential=source+tested-target
+- [x] **Candidate→Confirmed** - execution-dependent vulns (XSS/SSTI/cmdi/upload/deser) without execution evidence → suspected, confidence ≤0.7
+- [x] **Long-running commands** - script + background strategy for >30s operations in kernel.txt
+- [x] **Delegation quality examples** - good/bad side-by-side with concrete prompt text + error analysis in pentest.txt
+- [x] **Chain detection** - 8 patterns (credential_endpoint, info→SSRF, redirect→OAuth, IDOR+enum, XSS→CSRF, SSTI→RCE, race→business, cred_reuse→lateral) in pentest.txt + orchestrator-mode.txt ORIENT phase
+- [x] **Confidence tagging** - coordinator-level CONFIRMED/LIKELY/UNVERIFIED assessment of subagent results in pentest.txt
 
 ### P2: New Tools (from CyberStrike analysis)
-- [x] **ensure_tools** — check/install 21 common pentest tools (nmap, nuclei, ffuf, httpx, sqlmap, netexec, hydra, hashcat, impacket, chisel, certipy, bloodhound-python, etc.) with platform-aware installers (apt/brew/pip/go). Registered for pentest, recon, scanner agents.
-- [x] **os_hook** — structured post-exploitation command generator for Windows (14 submodules) and Linux (12 submodules). Modules: recon, credential, privesc, lateral, persistence, evasion. Returns ready-to-run commands with descriptions, prerequisites, opsec notes, and alternatives. Registered for pentest, post_exploit, infrastructure, identity, exploit_dev agents.
+- [x] **ensure_tools** - check/install 21 common pentest tools (nmap, nuclei, ffuf, httpx, sqlmap, netexec, hydra, hashcat, impacket, chisel, certipy, bloodhound-python, etc.) with platform-aware installers (apt/brew/pip/go). Registered for pentest, recon, scanner agents.
+- [x] **os_hook** - structured post-exploitation command generator for Windows (14 submodules) and Linux (12 submodules). Modules: recon, credential, privesc, lateral, persistence, evasion. Returns ready-to-run commands with descriptions, prerequisites, opsec notes, and alternatives. Registered for pentest, post_exploit, infrastructure, identity, exploit_dev agents.
 - [x] All subagent prompts updated with os_hook usage guidance (post-exploit.txt, infrastructure.txt, identity.txt)
 - [x] pentest.txt updated with ensure_tools + os_hook toolkit section
 
 ### P1: High Impact (from CyberStrike analysis)
-- [x] **inject_probe** — structured HTTP injection probing tool. Fires up to 120 targeted payloads per call across 9 vuln classes (xss, ssti, cmdi, sqli, nosql, lfi, ssrf, ldap, xpath). Auto-enumerates injection points (query/body/cookie). Returns STRONG/WEAK leads with evidence (observations, not verdicts). WAF detection, boolean differential analysis for SQLi, math marker evaluation for SSTI. Auto-updates engagement state with suspected findings. Registered for pentest, webapp, exploiter agents. webapp.txt updated with inject_probe usage guidance.
-- [ ] **VRT coverage tracking** — methodology_status tool, coverage % injection in prompt
+- [x] **inject_probe** - structured HTTP injection probing tool. Fires up to 120 targeted payloads per call across 9 vuln classes (xss, ssti, cmdi, sqli, nosql, lfi, ssrf, ldap, xpath). Auto-enumerates injection points (query/body/cookie). Returns STRONG/WEAK leads with evidence (observations, not verdicts). WAF detection, boolean differential analysis for SQLi, math marker evaluation for SSTI. Auto-updates engagement state with suspected findings. Registered for pentest, webapp, exploiter agents. webapp.txt updated with inject_probe usage guidance.
+- [ ] **VRT coverage tracking** - methodology_status tool, coverage % injection in prompt
 
-## What Was Done (Self-Improvement System — 2026-08-17)
+## What Was Done (Self-Improvement System - 2026-08-17)
 
 ### Hermes-style Post-Engagement Reflection
-- [x] **Reflection schema** (`packages/core/src/engagement/reflection.ts`) — EngagementReflection, TechniqueOutcome, FPPattern, LearnedTechnique, ReflectionStats
-- [x] **Knowledge schema** (`packages/core/src/knowledge/schema.ts`) — KnowledgeState, ToolEffectiveness (cap 500), FPSignature (cap 200)
-- [x] **KnowledgeStore** (`packages/core/src/knowledge/store.ts`) — global cross-engagement memory at `~/.p25/knowledge/global.json`. Per-engagement reflections at `engagements/<name>/reflection.json`. Dedup by (tool,technique,service) for effectiveness, (vuln_pattern,reporting_tool) for FP. `suggest()` method for context injection.
-- [x] **knowledge tool** (`packages/opencode/src/tool/knowledge.ts`) — 6 actions: query, record_effectiveness, record_fp, save_reflection, list_reflections, suggest. Registered for pentest, reflector, critic agents.
-- [x] **Reflector agent** — new subagent (steps:50, state_update:deny, bash:deny, write:allow, knowledge:allow). Analyzes engagement outcomes, generates SKILL.md files to `~/.p25/skills/user/learned/`, records tool stats and FP patterns.
-- [x] **`/reflect` slash command** — spawns reflector subagent on current or named engagement
-- [x] **Context injection** — `SystemPrompt.knowledge()` queries KnowledgeStore for relevant patterns matching current engagement services, injects `<cross-engagement-knowledge>` block into static prefix (~500 tok cap)
-- [x] **Skill auto-generation** — reflector writes SKILL.md to `~/.p25/skills/user/learned/<name>/SKILL.md` with proper frontmatter. Existing skill discovery auto-discovers with zero code changes.
+- [x] **Reflection schema** (`packages/core/src/engagement/reflection.ts`) - EngagementReflection, TechniqueOutcome, FPPattern, LearnedTechnique, ReflectionStats
+- [x] **Knowledge schema** (`packages/core/src/knowledge/schema.ts`) - KnowledgeState, ToolEffectiveness (cap 500), FPSignature (cap 200)
+- [x] **KnowledgeStore** (`packages/core/src/knowledge/store.ts`) - global cross-engagement memory at `~/.p25/knowledge/global.json`. Per-engagement reflections at `engagements/<name>/reflection.json`. Dedup by (tool,technique,service) for effectiveness, (vuln_pattern,reporting_tool) for FP. `suggest()` method for context injection.
+- [x] **knowledge tool** (`packages/opencode/src/tool/knowledge.ts`) - 6 actions: query, record_effectiveness, record_fp, save_reflection, list_reflections, suggest. Registered for pentest, reflector, critic agents.
+- [x] **Reflector agent** - new subagent (steps:50, state_update:deny, bash:deny, write:allow, knowledge:allow). Analyzes engagement outcomes, generates SKILL.md files to `~/.p25/skills/user/learned/`, records tool stats and FP patterns.
+- [x] **`/reflect` slash command** - spawns reflector subagent on current or named engagement
+- [x] **Context injection** - `SystemPrompt.knowledge()` queries KnowledgeStore for relevant patterns matching current engagement services, injects `<cross-engagement-knowledge>` block into static prefix (~500 tok cap)
+- [x] **Skill auto-generation** - reflector writes SKILL.md to `~/.p25/skills/user/learned/<name>/SKILL.md` with proper frontmatter. Existing skill discovery auto-discovers with zero code changes.
 - [x] Wired into V1 app-runtime.ts + V2 location-services.ts + registry.ts + system.ts + prompt.ts
 
 ### Storage Layout (updated)
 ```
 ~/.p25/
   engagements/<name>/
-    reflection.json       # NEW — per-engagement reflection output
+    reflection.json       # NEW - per-engagement reflection output
     ... (existing files)
   knowledge/
-    global.json           # NEW — aggregated cross-engagement stats
+    global.json           # NEW - aggregated cross-engagement stats
   skills/user/
-    learned/              # NEW — auto-generated skills from reflector
+    learned/              # NEW - auto-generated skills from reflector
       <technique-name>/
         SKILL.md
 ```
@@ -419,24 +419,24 @@ bun turbo typecheck
 ## What Remains (TODO)
 
 ### Wave 3: Strategy (remaining items)
-- [x] **Decision Memory** (#8) — decisions.json fully implemented (schema, store, CRUD, state_update/state_query). Context injection into prompt added.
-- [x] **Alert Queue** (#9) — fully implemented (schema, store, TTL, max 50, OODA display, state_update/state_query).
-- [x] **OODA Structured Reasoning** (#10) — `toOODAContext()` fully implemented (changes, coverage, gaps, alerts, sessions, segments, tasks, objectives).
-- [x] **Attack Path Derivation** (#11) — `attack_path_suggest` tool: Dijkstra + Yen's K-Shortest (K=3), cost model with 10 relationship types, credential/vuln confidence, temporal validity, OPSEC scoring, entity projection (cred→host, user→DC, domain trust→DC-DC), segment-aware synthetic edges, objective targeting. Renamed from `pivot_suggest`.
-- [x] **Parallel Subagent Improvements** (#12) — parallel dispatch examples + anti-patterns in orchestrator-mode.txt and pentest.txt. Agent context carry implemented: `agent-contexts.json` persists per-agent-type summaries (findings, failures, next steps), auto-injected into fresh subagent instances.
+- [x] **Decision Memory** (#8) - decisions.json fully implemented (schema, store, CRUD, state_update/state_query). Context injection into prompt added.
+- [x] **Alert Queue** (#9) - fully implemented (schema, store, TTL, max 50, OODA display, state_update/state_query).
+- [x] **OODA Structured Reasoning** (#10) - `toOODAContext()` fully implemented (changes, coverage, gaps, alerts, sessions, segments, tasks, objectives).
+- [x] **Attack Path Derivation** (#11) - `attack_path_suggest` tool: Dijkstra + Yen's K-Shortest (K=3), cost model with 10 relationship types, credential/vuln confidence, temporal validity, OPSEC scoring, entity projection (cred→host, user→DC, domain trust→DC-DC), segment-aware synthetic edges, objective targeting. Renamed from `pivot_suggest`.
+- [x] **Parallel Subagent Improvements** (#12) - parallel dispatch examples + anti-patterns in orchestrator-mode.txt and pentest.txt. Agent context carry implemented: `agent-contexts.json` persists per-agent-type summaries (findings, failures, next steps), auto-injected into fresh subagent instances.
 
 ### Agent Quality (from real Standoff365 testing)
-- [x] ~~Scope guard on bash tool~~ — CANCELLED per Zhangir's decision
-- [x] Tool knowledge in prompts — mandatory parser workflow added to all agent prompts. Parser tools now MUST be used after their corresponding bash commands. Additional tool-specific knowledge can be added as issues surface.
-- [x] Inter-agent communication — interrupt alerts (`priority: "interrupt"` on alerts). Subagents raise interrupt for critical findings (DC found, admin creds, RCE). Watcher fiber in task.ts polls every 2s, injects into coordinator via `inject()`. Prompt.ts drains interrupt queue on every turn. All subagent prompts updated with interrupt alert instructions.
-- [x] Session/shell tracking — `LiveSession` schema + `tunnel_manage` tool + `live_sessions` in OODA context. Agents can now register/track/remove tunnels and shells.
-- [x] Network segmentation model — `NetworkSegment` schema + `attack_path_suggest` tool. VLANs, reachable networks, pivot hosts tracked in state and used for path suggestions.
+- [x] ~~Scope guard on bash tool~~ - CANCELLED per Zhangir's decision
+- [x] Tool knowledge in prompts - mandatory parser workflow added to all agent prompts. Parser tools now MUST be used after their corresponding bash commands. Additional tool-specific knowledge can be added as issues surface.
+- [x] Inter-agent communication - interrupt alerts (`priority: "interrupt"` on alerts). Subagents raise interrupt for critical findings (DC found, admin creds, RCE). Watcher fiber in task.ts polls every 2s, injects into coordinator via `inject()`. Prompt.ts drains interrupt queue on every turn. All subagent prompts updated with interrupt alert instructions.
+- [x] Session/shell tracking - `LiveSession` schema + `tunnel_manage` tool + `live_sessions` in OODA context. Agents can now register/track/remove tunnels and shells.
+- [x] Network segmentation model - `NetworkSegment` schema + `attack_path_suggest` tool. VLANs, reachable networks, pivot hosts tracked in state and used for path suggestions.
 
 ### Slash Commands
-- [x] `/pause` — set pause behavior on findings (never/always/checkpoint)
-- [x] `/reflect` — post-engagement reflection, generates learned skills + knowledge
-- [ ] `/playbook` — load and follow a playbook interactively
-- [ ] `/export` — export engagement state to external formats
+- [x] `/pause` - set pause behavior on findings (never/always/checkpoint)
+- [x] `/reflect` - post-engagement reflection, generates learned skills + knowledge
+- [ ] `/playbook` - load and follow a playbook interactively
+- [ ] `/export` - export engagement state to external formats
 
 ### TUI & Branding
 - [ ] Rebrand TUI (banner, logo, colors)
@@ -445,15 +445,15 @@ bun turbo typecheck
 - [ ] Rename config dir from `.opencode/` to `.p25/`
 - [ ] Rename `@opencode-ai/*` package scopes to `@p25/*` (or keep as fork)
 
-### Code Cleanup (deferred — not blocking)
-- [ ] Remove or stub LSP service module (`packages/opencode/src/lsp/`) — EditTool depends on LSP.Service
+### Code Cleanup (deferred - not blocking)
+- [ ] Remove or stub LSP service module (`packages/opencode/src/lsp/`) - EditTool depends on LSP.Service
 - [ ] Remove or stub Format integration (`packages/opencode/src/format/`)
 - [ ] Remove or repurpose git-specific logic (`packages/opencode/src/git.ts`)
-- [ ] Remove worktree support (`packages/opencode/src/worktree/`) — needs httpapi + test cleanup
-- [ ] Clean up `packages/opencode/src/session/reminders.ts` — may still reference coding concepts
+- [ ] Remove worktree support (`packages/opencode/src/worktree/`) - needs httpapi + test cleanup
+- [ ] Clean up `packages/opencode/src/session/reminders.ts` - may still reference coding concepts
 
 ### Build & Release
-- [ ] Cross-compile binaries (`bun run build --skip-embed-web-ui`) — linux/darwin × x64/arm64 + baseline + musl (no Windows targets)
+- [ ] Cross-compile binaries (`bun run build --skip-embed-web-ui`) - linux/darwin × x64/arm64 + baseline + musl (no Windows targets)
 - [ ] Smoke test binary on current platform (`bun run build --single --skip-embed-web-ui`)
 - [ ] Set up GitHub Release workflow (`OPENCODE_RELEASE=1 GH_REPO=stan-ley-tech/P25 bun run build`)
 - [ ] Verify install.sh works against published release
@@ -466,26 +466,26 @@ bun turbo typecheck
 
 ## Design Decisions
 
-- **Hard fork, no upstream tracking** — deep domain changes make merging impractical
-- **Multi-agent strategist-operator split** — pentest agent coordinates, subagents execute (4.3x improvement per HPTSA research)
-- **Pentesting Task Tree (PTT)** — hierarchical attack tree with difficulty scoring, strategic abandonment, credential propagation
-- **Selective context injection** — full state every 8 turns, summary+diff on other turns; OODA and compact contexts deduplicated
-- **4-layer prompt system** — identity (always) → engagement state (dynamic) → phase skill (per-phase) → service knowledge (on-demand)
-- **File-based engagement store** — single JSON at `~/.p25/engagements/<name>/state.json`, not relational; simpler and portable
-- **Global storage** — engagements at `~/.p25/engagements/`, not per-directory. Security work isn't tied to cwd. Supports parallel activities (bounty + CTF + work pentest).
-- **Universal tools** — tools work for pentesting, bug bounty, vuln research, CTF, infra security. Not narrowly scoped.
-- **Skills as SKILL.md files** — no code changes needed, just add markdown files
-- **edit tool kept** — useful for modifying exploit scripts, payloads, configs
-- **recon agent has full tool access** — passive/active controlled by prompt and user choice, not permissions
-- **Multi-session on same engagement** — two terminals can load the same engagement. Each has its own Ref. Last-write-wins on disk. `state_update reload_engagement` to pick up changes from other session.
+- **Hard fork, no upstream tracking** - deep domain changes make merging impractical
+- **Multi-agent strategist-operator split** - pentest agent coordinates, subagents execute (4.3x improvement per HPTSA research)
+- **Pentesting Task Tree (PTT)** - hierarchical attack tree with difficulty scoring, strategic abandonment, credential propagation
+- **Selective context injection** - full state every 8 turns, summary+diff on other turns; OODA and compact contexts deduplicated
+- **4-layer prompt system** - identity (always) → engagement state (dynamic) → phase skill (per-phase) → service knowledge (on-demand)
+- **File-based engagement store** - single JSON at `~/.p25/engagements/<name>/state.json`, not relational; simpler and portable
+- **Global storage** - engagements at `~/.p25/engagements/`, not per-directory. Security work isn't tied to cwd. Supports parallel activities (bounty + CTF + work pentest).
+- **Universal tools** - tools work for pentesting, bug bounty, vuln research, CTF, infra security. Not narrowly scoped.
+- **Skills as SKILL.md files** - no code changes needed, just add markdown files
+- **edit tool kept** - useful for modifying exploit scripts, payloads, configs
+- **recon agent has full tool access** - passive/active controlled by prompt and user choice, not permissions
+- **Multi-session on same engagement** - two terminals can load the same engagement. Each has its own Ref. Last-write-wins on disk. `state_update reload_engagement` to pick up changes from other session.
 
 ## Architecture Notes (gotchas)
 
 ### Two Prompt Systems: V1 and V2
-- **V1** (`packages/opencode/`) — active for interactive TUI sessions. Uses `prompt.ts` → `runLoop()`. Does NOT use `SystemContextRegistry`.
-- **V2** (`packages/core/`) — durable runner path. Uses `SystemContextRegistry`, `LocationServiceMap`, etc.
-- EngagementStore.node is `makeGlobalNode` (no deps) — works in both V1 and V2 graphs.
-- EngagementContext.node is `makeLocationNode` (depends on SystemContextRegistry) — V2 only. V1 injects engagement context directly in `prompt.ts`.
+- **V1** (`packages/opencode/`) - active for interactive TUI sessions. Uses `prompt.ts` → `runLoop()`. Does NOT use `SystemContextRegistry`.
+- **V2** (`packages/core/`) - durable runner path. Uses `SystemContextRegistry`, `LocationServiceMap`, etc.
+- EngagementStore.node is `makeGlobalNode` (no deps) - works in both V1 and V2 graphs.
+- EngagementContext.node is `makeLocationNode` (depends on SystemContextRegistry) - V2 only. V1 injects engagement context directly in `prompt.ts`.
 
 ### Effect Layer System
 - `makeGlobalNode`: no scope dependencies, goes in `AppLayer` and any graph
@@ -494,10 +494,10 @@ bun turbo typecheck
 - `LayerNode.make` (used in V1 `app-runtime.ts`): can go in either graph
 
 ### Effect Schema (v4 beta)
-- `Schema.Literal("a")` — single literal (1 arg only)
-- `Schema.Literals(["a", "b", "c"])` — literal union (takes array)
-- `Schema.optional(Schema.X)` — optional field (no `Schema.optionalWith`, no defaults in schema)
-- `Schema.Record(Schema.String, ValueSchema)` — positional args, NOT `Schema.Record({ key, value })`
+- `Schema.Literal("a")` - single literal (1 arg only)
+- `Schema.Literals(["a", "b", "c"])` - literal union (takes array)
+- `Schema.optional(Schema.X)` - optional field (no `Schema.optionalWith`, no defaults in schema)
+- `Schema.Record(Schema.String, ValueSchema)` - positional args, NOT `Schema.Record({ key, value })`
 - No `Schema.withDefault` in this version. Handle defaults in application code (store.create, tool constructors).
 
 ### Tool Pattern (V1)

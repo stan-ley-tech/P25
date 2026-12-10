@@ -93,7 +93,7 @@ function verifyDecisionInjection(): boolean {
 
 function main() {
   console.log("╔══════════════════════════════════════════╗")
-  console.log("║     P25 — Verify Claims          ║")
+  console.log("║     P25 - Verify Claims          ║")
   console.log("╚══════════════════════════════════════════╝")
   console.log()
 

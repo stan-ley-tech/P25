@@ -18,7 +18,7 @@ const cacheRequest = LLM.request({
   model,
   system: [{ type: "text", text: LARGE_CACHEABLE_SYSTEM, cache: new CacheHint({ type: "ephemeral" }) }],
   prompt: "Say hi.",
-  // Manual hint on the system part is the only marker we want here — skip the
+  // Manual hint on the system part is the only marker we want here - skip the
   // auto-policy's latest-user-message breakpoint so the cassette body matches.
   cache: "none",
   generation: { maxTokens: 16, temperature: 0 },
@@ -29,7 +29,7 @@ const recorded = recordedTests({
   provider: "anthropic",
   protocol: "anthropic-messages",
   requires: ["ANTHROPIC_API_KEY"],
-  // Two identical requests in one cassette — replay walks the cassette in
+  // Two identical requests in one cassette - replay walks the cassette in
   // recording order so the second call replays the cached-hit interaction.
   options: {
     redact: { allowRequestHeaders: ["anthropic-version"] },

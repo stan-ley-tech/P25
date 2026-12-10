@@ -346,7 +346,7 @@ export const CmeParseTool = Tool.define(
                   level,
                   confidence: 0.95,
                   credential_id: id,
-                  details: c.isAdmin ? "Pwn3d! — admin access confirmed" : "Valid credentials",
+                  details: c.isAdmin ? "Pwn3d! - admin access confirmed" : "Valid credentials",
                 })
 
                 yield* events.publish(PentestEvent.AccessGained, {
@@ -393,7 +393,7 @@ export const CmeParseTool = Tool.define(
           if (shouldUpdate) {
             const adminCreds = credentials.filter((c) => c.isAdmin)
             if (adminCreds.length > 0) {
-              output += `\n\n[Auto-critic] ${adminCreds.length} admin access(es) found — consider spawning "critic" subagent to validate Pwn3d claims and evidence quality.`
+              output += `\n\n[Auto-critic] ${adminCreds.length} admin access(es) found - consider spawning "critic" subagent to validate Pwn3d claims and evidence quality.`
             }
           }
 

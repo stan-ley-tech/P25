@@ -7,7 +7,7 @@
 //
 // Auth is driven entirely by env:
 //   P25_DASHBOARD_PASSWORD  access token (required in production; if unset the
-//                           server generates one and logs it — fine for a smoke
+//                           server generates one and logs it - fine for a smoke
 //                           test, not for a real deploy)
 //   P25_DASHBOARD_SECRET    optional HMAC secret so sessions survive restarts
 import { startDashboard } from "./server"
@@ -17,7 +17,7 @@ const handle = await startDashboard({ port, hostname: "0.0.0.0" })
 
 if (handle.generated) {
   console.warn(
-    "[p25-dashboard] WARNING: no P25_DASHBOARD_PASSWORD set — generated a one-time token:",
+    "[p25-dashboard] WARNING: no P25_DASHBOARD_PASSWORD set - generated a one-time token:",
     handle.password,
   )
 } else {

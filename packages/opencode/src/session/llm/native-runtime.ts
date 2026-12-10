@@ -84,7 +84,7 @@ export function stream(input: StreamInput): StreamResult {
   // keys via OpenAIOptions.* (store, reasoningEffort, reasoningSummary,
   // include, textVerbosity, promptCacheKey). Both sides intentionally use
   // OpenAI's official wire field names, so this is identity, not translation
-  // — if a field ever needs to differ between the two surfaces, the
+  // - if a field ever needs to differ between the two surfaces, the
   // translation belongs here, not split across both packages.
   const tools = nativeTools(input.tools, input)
   const request = LLMNative.request({

@@ -289,7 +289,7 @@ describe("provider HttpApi", () => {
         method: 0,
         headers,
       })
-      // method 0 (api-key style) — authorize() resolves with no further
+      // method 0 (api-key style) - authorize() resolves with no further
       // redirect; #26474 changed the wire format to JSON `null` so clients
       // can `.json()` parse uniformly instead of getting an empty body
       // that throws.

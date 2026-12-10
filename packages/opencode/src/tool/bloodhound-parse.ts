@@ -352,7 +352,7 @@ export const BloodHoundParseTool = Tool.define(
             )
           }
 
-          // Extract data array — SharpHound wraps in { data: [...] } or { computers: [...] } etc.
+          // Extract data array - SharpHound wraps in { data: [...] } or { computers: [...] } etc.
           let dataArray: Record<string, unknown>[]
           if (Array.isArray(parsed)) {
             dataArray = parsed as Record<string, unknown>[]
@@ -769,7 +769,7 @@ export const BloodHoundParseTool = Tool.define(
 
                   if (dir === "bidirectional") {
                     findings.push(
-                      `  [MEDIUM] Bidirectional trust with ${t.TargetDomainName} — potential lateral movement path`,
+                      `  [MEDIUM] Bidirectional trust with ${t.TargetDomainName} - potential lateral movement path`,
                     )
                     totalFindings++
                   }

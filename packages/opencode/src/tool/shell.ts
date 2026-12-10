@@ -357,7 +357,7 @@ export const ShellTool = Tool.define(
     const defaultTimeoutMs = flags.bashDefaultTimeoutMs ?? 5 * 60 * 1000
 
     // C (safety rail): serialize concurrent shell execs against the SAME host so the
-    // fleet can't self-DoS a foothold/target by hammering it in parallel — the dev.9
+    // fleet can't self-DoS a foothold/target by hammering it in parallel - the dev.9
     // incident (3 agents concurrently firing the stateless-RCE driver crashed the
     // Next.js entry host). Per-host semaphore, shared across ALL sessions (ShellTool
     // is a per-runtime singleton). Cap default 2; OPENCODE_PER_HOST_EXEC_CONCURRENCY=1
@@ -660,12 +660,12 @@ export const ShellTool = Tool.define(
                 }),
               )
 
-              // Scope gate — evaluated BEFORE running the command. Genuinely-external
+              // Scope gate - evaluated BEFORE running the command. Genuinely-external
               // out-of-scope targets are gated interactively: ask the operator to add
               // them to scope (approve → added + command proceeds; deny → command not run).
               // Chain-reachable targets (inside a discovered network segment, i.e. reached
-              // via a compromised in-scope host) are auto-in-scope — no prompt. Without an
-              // operator (no TTY) we never block or hang — warn only and proceed. free mode
+              // via a compromised in-scope host) are auto-in-scope - no prompt. Without an
+              // operator (no TTY) we never block or hang - warn only and proceed. free mode
               // bypasses the whole gate.
               let scopePrefix = ""
               const engStatePre = yield* engStore.get()
@@ -684,7 +684,7 @@ export const ShellTool = Tool.define(
                   if (interactive) {
                     // Two-button Yes/No: approve adds the target(s) to scope (persists,
                     // so no re-ask for them) and runs the command; deny skips. No blanket
-                    // "always allow everything" option — each new out-of-scope target is
+                    // "always allow everything" option - each new out-of-scope target is
                     // the operator's explicit call.
                     const approved = yield* ctx
                       .ask({
@@ -712,12 +712,12 @@ export const ShellTool = Tool.define(
                     // No operator to approve (headless / autonomous run). Scope is a
                     // hard authorization boundary, so DENY BY DEFAULT rather than
                     // warn-and-proceed: an unattended run must never send traffic to a
-                    // target the operator did not authorize. An operator (not the LLM —
+                    // target the operator did not authorize. An operator (not the LLM -
                     // this reads the process environment, which the model cannot set)
                     // may opt a CI pipeline into warn-only with P25_SCOPE_HEADLESS=warn.
                     const headlessPolicy = process.env["P25_SCOPE_HEADLESS"]
                     if (ScopePolicy.headlessShellScopeGate(headlessPolicy) === "warn") {
-                      scopePrefix = `[SCOPE WARNING: out-of-scope target(s) — no operator to approve, P25_SCOPE_HEADLESS=${headlessPolicy}, not added: ${external.join(", ")}]\n\n`
+                      scopePrefix = `[SCOPE WARNING: out-of-scope target(s) - no operator to approve, P25_SCOPE_HEADLESS=${headlessPolicy}, not added: ${external.join(", ")}]\n\n`
                     } else {
                       return {
                         title: "Scope: blocked",

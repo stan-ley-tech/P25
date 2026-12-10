@@ -1,17 +1,17 @@
 ---
 name: playbook-api
-description: API security testing — OWASP API Top 10, BOLA/IDOR chains, mass assignment, excessive data exposure, rate limiting. Load when target is a REST/GraphQL/JSON API (incl. mobile backend).
+description: API security testing - OWASP API Top 10, BOLA/IDOR chains, mass assignment, excessive data exposure, rate limiting. Load when target is a REST/GraphQL/JSON API (incl. mobile backend).
 tags: [vuln_assess, exploitation]
 ---
 
-# API Pentest — OWASP API Top 10
+# API Pentest - OWASP API Top 10
 
 APIs fail differently than web apps: no UI to fuzz, auth is token-based, objects are addressable by ID. Test the OBJECT layer, not just the endpoint.
 
-## #1 BOLA / IDOR — test EVERY object reference
+## #1 BOLA / IDOR - test EVERY object reference
 The single most common API finding. For each endpoint returning object data:
 1. Grab a valid object ID (your own, from responses)
-2. Swap in another user's ID — same token
+2. Swap in another user's ID - same token
 3. Also try: sequential IDs, UUID prediction, deleted IDs, other ID formats
 ```
 # automate once endpoints are known
@@ -20,7 +20,7 @@ for id in $(seq 1 500); do
 done
 ```
 - Horizontal (same role, other user) AND vertical (user token → /admin/*) both ways.
-- GraphQL: query nesting abuse — `{ user(id: 1) { friends { ssn } } }`, batching attacks.
+- GraphQL: query nesting abuse - `{ user(id: 1) { friends { ssn } } }`, batching attacks.
 
 ## #2 Broken auth on API
 - Token: no expiry, no rotation, `alg:none`, JWT key confusion, refresh token reuse detection absent.
@@ -38,7 +38,7 @@ Compare response schemas between users. Common leaks: password hashes, internal 
 - Unbounded pagination (`?limit=1000000`), unbounded file upload, unauthenticated expensive queries (ReDoS, GraphQL depth).
 
 ## #6 Injection surface
-- Params in URL, headers (`X-Forwarded-For`, custom trace headers), and JSON body — all three.
+- Params in URL, headers (`X-Forwarded-For`, custom trace headers), and JSON body - all three.
 - SSTI/NoSQL/SQLi/SSRF payloads adapted per content-type; `Content-Type` switch (json→xml) can unlock XXE.
 
 ## Methodology order
@@ -50,4 +50,4 @@ Compare response schemas between users. Common leaks: password hashes, internal 
 6. Rate limits, injection, transport (TLS, cert pinning on mobile side)
 
 ## Evidence for report
-One curl + response pair per finding, showing: victim object belongs to user A, attacker token = user B. Include the exact reproduction steps — API findings retest easily, keep them scriptable.
+One curl + response pair per finding, showing: victim object belongs to user A, attacker token = user B. Include the exact reproduction steps - API findings retest easily, keep them scriptable.

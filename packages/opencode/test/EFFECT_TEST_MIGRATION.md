@@ -42,11 +42,11 @@ it.live("live filesystem or process behavior", () =>
 
 ## Choosing The Runner
 
-- `it.effect(...)` — pure Effect behavior with `TestClock` and
+- `it.effect(...)` - pure Effect behavior with `TestClock` and
   `TestConsole`.
-- `it.instance(...)` — service behavior that needs one scoped opencode
+- `it.instance(...)` - service behavior that needs one scoped opencode
   instance.
-- `it.live(...)` — real time, filesystem mtimes, child processes, git,
+- `it.live(...)` - real time, filesystem mtimes, child processes, git,
   locks, servers, watchers, or OS behavior.
 
 Most integration-style tests use `it.live(...)` or `it.instance(...)`.
@@ -134,12 +134,12 @@ test harness.
 Use current examples as patterns, but re-check them before copying because
 test migrations are active:
 
-- `test/effect/instance-state.test.ts` — scoped directories, instance
+- `test/effect/instance-state.test.ts` - scoped directories, instance
   switching, disposal, and concurrency.
-- `test/bus/bus-effect.test.ts` — `Deferred`, streams, scoped fibers.
-- `test/agent/plugin-agent-regression.test.ts` — real service layers plus
+- `test/bus/bus-effect.test.ts` - `Deferred`, streams, scoped fibers.
+- `test/agent/plugin-agent-regression.test.ts` - real service layers plus
   fake boundary layers.
-- `test/account/service.test.ts` — service-level live tests, typed errors,
+- `test/account/service.test.ts` - service-level live tests, typed errors,
   fake HTTP clients.
 
 ## Migration Queue Policy

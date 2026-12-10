@@ -181,7 +181,7 @@ const OpenAIResponsesStreamItem = Schema.Struct({
   name: Schema.optional(Schema.String),
   arguments: Schema.optional(Schema.String),
   // Hosted (provider-executed) tool fields. Each hosted tool item carries its
-  // own subset of these — we capture them generically so we can surface the
+  // own subset of these - we capture them generically so we can surface the
   // call's typed input portion and round-trip the full result payload without
   // hand-rolling a per-tool schema.
   status: Schema.optional(Schema.String),
@@ -608,7 +608,7 @@ const NO_EVENTS: StepResult["1"] = []
 
 // `response.completed` / `response.incomplete` are clean finishes that emit a
 // `finish` event; `response.failed` is a hard failure that emits a
-// `provider-error`. All three end the stream — kept in one set so `step` and
+// `provider-error`. All three end the stream - kept in one set so `step` and
 // the protocol's `terminal` predicate stay in sync.
 const TERMINAL_TYPES = new Set(["response.completed", "response.incomplete", "response.failed"])
 
@@ -891,7 +891,7 @@ const onResponseFinish = (state: ParserState, event: OpenAIResponsesEvent): Step
 // Build a single human-readable message from whatever the provider supplied.
 // When both code and message are present, prefix the code so consumers see
 // the failure mode (e.g. `rate_limit_exceeded: Slow down`) instead of just
-// the bare message — production rate limits and context-length failures used
+// the bare message - production rate limits and context-length failures used
 // to be indistinguishable from generic stream drops.
 const providerErrorMessage = (event: OpenAIResponsesEvent, fallback: string): string => {
   const nested = event.response?.error ?? undefined
@@ -952,7 +952,7 @@ const step = (state: ParserState, event: OpenAIResponsesEvent) => {
 // Protocol And OpenAI Route
 // =============================================================================
 /**
- * The OpenAI Responses protocol — request body construction, body schema, and
+ * The OpenAI Responses protocol - request body construction, body schema, and
  * the streaming-event state machine. Used by native OpenAI and (once
  * registered) Azure OpenAI Responses.
  */

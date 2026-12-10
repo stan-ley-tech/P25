@@ -757,7 +757,7 @@ const layer = Layer.effect(
           yield* persistCurrent
         }
         if (result.warned) {
-          yield* logChange("update_scope_rejected", "scope", "scope", `Rejected targets modification — use discovered_targets`)
+          yield* logChange("update_scope_rejected", "scope", "scope", `Rejected targets modification - use discovered_targets`)
         }
       }),
 
@@ -951,7 +951,7 @@ const layer = Layer.effect(
           return [true, updated]
         })
         if (found) {
-          yield* logChange("update_decision", "decision", id, `Outcome: ${outcome}${notes ? ` — ${notes}` : ""}`)
+          yield* logChange("update_decision", "decision", id, `Outcome: ${outcome}${notes ? ` - ${notes}` : ""}`)
           yield* persistDecisionsCurrent
         }
         return found

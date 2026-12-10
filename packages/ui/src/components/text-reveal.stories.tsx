@@ -13,9 +13,9 @@ export default {
         component: `### Overview
 Playground for the TextReveal text transition component.
 
-**Hybrid** — mask wipe + vertical slide: gradient sweeps AND text moves downward.
+**Hybrid** - mask wipe + vertical slide: gradient sweeps AND text moves downward.
 
-**Wipe only** — pure mask wipe: gradient sweeps top-to-bottom, text stays in place.`,
+**Wipe only** - pure mask wipe: gradient sweeps top-to-bottom, text stays in place.`,
       },
     },
   },

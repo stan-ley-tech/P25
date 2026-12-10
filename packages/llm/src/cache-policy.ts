@@ -10,7 +10,7 @@
 // assistant/tool round-trips, so caching at that boundary lets every
 // intra-turn API call hit the prefix.
 //
-// Manual `cache: CacheHint` placements on individual parts are preserved —
+// Manual `cache: CacheHint` placements on individual parts are preserved -
 // this function only fills gaps the caller left empty.
 import { CacheHint, type CachePolicy, type CachePolicyObject } from "./schema/options"
 import { LLMRequest, Message, ToolDefinition, type ContentPart } from "./schema/messages"
@@ -24,7 +24,7 @@ const AUTO: CachePolicyObject = {
 const NONE: CachePolicyObject = {}
 
 // Resolution rules:
-//   - undefined   → "auto" — caching is on by default. The math favors it:
+//   - undefined   → "auto" - caching is on by default. The math favors it:
 //                   Anthropic 5m-cache write is 1.25x base, read is 0.1x,
 //                   so a single reuse within 5 minutes already wins.
 //   - "auto"      → tools + system + latest user msg.
@@ -38,7 +38,7 @@ const resolve = (policy: CachePolicy | undefined): CachePolicyObject => {
 
 // Protocols whose wire format ignores inline cache markers (OpenAI's implicit
 // prefix caching, Gemini's implicit + out-of-band CachedContent). Skip the
-// whole policy pass for these — emitting hints would be harmless but pointless.
+// whole policy pass for these - emitting hints would be harmless but pointless.
 const RESPECTS_INLINE_HINTS = new Set(["anthropic-messages", "bedrock-converse"])
 
 const makeHint = (ttlSeconds: number | undefined): CacheHint =>
@@ -62,7 +62,7 @@ const lastIndexOfRole = (messages: ReadonlyArray<Message>, role: Message["role"]
   messages.findLastIndex((m) => m.role === role)
 
 // Mark the last text part of `messages[index]`. If no text part exists, mark
-// the last content part regardless of type — that's the breakpoint position
+// the last content part regardless of type - that's the breakpoint position
 // in tool-result-only messages too.
 const markMessageAt = (messages: ReadonlyArray<Message>, index: number, hint: CacheHint): ReadonlyArray<Message> => {
   if (index < 0 || index >= messages.length) return messages
@@ -75,7 +75,7 @@ const markMessageAt = (messages: ReadonlyArray<Message>, index: number, hint: Ca
   const nextContent = target.content.map((part, i) => (i === markAt ? ({ ...part, cache: hint } as ContentPart) : part))
   const next = new Message({ ...target, content: nextContent })
   // Single pass over `messages`, substituting the one updated entry. Long
-  // conversations call this on every request, so avoid `.map()` here — its
+  // conversations call this on every request, so avoid `.map()` here - its
   // closure dispatch and identity copies show up in profiling.
   const result = messages.slice()
   result[index] = next

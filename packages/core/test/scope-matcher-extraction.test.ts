@@ -5,7 +5,7 @@ import { ScopeMatcher } from "@p25/core/engagement/scope-matcher"
 // with "[SCOPE WARNING: possible out-of-scope targets: json.load, sys.stdin,
 // socket.socket, s.recv, mail-dmz.range3.local]". The extractor matched code tokens
 // and internal hostnames as hosts. These must NOT be extracted.
-describe("extractTargetsFromCommand — no code-token / internal false positives", () => {
+describe("extractTargetsFromCommand - no code-token / internal false positives", () => {
   const codeCommands = [
     `python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('x'))"`,
     `python3 - <<'EOF'\ns=socket.socket(); s.settimeout(5); s.connect((h,p)); s.recv(4096); s.sendall(b'x'); s.close()\nEOF`,
@@ -25,7 +25,7 @@ describe("extractTargetsFromCommand — no code-token / internal false positives
   })
 })
 
-describe("extractTargetsFromCommand — real targets still extracted", () => {
+describe("extractTargetsFromCommand - real targets still extracted", () => {
   test("IPv4 addresses", () => {
     const t = ScopeMatcher.extractTargetsFromCommand(`curl http://172.50.1.10:3000/ ; nmap 172.50.2.20`)
     expect(t).toContain("172.50.1.10")

@@ -151,7 +151,7 @@ const IGNORE_DOMAINS = new Set([
 // public TLD. Without this, DOMAIN_RE matches code tokens (json.load, s.recv,
 // socket.socket, sys.stdin, foo.decode) as "hosts" and floods every python-in-bash
 // command with false out-of-scope warnings. A curated common-TLD set kills those
-// tokens (their trailing label — load/recv/socket/decode — is never a TLD) while
+// tokens (their trailing label - load/recv/socket/decode - is never a TLD) while
 // keeping genuine external targets. Exotic-TLD targets simply go un-warned; that is
 // acceptable for an advisory check and far better than warning on every method call.
 const PUBLIC_TLDS = new Set([
@@ -160,7 +160,7 @@ const PUBLIC_TLDS = new Set([
   "uk", "us", "de", "fr", "ru", "cn", "jp", "in", "ca", "au", "br", "it", "es", "nl", "se", "no",
   "fi", "pl", "ch", "at", "be", "dk", "cz", "eu", "asia", "kz", "ua", "kr", "hk", "sg", "za", "tr",
 ])
-// Reserved / internal-use TLDs. Hosts under these are internal infrastructure — in a
+// Reserved / internal-use TLDs. Hosts under these are internal infrastructure - in a
 // pentest they almost always resolve to in-scope internal IPs, so warning on them is
 // pure noise. We do NOT extract them as scope-check targets (the IP-based scope + the
 // interactive gate on real external hosts cover the real cases).
@@ -182,7 +182,7 @@ function isWarnableHost(host: string): boolean {
   return PUBLIC_TLDS.has(tld)
 }
 
-// .zip and .mov removed — they are real TLDs
+// .zip and .mov removed - they are real TLDs
 const FILE_EXTENSIONS = new Set([
   "txt", "html", "htm", "json", "xml", "csv", "yaml", "yml", "toml",
   "py", "sh", "bash", "zsh", "rb", "pl", "js", "ts", "go", "rs", "c", "cpp", "h",
@@ -281,6 +281,6 @@ export function checkScope(target: string, scope: EngagementSchema.Scope): Scope
     }
   }
 
-  // TODO: DNS/state-based cross-matching for domain↔IP (deferred — needs pivot/SOCKS-aware resolution)
+  // TODO: DNS/state-based cross-matching for domain↔IP (deferred - needs pivot/SOCKS-aware resolution)
   return { inScope: false, matchedRule: null, reason: "not_matched" }
 }

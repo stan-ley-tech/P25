@@ -122,14 +122,14 @@ provenance, objectives, scope, attack steps, a typed relationship graph, live
 sessions (shells/tunnels/SOCKS/port-forwards), artifacts, and changelog entries.
 Finding confidence is *derived* from corroborating evidence rather than asserted,
 and confirmed/exploited findings with weak evidence are refused or downgraded at
-write time — the evidence gate in `store.ts`.
+write time - the evidence gate in `store.ts`.
 
 ### SQLite / drizzle is the inherited session substrate only
 
 `packages/core` carries a drizzle/SQLite layer (`drizzle.config.ts`,
 `src/**/*.sql.ts`, migrations under `src/database/`). This persists only the
 inherited OpenCode session/sync/account substrate (session, event, account,
-project, share tables). **No drizzle table models the pentest engagement state** —
+project, share tables). **No drizzle table models the pentest engagement state** -
 that lives entirely in the JSON store above. P25 therefore runs two persistence
 models side by side: JSON for engagements, SQLite for the session substrate.
 
@@ -140,12 +140,12 @@ decision logic lives in `packages/core/src/engagement/scope-policy.ts` and is
 deliberately separated from the tools so it is single and testable, and cannot be
 steered by an LLM instruction:
 
-- `activeToolScopeGate()` — deny-by-default once a scope is defined; an
+- `activeToolScopeGate()` - deny-by-default once a scope is defined; an
   out-of-scope target is blocked in all modes except `free`. Used as a hard,
   code-level gate inside `inject_probe`
   (`packages/opencode/src/tool/inject-probe.ts:628-659`) before any request is
   sent.
-- `headlessShellScopeGate()` — for shell commands that reach an out-of-scope
+- `headlessShellScopeGate()` - for shell commands that reach an out-of-scope
   target when no operator is present (headless/CI). Default is `block`; an
   operator may relax a pipeline to warn-only with `P25_SCOPE_HEADLESS=warn`
   (read from the process environment, which an LLM cannot set). Enforced in

@@ -3,7 +3,7 @@ import { selectPrunableParts, PRUNE_PROTECT } from "@/session/compaction"
 import type { SessionV1 } from "@p25/core/v1/session"
 
 // A-5 regression guard: prune-to-ref must never eat the ACTIVE context. These
-// tests lock the depth-protection invariants of the selection pass — the exact
+// tests lock the depth-protection invariants of the selection pass - the exact
 // place a compaction change could silently drop the vector the exploit depends on.
 // A predictable estimate (output length) + a small protect budget make the token
 // math deterministic; protectTurns=2 matches production.
@@ -62,7 +62,7 @@ describe("selectPrunableParts (A-5 depth protection)", () => {
     expect(scannedTokens).toBe(160)
   })
 
-  test("stops at a summary boundary — never prunes across a compacted summary", () => {
+  test("stops at a summary boundary - never prunes across a compacted summary", () => {
     const behind = toolPart("bash", "H".repeat(500)) // older than the summary
     const after = toolPart("bash", "A".repeat(500))
     const msgs = [

@@ -151,7 +151,7 @@ const BedrockUsageSchema = Schema.Struct({
 })
 type BedrockUsageSchema = Schema.Schema.Type<typeof BedrockUsageSchema>
 
-// Streaming event shape — the AWS event stream wraps each JSON payload by its
+// Streaming event shape - the AWS event stream wraps each JSON payload by its
 // `:event-type` header (e.g. `messageStart`, `contentBlockDelta`). We
 // reconstruct that wrapping in `decodeFrames` below so the event schema can
 // stay a plain discriminated record.
@@ -632,7 +632,7 @@ const onHalt = (state: ParserState): ReadonlyArray<LLMEvent> =>
 // Protocol And Bedrock Route
 // =============================================================================
 /**
- * The Bedrock Converse protocol — request body construction, body schema, and
+ * The Bedrock Converse protocol - request body construction, body schema, and
  * the streaming-event state machine.
  */
 export const protocol = Protocol.make({

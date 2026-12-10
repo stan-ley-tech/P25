@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 /**
- * Reproducer for #26560 — TUI crashes with
+ * Reproducer for #26560 - TUI crashes with
  *   `TypeError: undefined is not an object (evaluating 'f.data.map')`
  * when entering a session whose messages endpoint returns a non-2xx.
  * The failure path is `sync.tsx#sync.session.sync` reading

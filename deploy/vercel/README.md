@@ -1,4 +1,4 @@
-# P25 dashboard — Vercel (serverless) deployment
+# P25 dashboard - Vercel (serverless) deployment
 
 Runs the dashboard as a Vercel Function at `p25.stanley.co.ke`
 (Vercel project `p25-dashboard`, team AeS). Production alias:

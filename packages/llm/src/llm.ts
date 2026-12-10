@@ -145,14 +145,14 @@ const runGenerateObject = Effect.fn("LLM.generateObject")(function* (
 
 /**
  * Run a model and decode its output against `schema`. Works on every protocol
- * because it forces a synthetic tool call internally — provider-native JSON
+ * because it forces a synthetic tool call internally - provider-native JSON
  * modes are intentionally avoided so behaviour is uniform.
  *
  * Two input modes:
  *
- * 1. `schema: EffectSchema<T>` — `.object` is decoded and typed as `T`.
+ * 1. `schema: EffectSchema<T>` - `.object` is decoded and typed as `T`.
  *    Decode failures surface as `LLMError`.
- * 2. `jsonSchema: JsonSchema.JsonSchema` — `.object` is `unknown`. Use when
+ * 2. `jsonSchema: JsonSchema.JsonSchema` - `.object` is `unknown`. Use when
  *    the schema is only available at runtime (MCP, plugin manifests). Caller validates.
  */
 export function generateObject<S extends ToolSchema<any>>(

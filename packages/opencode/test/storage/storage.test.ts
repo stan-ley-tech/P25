@@ -26,7 +26,7 @@ const scope = Effect.fnUntraced(function* () {
 
 // remap(root) rewrites any path under Global.Path.data to live under `root` instead.
 // Used by remappedFs to build an FSUtil that Storage thinks is the real global
-// data dir but actually targets a tmp dir — letting migration tests stage legacy layouts.
+// data dir but actually targets a tmp dir - letting migration tests stage legacy layouts.
 // NOTE: only the 6 methods below are intercepted. If Storage starts using a different
 // FSUtil method that touches Global.Path.data, add it here.
 function remap(root: string, file: string) {
@@ -54,7 +54,7 @@ function remappedFs(root: string) {
   ).pipe(Layer.provide(LayerNode.compile(FSUtil.node)))
 }
 
-// Layer.fresh forces a new Storage instance — without it, Effect's in-test layer cache
+// Layer.fresh forces a new Storage instance - without it, Effect's in-test layer cache
 // returns the outer testEffect's Storage (which uses the real FSUtil), not a new
 // one built on top of remappedFs.
 const remappedStorage = (root: string) =>

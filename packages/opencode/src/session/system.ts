@@ -8,7 +8,7 @@ import PROMPT_KERNEL from "./prompt/kernel.txt"
 import PROMPT_KERNEL_SUBAGENT from "./prompt/kernel-subagent.txt"
 import PROMPT_KERNEL_EXPLOIT from "./prompt/kernel-exploit.txt"
 
-// Agents whose core job is exploiting a vuln/CVE — they get the shared exploitation
+// Agents whose core job is exploiting a vuln/CVE - they get the shared exploitation
 // methodology addendum. Recon/scanner/enumerator/critic/reporter/identity/post_exploit
 // do NOT (their doctrine is elsewhere), keeping their kernel lean.
 const EXPLOIT_AGENTS = new Set(["exploiter", "exploit_dev", "webapp", "infrastructure"])

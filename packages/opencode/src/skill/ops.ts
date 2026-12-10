@@ -47,7 +47,7 @@ function assertUnderHome(home: string, target: string) {
 
 const SKILL_TEMPLATE = (name: string) => `---
 name: ${name}
-description: TODO — one sentence on when this skill should be used.
+description: TODO - one sentence on when this skill should be used.
 version: 0.1.0
 tags: []
 ---

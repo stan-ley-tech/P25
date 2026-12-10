@@ -63,7 +63,7 @@ describe("makeToolOutputSummarizer", () => {
   })
 
   test("surfaces an error result when the small model call fails (visibility, not silent)", async () => {
-    // fakeStream(null) fails when consumed — for an eligible tool this must NOT
+    // fakeStream(null) fails when consumed - for an eligible tool this must NOT
     // be swallowed; it must come back as { error } so the cause is visible.
     const s = summarizer(null)
     const out = await Effect.runPromise(s({ text: "v".repeat(9000), tool: "bash" }))

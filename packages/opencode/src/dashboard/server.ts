@@ -1,4 +1,4 @@
-// P25 Dashboard — a landing page plus a read-only web UI over engagement state,
+// P25 Dashboard - a landing page plus a read-only web UI over engagement state,
 // behind real session authentication.
 //
 // It reads the same on-disk engagement store the agents write to
@@ -10,10 +10,10 @@
 // Auth model (self-hosted, single shared secret):
 //   - The operator provisions an access password via --password or the
 //     P25_DASHBOARD_PASSWORD env var. If neither is set, a random token is
-//     generated at startup and printed once — the server is never silently open.
+//     generated at startup and printed once - the server is never silently open.
 //   - `/` (landing) and `/login` are public. The dashboard (`/app`) and every
 //     `/api/*` route require a valid session, so the "Get started" link only
-//     reaches real engagement data after sign-in — verified users only.
+//     reaches real engagement data after sign-in - verified users only.
 //   - Sessions are HMAC-signed cookies (httpOnly, SameSite=Lax) keyed by a
 //     per-process secret, with an expiry. Password comparison is constant-time.
 
@@ -192,7 +192,7 @@ function safeNext(raw: string | null): string {
 // ---------------------------------------------------------------- the server
 
 export interface DashboardHandler {
-  /** Web-standard request handler — usable by Bun.serve, a serverless function, etc. */
+  /** Web-standard request handler - usable by Bun.serve, a serverless function, etc. */
   readonly handler: (req: Request) => Promise<Response>
   /** The access password in effect (so callers can show a generated one). */
   readonly password: string
@@ -214,7 +214,7 @@ export function createHandler(opts: DashboardOptions = {}): DashboardHandler {
     const url = new URL(req.url)
     const p = url.pathname
     const authed = auth.verify(parseCookies(req)[COOKIE])
-    // Mark session cookies Secure when the request reached us over HTTPS — directly
+    // Mark session cookies Secure when the request reached us over HTTPS - directly
     // or via a TLS-terminating proxy (which sets x-forwarded-proto).
     const secureAttr =
       url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https" ? "; Secure" : ""
@@ -327,7 +327,7 @@ const SHELL_CSS = /* css */ `
 const LANDING_HTML = /* html */ `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>P25 — Penetration Testing Platform</title>
+<title>P25 - Penetration Testing Platform</title>
 <style>${SHELL_CSS}
   header{border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;gap:20px;height:60px}
@@ -368,7 +368,7 @@ const LANDING_HTML = /* html */ `<!doctype html>
   <section class="hero">
     <div class="eyebrow">AI penetration testing · self-hosted</div>
     <h1>Authorized security testing, with a memory.</h1>
-    <p class="lede">P25 coordinates specialist security agents over one shared engagement state —
+    <p class="lede">P25 coordinates specialist security agents over one shared engagement state -
       scanning, enumerating, and validating findings inside a scope you authorize. Every finding
       is evidence-backed and traceable; nothing acts outside the boundary you set.</p>
     <div class="cta">
@@ -382,22 +382,22 @@ const LANDING_HTML = /* html */ `<!doctype html>
 
   <section class="feat">
     <div>
-      <div class="k">01 — SCOPE</div>
+      <div class="k">01 - SCOPE</div>
       <h3>A hard authorization boundary</h3>
-      <p>Scope is enforced in code, deny-by-default. Out-of-scope targets are refused — a model
+      <p>Scope is enforced in code, deny-by-default. Out-of-scope targets are refused - a model
         instruction can't widen it or bypass it.</p>
     </div>
     <div>
-      <div class="k">02 — EVIDENCE</div>
+      <div class="k">02 - EVIDENCE</div>
       <h3>Findings you can trust</h3>
       <p>Confidence is derived from corroboration, not asserted. Unsupported "confirmed" findings
         are downgraded. Every finding traces to its source tool.</p>
     </div>
     <div>
-      <div class="k">03 — STATE</div>
+      <div class="k">03 - STATE</div>
       <h3>Engagements that persist</h3>
       <p>Hosts, services, findings and credentials live in one engagement state that survives
-        restarts — close the terminal, resume tomorrow.</p>
+        restarts - close the terminal, resume tomorrow.</p>
     </div>
   </section>
 
@@ -408,14 +408,14 @@ const LANDING_HTML = /* html */ `<!doctype html>
     <div class="bar"><i></i><i></i><i></i></div>
     <pre><span class="c"># connect a provider, then start an engagement</span>
 <span class="g">$</span> p25 auth login
-<span class="g">$</span> p25 <span class="c"># interactive — create engagement, set scope, assess your lab</span>
+<span class="g">$</span> p25 <span class="c"># interactive - create engagement, set scope, assess your lab</span>
 <span class="g">$</span> p25 dashboard <span class="c"># this UI, live and read-only</span></pre>
   </div>
 </main>
 
 <footer><div class="wrap">
   <span>MIT licensed · fork of PentestCode / OpenCode</span>
-  <span class="sp">⚠ Authorized testing only — you are responsible for authorization.</span>
+  <span class="sp">⚠ Authorized testing only - you are responsible for authorization.</span>
 </div></footer>
 </body></html>`
 
@@ -459,7 +459,7 @@ const DASHBOARD_HTML = /* html */ `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>P25 — Engagement Dashboard</title>
+<title>P25 - Engagement Dashboard</title>
 <style>
   :root{
     --bg:#0b0e14; --panel:#131722; --panel2:#1a1f2e; --line:#232a3b;
@@ -526,7 +526,7 @@ async function loadList(){
   const sel=document.getElementById("sel");
   if(!engagements.length){document.getElementById("app").innerHTML='<section><h2>No engagements</h2><div class="body"><p class="empty">Create one in the P25 CLI, then run an assessment. This page auto-refreshes.</p></div></section>';sel.innerHTML="";return;}
   const prev=current||engagements[0].name;
-  sel.innerHTML=engagements.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.name)+' — '+esc(e.phase)+'</option>').join("");
+  sel.innerHTML=engagements.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.name)+' - '+esc(e.phase)+'</option>').join("");
   current=engagements.some(e=>e.name===prev)?prev:engagements[0].name;
   sel.value=current;
   render();
@@ -550,8 +550,8 @@ async function render(){
     for(const v of vulns){const k=(v.severity||"info").toLowerCase();if(k in counts)counts[k]++;}
     let html="";
     html+='<div class="cards">';
-    html+=card("Phase",esc(state.current_phase||"—"));
-    html+=card("Mode",esc(state.mode||"—"));
+    html+=card("Phase",esc(state.current_phase||"-"));
+    html+=card("Mode",esc(state.mode||"-"));
     html+=card("Hosts",hostArr.length);
     html+=card("Findings",vulns.length);
     html+=card("Credentials",creds.length);
@@ -567,23 +567,23 @@ async function render(){
     if(!hostArr.length)html+='<p class="empty">No hosts discovered yet.</p>';
     else{html+='<table><thead><tr><th>Host</th><th>OS</th><th>Services</th></tr></thead><tbody>';
       for(const h of hostArr){const svc=(h.services||[]).map(s=>esc((s.port||"?")+"/"+(s.protocol||"tcp")+" "+(s.name||s.service||"")+(s.version?(" "+s.version):""))).join("<br>");
-        html+='<tr><td>'+esc(h.ip||h.hostname||"?")+(h.hostname&&h.ip?'<br><span class="mono">'+esc(h.hostname)+'</span>':'')+'</td><td>'+esc(h.os||"—")+'</td><td>'+(svc||'<span class="mono">—</span>')+'</td></tr>';}
+        html+='<tr><td>'+esc(h.ip||h.hostname||"?")+(h.hostname&&h.ip?'<br><span class="mono">'+esc(h.hostname)+'</span>':'')+'</td><td>'+esc(h.os||"-")+'</td><td>'+(svc||'<span class="mono">-</span>')+'</td></tr>';}
       html+='</tbody></table>';}
     html+='</div></section>';
     html+='<section><h2>Findings</h2><div class="body">';
     if(!vulns.length)html+='<p class="empty">No findings recorded.</p>';
     else{html+='<table><thead><tr><th>Severity</th><th>Title</th><th>Host</th><th>Status</th><th>Conf.</th></tr></thead><tbody>';
-      for(const v of vulns){html+='<tr><td><span class="pill '+sevClass(v.severity)+'">'+esc(v.severity||"info")+'</span></td><td>'+esc(v.title||v.name||"—")+'</td><td>'+esc(v.host||"—")+'</td><td class="'+stClass(v.status)+'">'+esc(v.status||"observed")+'</td><td>'+esc(v.confidence!=null?Number(v.confidence).toFixed(2):"—")+'</td></tr>';}
+      for(const v of vulns){html+='<tr><td><span class="pill '+sevClass(v.severity)+'">'+esc(v.severity||"info")+'</span></td><td>'+esc(v.title||v.name||"-")+'</td><td>'+esc(v.host||"-")+'</td><td class="'+stClass(v.status)+'">'+esc(v.status||"observed")+'</td><td>'+esc(v.confidence!=null?Number(v.confidence).toFixed(2):"-")+'</td></tr>';}
       html+='</tbody></table>';}
     html+='</div></section>';
     html+='<section><h2>Credentials <span class="muted">(secrets redacted)</span></h2><div class="body">';
     if(!creds.length)html+='<p class="empty">No credentials captured.</p>';
     else{html+='<table><thead><tr><th>Username</th><th>Type</th><th>Domain</th><th>Value</th></tr></thead><tbody>';
-      for(const c of creds){html+='<tr><td>'+esc(c.username||"—")+'</td><td>'+esc(c.type||"—")+'</td><td>'+esc(c.domain||"—")+'</td><td class="mono">'+esc(c.password||c.hash||c.secret||"—")+'</td></tr>';}
+      for(const c of creds){html+='<tr><td>'+esc(c.username||"-")+'</td><td>'+esc(c.type||"-")+'</td><td>'+esc(c.domain||"-")+'</td><td class="mono">'+esc(c.password||c.hash||c.secret||"-")+'</td></tr>';}
       html+='</tbody></table>';}
     html+='</div></section>';
     if(objectives.length){html+='<section><h2>Objectives</h2><div class="body"><table><tbody>';
-      for(const o of objectives){html+='<tr><td>'+esc(o.description||o.name||"—")+'</td><td><span class="pill '+stClass(o.status)+'">'+esc(o.status||"")+'</span></td></tr>';}
+      for(const o of objectives){html+='<tr><td>'+esc(o.description||o.name||"-")+'</td><td><span class="pill '+stClass(o.status)+'">'+esc(o.status||"")+'</span></td></tr>';}
       html+='</tbody></table></div></section>';}
     const {findings}=await getJSON("/api/engagements/"+encodeURIComponent(current)+"/findings");
     html+='<section><h2>findings.md</h2><div class="body"><pre>'+(findings?esc(findings):'<span class="empty">empty</span>')+'</pre></div></section>';

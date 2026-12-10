@@ -28,7 +28,7 @@ function stringValue(value: unknown): string | undefined {
 // Live list of the root session's subagents, always visible at the bottom.
 // Click a row to open that subagent's session and watch its actions in real
 // time. Derived entirely from data the TUI already syncs (task tool parts +
-// child session busy/idle status) — no new server/event plumbing.
+// child session busy/idle status) - no new server/event plumbing.
 export function SubagentBar() {
   const route = useRouteData("session")
   const sync = useSync()
@@ -56,10 +56,10 @@ export function SubagentBar() {
   }
 
   const subagents = createMemo<Entry[]>(() => {
-    // Derive from CHILD SESSIONS, not from `task` tool parts. Both spawn paths —
+    // Derive from CHILD SESSIONS, not from `task` tool parts. Both spawn paths -
     // the manual `task` tool and the deterministic orchestrator (which dispatches
     // from inside a single `task_graph` call, so there is no per-subagent `task`
-    // part) — create a child session titled "<desc> (@<agent> subagent)". Keying
+    // part) - create a child session titled "<desc> (@<agent> subagent)". Keying
     // off child sessions makes the bar work for either, and matches how the nav
     // and session tree already enumerate children (routes/session/index.tsx).
     const rootID = route.sessionID
@@ -69,7 +69,7 @@ export function SubagentBar() {
       const agentMatch = child.title?.match(/@(\w+) subagent/)
       if (!agentMatch) continue // only real subagent sessions, not hidden utility ones
       // Child-session liveness is the source of truth for "running": a present
-      // session_status entry means busy (idle deletes it — see session/status.ts).
+      // session_status entry means busy (idle deletes it - see session/status.ts).
       const childStatus = sync.data.session_status[child.id]
       const childActive = childStatus !== undefined && childStatus.type !== "idle"
       if (!childActive) continue // bar tracks in-flight work only; finished ones drop
@@ -107,7 +107,7 @@ export function SubagentBar() {
           flexDirection="column"
         >
           <text fg={theme.textMuted}>
-            Subagents ({subagents().length} running) — click to view
+            Subagents ({subagents().length} running) - click to view
           </text>
           <For each={shown()}>
             {(entry) => (

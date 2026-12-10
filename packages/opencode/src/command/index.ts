@@ -192,7 +192,7 @@ const layer = Layer.effect(
 
       commands[Default.REFLECT] = {
         name: Default.REFLECT,
-        description: "reflect on engagement — extract learned skills and knowledge [engagement_name]",
+        description: "reflect on engagement - extract learned skills and knowledge [engagement_name]",
         source: "command",
         template: PROMPT_REFLECT,
         subtask: true,

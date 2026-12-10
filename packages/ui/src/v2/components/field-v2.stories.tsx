@@ -20,7 +20,7 @@ Composable field layout for TextInput, Textarea, and InlineInput v2.
 </Field>
 \`\`\`
 
-Omit \`Field.Control\` and place the input directly inside \`Field\` — a11y props are merged automatically.
+Omit \`Field.Control\` and place the input directly inside \`Field\` - a11y props are merged automatically.
 
 ### API
 - \`Field\`: \`invalid\` propagates to the control.

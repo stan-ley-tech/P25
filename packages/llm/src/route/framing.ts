@@ -7,10 +7,10 @@ import type { LLMError } from "../schema"
  *
  * `Framing` is the byte-stream-shaped seam between transport and protocol:
  *
- * - SSE (`Framing.sse`) — UTF-8 decode the body, run the SSE channel decoder,
+ * - SSE (`Framing.sse`) - UTF-8 decode the body, run the SSE channel decoder,
  *   drop empty / `[DONE]` keep-alives. Each emitted frame is the JSON `data:`
  *   payload of one event.
- * - AWS event stream — length-prefixed binary frames with CRC checksums.
+ * - AWS event stream - length-prefixed binary frames with CRC checksums.
  *   Each emitted frame is one parsed binary event record.
  *
  * The frame type is opaque to this layer; the protocol's `decode` step turns

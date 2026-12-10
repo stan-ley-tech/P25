@@ -32,7 +32,7 @@ describe("OpenAI Chat route", () => {
   it.effect("prepares OpenAI Chat payload", () =>
     Effect.gen(function* () {
       // Pass the OpenAIChat payload type so `prepared.body` is statically
-      // typed to the route's native shape — the assertions below read field
+      // typed to the route's native shape - the assertions below read field
       // names without `unknown` casts.
       const prepared = yield* LLMClient.prepare<OpenAIChat.OpenAIChatBody>(request)
       const _typed: { readonly model: string; readonly stream: true } = prepared.body

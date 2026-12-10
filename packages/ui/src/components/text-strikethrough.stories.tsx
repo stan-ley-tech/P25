@@ -192,10 +192,10 @@ export default {
       description: {
         component: `### Animated Strikethrough Variants
 
-- **A** — scaleX line at 50% (single line only)
-- **D** — background-image line (single line only)
-- **E** — grid stacking + clip-path (container %)
-- **F** — grid stacking + clip-path mapped to text width (the real component)`,
+- **A** - scaleX line at 50% (single line only)
+- **D** - background-image line (single line only)
+- **E** - grid stacking + clip-path (container %)
+- **F** - grid stacking + clip-path mapped to text width (the real component)`,
       },
     },
   },
@@ -213,7 +213,7 @@ export const Playground = {
         </button>
 
         <div style={card}>
-          <div style={heading}>F — grid stacking + clip mapped to text width (THE COMPONENT)</div>
+          <div style={heading}>F - grid stacking + clip mapped to text width (THE COMPONENT)</div>
           <TextStrikethrough
             active={active()}
             text={TEXT_SHORT}
@@ -243,7 +243,7 @@ export const Playground = {
         </div>
 
         <div style={card}>
-          <div style={heading}>F (inline) — same but just inline variants</div>
+          <div style={heading}>F (inline) - same but just inline variants</div>
           <VariantF active={active()} text={TEXT_SHORT} />
           <div style={{ "margin-top": "12px" }} />
           <VariantF active={active()} text={TEXT_MED} />
@@ -252,7 +252,7 @@ export const Playground = {
         </div>
 
         <div style={card}>
-          <div style={heading}>E — grid stacking + clip-path (container %)</div>
+          <div style={heading}>E - grid stacking + clip-path (container %)</div>
           <VariantE active={active()} text={TEXT_SHORT} />
           <div style={{ "margin-top": "12px" }} />
           <VariantE active={active()} text={TEXT_MED} />
@@ -261,14 +261,14 @@ export const Playground = {
         </div>
 
         <div style={card}>
-          <div style={heading}>A — scaleX line at 50%</div>
+          <div style={heading}>A - scaleX line at 50%</div>
           <VariantA active={active()} text={TEXT_SHORT} />
           <div style={{ "margin-top": "12px" }} />
           <VariantA active={active()} text={TEXT_LONG} />
         </div>
 
         <div style={card}>
-          <div style={heading}>D — background-image line</div>
+          <div style={heading}>D - background-image line</div>
           <VariantD active={active()} text={TEXT_SHORT} />
           <div style={{ "margin-top": "12px" }} />
           <VariantD active={active()} text={TEXT_LONG} />

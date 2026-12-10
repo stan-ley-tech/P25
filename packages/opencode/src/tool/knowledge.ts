@@ -29,7 +29,7 @@ function parseJSON(raw: string | undefined, label: string): { ok: true; value: a
   try {
     return { ok: true, value: JSON.parse(raw) }
   } catch (e) {
-    return { ok: false, error: `${label}: invalid JSON in data parameter — ${e instanceof Error ? e.message : String(e)}` }
+    return { ok: false, error: `${label}: invalid JSON in data parameter - ${e instanceof Error ? e.message : String(e)}` }
   }
 }
 
@@ -61,7 +61,7 @@ export const KnowledgeTool = Tool.define(
                 for (const e of effectiveness) {
                   const rate = e.attempts > 0 ? ((e.successes / e.attempts) * 100).toFixed(0) : "0"
                   lines.push(
-                    `  ${e.tool}/${e.technique} on ${e.service_fingerprint}: ${rate}% (${e.successes}/${e.attempts})${e.notes ? ` — ${e.notes}` : ""}`,
+                    `  ${e.tool}/${e.technique} on ${e.service_fingerprint}: ${rate}% (${e.successes}/${e.attempts})${e.notes ? ` - ${e.notes}` : ""}`,
                   )
                 }
               }
@@ -112,7 +112,7 @@ export const KnowledgeTool = Tool.define(
               return {
                 title: "Recorded effectiveness",
                 metadata: { tool: entry.tool, technique: entry.technique } as Record<string, unknown>,
-                output: `Recorded: ${entry.tool}/${entry.technique} on ${entry.service_fingerprint} — ${rate}% (${entry.successes ?? 0}/${entry.attempts ?? 1}).`,
+                output: `Recorded: ${entry.tool}/${entry.technique} on ${entry.service_fingerprint} - ${rate}% (${entry.successes ?? 0}/${entry.attempts ?? 1}).`,
               }
             }
 
@@ -141,7 +141,7 @@ export const KnowledgeTool = Tool.define(
               return {
                 title: "Recorded FP pattern",
                 metadata: { id: entry.id } as Record<string, unknown>,
-                output: `Recorded FP: "${entry.vuln_pattern}" from ${entry.reporting_tool} — ${entry.reason}.`,
+                output: `Recorded FP: "${entry.vuln_pattern}" from ${entry.reporting_tool} - ${entry.reason}.`,
               }
             }
 

@@ -7,20 +7,20 @@ import { ProviderFailureClassification } from "./errors"
 /**
  * Token usage reported by an LLM provider.
  *
- * **Inclusive totals** (match AI SDK / OpenAI / LangChain convention — a
+ * **Inclusive totals** (match AI SDK / OpenAI / LangChain convention - a
  * reader from any of those ecosystems sees the number they expect):
  *
- * - `inputTokens` — total prompt tokens, *including* cached reads/writes.
- * - `outputTokens` — total output tokens, *including* reasoning.
- * - `totalTokens` — provider-supplied total, or `inputTokens + outputTokens`.
+ * - `inputTokens` - total prompt tokens, *including* cached reads/writes.
+ * - `outputTokens` - total output tokens, *including* reasoning.
+ * - `totalTokens` - provider-supplied total, or `inputTokens + outputTokens`.
  *
  * **Non-overlapping breakdown** (every field is independently meaningful;
  * consumers never have to subtract):
  *
- * - `nonCachedInputTokens` — the "fresh" portion of the prompt.
- * - `cacheReadInputTokens` — input tokens served from cache.
- * - `cacheWriteInputTokens` — input tokens written to cache.
- * - `reasoningTokens` — subset of `outputTokens` spent on hidden reasoning.
+ * - `nonCachedInputTokens` - the "fresh" portion of the prompt.
+ * - `cacheReadInputTokens` - input tokens served from cache.
+ * - `cacheWriteInputTokens` - input tokens written to cache.
+ * - `reasoningTokens` - subset of `outputTokens` spent on hidden reasoning.
  *
  * **Invariant**: `nonCachedInputTokens + cacheReadInputTokens +
  * cacheWriteInputTokens = inputTokens`, and `reasoningTokens ≤ outputTokens`.
@@ -28,7 +28,7 @@ import { ProviderFailureClassification } from "./errors"
  * with `Math.max(0, …)` clamping for defense against provider bugs. Because
  * every breakdown field is stored independently, downstream consumers can
  * read whatever they need (cost-by-category, context-pressure, AI-SDK-style
- * inclusive total) without ever subtracting — eliminating the underflow
+ * inclusive total) without ever subtracting - eliminating the underflow
  * class of bug where a clamped difference would silently store the wrong
  * value.
  *
@@ -41,11 +41,11 @@ import { ProviderFailureClassification } from "./errors"
  *   non-cached only); mapper sums to derive the inclusive `inputTokens`.
  *   Anthropic does *not* break extended-thinking out of `output_tokens`, so
  *   `reasoningTokens` is `undefined` and `outputTokens` carries the
- *   combined total — a documented limitation of the Anthropic API.
+ *   combined total - a documented limitation of the Anthropic API.
  *
- * `providerMetadata` always carries the provider's raw usage payload —
+ * `providerMetadata` always carries the provider's raw usage payload -
  * keyed by provider name (`{ openai: ... }`, `{ anthropic: ... }`, etc.)
- * — for fields we don't normalize and for billing-level audit trails.
+ * - for fields we don't normalize and for billing-level audit trails.
  * Matches the same escape-hatch field on `LLMEvent`.
  */
 export class Usage extends Schema.Class<Usage>("LLM.Usage")({
@@ -59,7 +59,7 @@ export class Usage extends Schema.Class<Usage>("LLM.Usage")({
   providerMetadata: Schema.optional(ProviderMetadata),
 }) {
   /**
-   * Visible output tokens — `outputTokens` minus `reasoningTokens`, clamped
+   * Visible output tokens - `outputTokens` minus `reasoningTokens`, clamped
    * to zero. The one place subtraction happens in this contract; the clamp
    * means a provider reporting `reasoningTokens > outputTokens` produces a
    * harmless zero rather than a negative that crashes downstream schemas.
@@ -309,7 +309,7 @@ export class PreparedRequest extends Schema.Class<PreparedRequest>("LLM.Prepared
  * request will resolve to and wants its native shape statically exposed
  * (debug UIs, request previews, plan rendering).
  *
- * The runtime body is identical — the route still emits `body: unknown` — so
+ * The runtime body is identical - the route still emits `body: unknown` - so
  * this is a type-level assertion the caller makes about what they expect to
  * find. The prepare runtime does not validate the assertion.
  */

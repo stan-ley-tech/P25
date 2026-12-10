@@ -97,7 +97,7 @@ describe("P25 end-to-end deterministic pipeline", () => {
       const fixture = startFixture()
       try {
         // 1. Engagement + authorized scope (loopback only). Scope targets are set
-        // through the authorized state path (save), not updateScope — the store
+        // through the authorized state path (save), not updateScope - the store
         // deliberately refuses direct `targets` writes to prevent self-widening.
         const created = yield* store.create(ENG)
         yield* store.save({ ...created, scope: { ...created.scope, targets: ["127.0.0.1"], excludes: [] } })

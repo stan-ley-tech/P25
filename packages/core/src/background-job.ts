@@ -111,7 +111,7 @@ function errorText(error: unknown) {
 }
 
 // Finished jobs (completed/error/cancelled) are kept only as a short tail so
-// consumers can still report "recently finished" work — without this the map
+// consumers can still report "recently finished" work - without this the map
 // grows unbounded for the life of the process and every finished subagent
 // lingers forever in <live-subagents> and `state_query subagents`. Running jobs
 // are never pruned. Waiters resolve via the `done` Deferred (settle time), not a

@@ -605,7 +605,7 @@ export const githubRun = Effect.fn("Cli.github.run")(function* (args: { event?: 
         const { dirty, uncommittedChanges, switched } = await branchIsDirty(head, branch)
         if (switched) {
           // Agent switched branches (likely created its own branch/PR).
-          // Don't push the stale infrastructure branch — just comment.
+          // Don't push the stale infrastructure branch - just comment.
           await createComment(`${response}${footer({ image: true })}`)
           await removeReaction(commentType)
         } else if (dirty) {

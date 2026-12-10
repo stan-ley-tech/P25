@@ -13,8 +13,8 @@ is wrong. The shapes below cover the common surface area, but they are a
 
 ## Full schema reference
 
-The authoritative list of every config option — with field types, enums,
-defaults, and descriptions — lives in the published JSON Schema:
+The authoritative list of every config option - with field types, enums,
+defaults, and descriptions - lives in the published JSON Schema:
 
 **<https://opencode.ai/config.json>**
 
@@ -61,7 +61,7 @@ Every field is optional.
   "$schema": "https://opencode.ai/config.json",
   "username": "string",
   "model": "provider/model-id",
-  "small_model": "provider/model-id",   // cheap model for mechanical work — see note below
+  "small_model": "provider/model-id",   // cheap model for mechanical work - see note below
 
   "default_agent": "agent-name",
   "shell": "/bin/zsh",
@@ -151,7 +151,7 @@ Every field is optional.
 Shape notes worth being explicit about:
 
 - `model` always carries a provider prefix: `"anthropic/claude-sonnet-4-6"`.
-- `small_model` is a cheap model used ONLY for mechanical side-work — session titles and digesting large raw `bash` outputs (nmap/nuclei/gobuster dumps) before they enter the transcript. It NEVER runs agent reasoning: the coordinator and every subagent always think on `model`. The raw output is kept retrievable by ref, so the strategist can pull ground truth if a digest is thin. **Auto-selection stays inside your provider** — it picks a small model from your provider's own gemini-flash / gpt-nano / claude-haiku family and never crosses to another provider. If your provider has none of those families (e.g. z.ai / GLM), auto-selection finds nothing and the offload is simply skipped — set `small_model` explicitly to enable it, e.g. `"zai/glm-4.5-air"` (a cheaper model on the same plan; no second provider/auth needed).
+- `small_model` is a cheap model used ONLY for mechanical side-work - session titles and digesting large raw `bash` outputs (nmap/nuclei/gobuster dumps) before they enter the transcript. It NEVER runs agent reasoning: the coordinator and every subagent always think on `model`. The raw output is kept retrievable by ref, so the strategist can pull ground truth if a digest is thin. **Auto-selection stays inside your provider** - it picks a small model from your provider's own gemini-flash / gpt-nano / claude-haiku family and never crosses to another provider. If your provider has none of those families (e.g. z.ai / GLM), auto-selection finds nothing and the offload is simply skipped - set `small_model` explicitly to enable it, e.g. `"zai/glm-4.5-air"` (a cheaper model on the same plan; no second provider/auth needed).
 - `skills` is an object with `paths` and/or `urls`, not an array.
 - `references` is an object keyed by alias. Each value is a local path, Git repository, or string shorthand.
 - `agent` is an object keyed by agent name, not an array.
@@ -303,7 +303,7 @@ model: anthropic/claude-sonnet-4-6
 (command body in markdown: the prompt p25 runs, with $ARGUMENTS for the user's input)
 ```
 
-- `template` is the command body — everything below the frontmatter — and is required: it is the prompt p25 runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
+- `template` is the command body - everything below the frontmatter - and is required: it is the prompt p25 runs when the command is invoked. Do not also put a `template:` key in the frontmatter.
 - `$ARGUMENTS` is replaced with everything the user typed after the command; `$1`, `$2`, … pull individual positional arguments.
 - Optional: `description`, `agent`, `model`, `variant`, `subtask`.
 
@@ -451,4 +451,4 @@ When a user's config is broken and p25 won't start, these env vars help:
   hatches above so they can edit from inside p25 without breaking their
   session.
 - After saving any config change, remind the user to quit and restart p25
-  — running sessions keep using the already-loaded config.
+  - running sessions keep using the already-loaded config.

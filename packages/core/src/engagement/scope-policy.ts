@@ -1,4 +1,4 @@
-// Scope authorization policy — pure decision functions shared by every tool
+// Scope authorization policy - pure decision functions shared by every tool
 // that can send traffic to a target. Keeping the policy here (not inline in each
 // tool) makes it a single, testable authorization boundary. These functions take
 // already-computed facts (the mode, whether a scope is defined, whether the

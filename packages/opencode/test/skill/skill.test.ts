@@ -63,7 +63,7 @@ Body for ${name}.
 
 // Exercises the global skills home (~/.p25/skills) layering. global.home
 // is fixed at layer-construction to the ambient OPENCODE_TEST_HOME (preload.ts),
-// and withHome can't retroactively change it — so fixtures are written under
+// and withHome can't retroactively change it - so fixtures are written under
 // that ambient home and removed afterward. Assertions run in a fresh tmp
 // instance (unrelated cwd) so only the global home tree is under test.
 // `write` creates <home>/.p25/skills/<rel>/SKILL.md.

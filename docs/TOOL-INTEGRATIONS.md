@@ -2,7 +2,7 @@
 
 P25's agents work with external security tooling through a deliberate split:
 
-> **Most built-in tools parse the output of external binaries — they do not run
+> **Most built-in tools parse the output of external binaries - they do not run
 > the binaries themselves.** The agent runs the binary (nmap, nuclei, gobuster,
 > sqlmap, NetExec, SharpHound, etc.) through the generic `bash`/`shell` tool, then
 > pipes that output into a P25 parser tool, which normalizes it and persists
@@ -45,11 +45,11 @@ Generic non-security tools are also registered: `shell` (the command runner),
 `read`, `write`, `edit`, `glob`, `grep`, `task`, `webfetch`, `websearch`,
 `skill`, `question`, and `plan`.
 
-## `inject_probe` — the one live HTTP attacker
+## `inject_probe` - the one live HTTP attacker
 
 `packages/opencode/src/tool/inject-probe.ts` sends real HTTP requests carrying
 closed, fixed payload sets across injection classes (XSS, SSTI, command
-injection, SQLi, NoSQLi, LFI, SSRF, LDAP, XPath — see the `PAYLOADS` table at
+injection, SQLi, NoSQLi, LFI, SSRF, LDAP, XPath - see the `PAYLOADS` table at
 `inject-probe.ts:23-118`). It has hard limits: at most `MAX_REQUESTS = 120`
 requests and a `REQUEST_TIMEOUT` of 30s per request (`inject-probe.ts:11-12`).
 
@@ -62,7 +62,7 @@ scope is defined, an out-of-scope URL is blocked in all modes except `free`, and
 the tool returns a refusal having sent zero requests. The comment in the source
 states this boundary "cannot be overridden by an LLM instruction."
 
-## `ensure_tools` — detection and optional install
+## `ensure_tools` - detection and optional install
 
 `packages/opencode/src/tool/ensure-tools.ts` maintains a registry of known
 security tools (`TOOLS`, `ensure-tools.ts:5-111`) with per-tool install commands

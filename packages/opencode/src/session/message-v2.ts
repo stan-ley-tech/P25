@@ -301,7 +301,7 @@ export const toModelMessagesEffect = Effect.fnUntraced(function* (
                 : undefined
             const outputText = part.state.time.compacted
               ? prunedRef
-                ? `[Old tool result cleared to save context — full output saved to ${prunedRef}; read it if you need the detail]`
+                ? `[Old tool result cleared to save context - full output saved to ${prunedRef}; read it if you need the detail]`
                 : "[Old tool result content cleared]"
               : truncateToolOutput(part.state.output, options?.toolOutputMaxChars)
             const attachments = part.state.time.compacted || options?.stripMedia ? [] : (part.state.attachments ?? [])
@@ -517,7 +517,7 @@ export function parts(messageID: MessageID) {
 /**
  * Batch "last activity" clock per session = MAX(part.time_created). Parts are
  * written incrementally as a session's subagent works (projector PartUpdated), so
- * this is a LIVE signal of whether a subagent is still producing output — the
+ * this is a LIVE signal of whether a subagent is still producing output - the
  * stall-watchdog uses it to tell a WORKING-but-slow task from a genuinely hung one.
  * Returns sessionID → epoch ms; sessions with no parts are absent from the map.
  */
@@ -619,7 +619,7 @@ export const filterCompactedEffect = Effect.fnUntraced(function* (sessionID: Ses
 // is monotonic via MessageID.ascending) so a pre-compaction overflowing tail
 // assistant doesn't get mistaken for the most recent turn. tasks are
 // compaction/subtask parts attached to user messages newer than the latest
-// finished assistant — i.e. unprocessed work.
+// finished assistant - i.e. unprocessed work.
 export function latest(msgs: WithParts[]) {
   let user: User | undefined
   let assistant: Assistant | undefined

@@ -5,7 +5,7 @@ const docs = `### Overview
 Single-select segmented control with **custom state** and native \`<button type="button">\` segments.
 
 ### Accessibility (toggle group style)
-- Root: \`role="group"\` — pass \`aria-label\` or \`aria-labelledby\` (standard div attributes).
+- Root: \`role="group"\` - pass \`aria-label\` or \`aria-labelledby\` (standard div attributes).
 - Segments: \`aria-pressed\` reflects selection; \`data-pressed\` is set for styling.
 - **Arrow Left / Right** move focus between enabled segments; **Home** / **End** focus first / last enabled segment.
 

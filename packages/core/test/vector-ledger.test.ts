@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { toVectorLedger } from "../src/engagement/schema"
 
-// #1 vector-ledger — the coordinator's compact strategic board (pure render).
+// #1 vector-ledger - the coordinator's compact strategic board (pure render).
 const state: any = {
   hosts: {
     "10.0.0.1": {
@@ -41,12 +41,12 @@ describe("#1 toVectorLedger", () => {
     expect(out).toContain("10.0.0.1")
     expect(out).toContain("OWNED-root")
     expect(out).toContain("⚡signal") // recent change touched .1
-    expect(out).toContain("! confirmed — Dubbo deser RCE") // HOT → finish/escalate
-    expect(out).toContain("? suspected — maybe LFI")
+    expect(out).toContain("! confirmed - Dubbo deser RCE") // HOT → finish/escalate
+    expect(out).toContain("? suspected - maybe LFI")
     expect(out).toContain("· untried:") // .3 has open services, no access
     expect(out).toContain("DEAD")
     expect(out).toContain("redis unauth")
-    expect(out).not.toContain("still probing") // 'attempted' is NOT dead — omit from DEAD list
+    expect(out).not.toContain("still probing") // 'attempted' is NOT dead - omit from DEAD list
   })
 
   test("no signal when recent changes don't touch a host", () => {

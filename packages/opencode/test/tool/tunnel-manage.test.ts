@@ -62,10 +62,10 @@ describe("#22 command injection prevention", () => {
   })
 })
 
-// #2b: the reliable pivot recipe. A chisel plan must be COMPLETE and runnable —
+// #2b: the reliable pivot recipe. A chisel plan must be COMPLETE and runnable -
 // attacker IP filled (no placeholder), binary staged through a constrained RCE, a
-// reverse SOCKS on our port, and a verify step — otherwise the pivot dies in the field.
-describe("#2b buildTunnelCommand — reliable pivot recipe", () => {
+// reverse SOCKS on our port, and a verify step - otherwise the pivot dies in the field.
+describe("#2b buildTunnelCommand - reliable pivot recipe", () => {
   test("chisel: fills attacker IP, stages the binary, exposes SOCKS, verifies", () => {
     const out = buildTunnelCommand("chisel", "172.50.1.18", undefined, 9050, "10.10.14.9", "chisel").join("\n")
     expect(out).toContain("10.10.14.9:8000") // attacker IP filled into the reverse server

@@ -35,7 +35,7 @@ export const Parameters = Schema.Struct({
     "goal",
   ]).annotate({
     description:
-      "Type of query: summary, hosts, vulns, creds, scope, phase, flags, tasks, host, full, engagements, objectives, domain, changelog, diff, relationships, decisions, alerts, sessions (live shells/tunnels), segments (network), ooda (full situation-awareness context), wordlists (used wordlists per target:port), resolved_vectors (settled attack vectors — check before opening a vector; filter by status attempted|confirmed|resolved|blocked or a target substring), subagents (REAL running/finished subagent processes for this session — the source of truth, unlike task_graph status), artifacts (reusable weapons/loot/scripts recorded this engagement — INVOKE a recorded exploit instead of re-deriving its payload), goal (current engagement goal)",
+      "Type of query: summary, hosts, vulns, creds, scope, phase, flags, tasks, host, full, engagements, objectives, domain, changelog, diff, relationships, decisions, alerts, sessions (live shells/tunnels), segments (network), ooda (full situation-awareness context), wordlists (used wordlists per target:port), resolved_vectors (settled attack vectors - check before opening a vector; filter by status attempted|confirmed|resolved|blocked or a target substring), subagents (REAL running/finished subagent processes for this session - the source of truth, unlike task_graph status), artifacts (reusable weapons/loot/scripts recorded this engagement - INVOKE a recorded exploit instead of re-deriving its payload), goal (current engagement goal)",
   }),
   filter: Schema.optional(Schema.String).annotate({
     description: "Filter: IP for host query, severity for vulns, engagement name for details",
@@ -94,7 +94,7 @@ export const StateQueryTool = Tool.define(
                 title: "Subagents",
                 metadata: { count: 0 },
                 output:
-                  "No subagents running or recently finished this session. (task_graph 'dispatched' status does NOT mean a subagent is running — you must launch one with the task tool.)",
+                  "No subagents running or recently finished this session. (task_graph 'dispatched' status does NOT mean a subagent is running - you must launch one with the task tool.)",
               }
             }
             const running = jobs.filter((j) => j.status === "running")
@@ -435,12 +435,12 @@ export const StateQueryTool = Tool.define(
               const lines = filtered.map((v) => {
                 const n = v.attempts && v.attempts > 1 ? ` x${v.attempts}` : ""
                 const by = v.tested_by ? ` by:${v.tested_by}` : ""
-                const why = v.status === "blocked" && v.revisit_when ? ` (revisit: ${v.revisit_when})` : v.evidence ? ` — ${v.evidence}` : ""
+                const why = v.status === "blocked" && v.revisit_when ? ` (revisit: ${v.revisit_when})` : v.evidence ? ` - ${v.evidence}` : ""
                 const head = `  [${v.status.toUpperCase()}] ${v.target} :: ${v.vector}${n}${by}${why}`
                 const log = (v.attempt_log ?? [])
                   .map((a) => {
                     const icon = a.outcome === "success" ? "✓" : a.outcome === "partial" ? "~" : "✗"
-                    return `      ${icon} ${a.technique}${a.detail ? ` — ${a.detail}` : ""}`
+                    return `      ${icon} ${a.technique}${a.detail ? ` - ${a.detail}` : ""}`
                   })
                   .join("\n")
                 return log ? `${head}\n${log}` : head
@@ -504,7 +504,7 @@ export const StateQueryTool = Tool.define(
               const lines = sessions.map((s) => {
                 const port = s.port ? `:${s.port}` : ""
                 const tunnel = s.local_port ? ` local:${s.local_port}→${s.remote_target ?? "?"}` : ""
-                return `  [${s.session_type.toUpperCase()}] ${s.id}: ${s.host_ip}${port} as ${s.username ?? "?"}${tunnel}${s.pid ? ` pid:${s.pid}` : ""}\n    since ${s.established_at}${s.details ? ` — ${s.details}` : ""}`
+                return `  [${s.session_type.toUpperCase()}] ${s.id}: ${s.host_ip}${port} as ${s.username ?? "?"}${tunnel}${s.pid ? ` pid:${s.pid}` : ""}\n    since ${s.established_at}${s.details ? ` - ${s.details}` : ""}`
               })
               return {
                 title: "Sessions",

@@ -29,7 +29,7 @@ export const RETRY_MAX_DELAY_NO_HEADERS = 30_000 // 30 seconds
 export const RETRY_MAX_DELAY = 2_147_483_647 // max 32-bit signed integer for setTimeout
 
 // D1: bound retries. Retryable (rate-limit / overload / 5xx) errors otherwise
-// retry INDEFINITELY, and every attempt re-sends the FULL context — a large,
+// retry INDEFINITELY, and every attempt re-sends the FULL context - a large,
 // silent budget drain during a long run (dev.9 burned quota this way). Cap both
 // attempt count AND total elapsed wall-time, then fail the call cleanly so the
 // error surfaces instead of looping forever. Env-tunable for long benches.
@@ -196,7 +196,7 @@ export function policy(opts: {
       const error = opts.parse(meta.input)
       const retry = retryable(error, opts.provider)
       if (!retry) return Cause.done(meta.attempt)
-      // D1: give up once the attempt cap or total-time budget is exceeded —
+      // D1: give up once the attempt cap or total-time budget is exceeded -
       // stop retrying and let the error propagate (same as a non-retryable one).
       if (meta.attempt >= RETRY_MAX_ATTEMPTS || Date.now() - startMs >= RETRY_MAX_ELAPSED_MS) {
         return Cause.done(meta.attempt)

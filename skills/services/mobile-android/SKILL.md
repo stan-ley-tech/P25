@@ -1,24 +1,24 @@
 ---
 name: svc-mobile-android
-description: Android APK static analysis — OWASP Mobile Top 10, Retrofit API audit, transport security, smali reading, component export, auth flow analysis. Use when target is an APK/Android app. Triggers - APK, Android, mobile app, decompiled, smali, jadx, apktool.
+description: Android APK static analysis - OWASP Mobile Top 10, Retrofit API audit, transport security, smali reading, component export, auth flow analysis. Use when target is an APK/Android app. Triggers - APK, Android, mobile app, decompiled, smali, jadx, apktool.
 ---
 
-# Android APK Static Analysis — Full Methodology
+# Android APK Static Analysis - Full Methodology
 
-Load this skill when the target is an Android APK (decompiled or not). This covers SAST — for dynamic testing (Frida, MITM), combine with `playbook-webapp`.
+Load this skill when the target is an Android APK (decompiled or not). This covers SAST - for dynamic testing (Frida, MITM), combine with `playbook-webapp`.
 
-## Task Decomposition — MANDATORY
+## Task Decomposition - MANDATORY
 
 An APK audit is NOT one grep job. Decompose into these independent tasks (run in parallel):
 
-1. **API Security Audit** — read ALL Retrofit/API interface files, find sensitive data in URLs
-2. **Transport Security** — network_security_config, certificate pinning, cleartext
-3. **Auth Flow Analysis** — full auth chain, session management, token handling
-4. **Component Security** — exported activities/receivers/providers/services, intent filters, deep links
-5. **Build Hygiene** — debug flags, dev tools in production, staging endpoints, logging
-6. **Secrets & Crypto** — hardcoded keys (but FILTER non-issues — see Known Non-Vulns below)
-7. **Data Storage** — SharedPreferences, Room/SQLite, file storage, backup flags
-8. **Root/Tamper Detection** — what's present AND what's MISSING
+1. **API Security Audit** - read ALL Retrofit/API interface files, find sensitive data in URLs
+2. **Transport Security** - network_security_config, certificate pinning, cleartext
+3. **Auth Flow Analysis** - full auth chain, session management, token handling
+4. **Component Security** - exported activities/receivers/providers/services, intent filters, deep links
+5. **Build Hygiene** - debug flags, dev tools in production, staging endpoints, logging
+6. **Secrets & Crypto** - hardcoded keys (but FILTER non-issues - see Known Non-Vulns below)
+7. **Data Storage** - SharedPreferences, Room/SQLite, file storage, backup flags
+8. **Root/Tamper Detection** - what's present AND what's MISSING
 
 ## How to Read Decompiled Code
 
@@ -32,30 +32,30 @@ sget-object v0, Lcom/example/Config;->API_KEY:Ljava/lang/String;  # static field
 
 ### Retrofit annotations in smali (THE most important pattern)
 ```smali
-# @GET("endpoint") — HTTP method + path
+# @GET("endpoint") - HTTP method + path
 .annotation runtime Lretrofit2/http/GET;
     value = "auth/password"
 .end annotation
 
-# @Query("password") — parameter goes in URL query string!
+# @Query("password") - parameter goes in URL query string!
 .annotation runtime Lretrofit2/http/Query;
     value = "password"
 .end annotation
 
-# @QueryMap — ALL params go in URL query string!
+# @QueryMap - ALL params go in URL query string!
 .annotation runtime Lretrofit2/http/QueryMap;
 .end annotation
 
-# @Body — parameter goes in request body (SAFE)
+# @Body - parameter goes in request body (SAFE)
 .annotation runtime Lretrofit2/http/Body;
 .end annotation
 
-# @Field — parameter goes in form body (SAFE)
+# @Field - parameter goes in form body (SAFE)
 .annotation runtime Lretrofit2/http/Field;
     value = "password"
 .end annotation
 
-# @Header — parameter sent as HTTP header
+# @Header - parameter sent as HTTP header
 .annotation runtime Lretrofit2/http/Header;
     value = "Authorization"
 .end annotation
@@ -101,11 +101,11 @@ grep -rn "getExternalStorage\|EXTERNAL_STORAGE\|Environment.getExternalStorageDi
 ```
 
 ### M3: Insecure Communication
-- [ ] **Certificate pinning** — check network_security_config.xml for `<pin-set>` elements
-- [ ] **Cleartext traffic** — `cleartextTrafficPermitted` should be false
-- [ ] **Custom TrustManager** — accepting all certs (X509TrustManager with empty checkServerTrusted)
-- [ ] **HostnameVerifier** — custom verifier that always returns true
-- [ ] **WebView** — `setMixedContentMode(MIXED_CONTENT_ALWAYS_ALLOW)`
+- [ ] **Certificate pinning** - check network_security_config.xml for `<pin-set>` elements
+- [ ] **Cleartext traffic** - `cleartextTrafficPermitted` should be false
+- [ ] **Custom TrustManager** - accepting all certs (X509TrustManager with empty checkServerTrusted)
+- [ ] **HostnameVerifier** - custom verifier that always returns true
+- [ ] **WebView** - `setMixedContentMode(MIXED_CONTENT_ALWAYS_ALLOW)`
 ```bash
 # Certificate pinning
 grep -r "pin-set\|CertificatePinner\|sha256/" resources/ sources/
@@ -120,7 +120,7 @@ grep -rn "HostnameVerifier\|ALLOW_ALL_HOSTNAME_VERIFIER\|verify.*return true" so
 - [ ] Biometric auth without server-side validation (local-only bypass)
 - [ ] Hardcoded credentials (admin/password patterns in code)
 - [ ] Token storage (where is the auth token kept? SharedPrefs? Encrypted?)
-- [ ] Session timeout — is there an expiry? Auto-logout?
+- [ ] Session timeout - is there an expiry? Auto-logout?
 - [ ] PIN/pattern stored locally (hash vs plaintext)
 ```bash
 # Find all API interface files (Retrofit)
@@ -143,7 +143,7 @@ grep -rn "SecretKeySpec\|IvParameterSpec" sources/ | grep -i "hardcoded\|static\
 
 ### M6: Insecure Authorization
 - [ ] Client-side authorization checks only (role checks in app, not server)
-- [ ] IDOR — predictable/sequential IDs in API calls (transfer confirm by ID)
+- [ ] IDOR - predictable/sequential IDs in API calls (transfer confirm by ID)
 - [ ] Missing server-side validation on state transitions
 ```bash
 # Find operations that use simple IDs
@@ -209,12 +209,12 @@ grep -r "domain-config\|includeSubdomains\|cleartextTrafficPermitted" resources/
 
 ### Permission Audit
 Map each permission to its justification. Flag excessive:
-- `READ_CONTACTS` / `READ_CALL_LOG` — legitimate for banking?
-- `QUERY_ALL_PACKAGES` — anti-emulator, but privacy concern
-- `RECORD_AUDIO` — voice banking or unnecessary?
-- `ACCESS_FINE_LOCATION` — branch locator or tracking?
+- `READ_CONTACTS` / `READ_CALL_LOG` - legitimate for banking?
+- `QUERY_ALL_PACKAGES` - anti-emulator, but privacy concern
+- `RECORD_AUDIO` - voice banking or unnecessary?
+- `ACCESS_FINE_LOCATION` - branch locator or tracking?
 
-## API Surface Mapping — MANDATORY for Banking Apps
+## API Surface Mapping - MANDATORY for Banking Apps
 
 Read ALL Retrofit API interface files and build a complete endpoint map:
 ```bash
@@ -232,23 +232,23 @@ For each endpoint, note:
 
 Endpoints to focus on: auth, transfers, payments, password management, profile changes.
 
-## Known Non-Vulnerabilities (FALSE POSITIVES — do NOT report as findings)
+## Known Non-Vulnerabilities (FALSE POSITIVES - do NOT report as findings)
 
-These are NOT findings — downgrade to INFO or skip:
-- **Firebase/Google API keys** in resources — required client-side, public by design
-- **Google Maps API key** — public, restricted by package name
-- **reCAPTCHA site key** — public by design (appears in HTML on every reCAPTCHA page)
-- **GCM/FCM sender ID, OneSignal app ID** — public identifiers
-- **RSA/EC public keys** for pinning/license/JWT verification — public by definition
-- **Package name, version code, build config** — not secrets
-- **Obfuscated class names** — obfuscation is defense, not a vuln
+These are NOT findings - downgrade to INFO or skip:
+- **Firebase/Google API keys** in resources - required client-side, public by design
+- **Google Maps API key** - public, restricted by package name
+- **reCAPTCHA site key** - public by design (appears in HTML on every reCAPTCHA page)
+- **GCM/FCM sender ID, OneSignal app ID** - public identifiers
+- **RSA/EC public keys** for pinning/license/JWT verification - public by definition
+- **Package name, version code, build config** - not secrets
+- **Obfuscated class names** - obfuscation is defense, not a vuln
 
 These BECOME findings only when:
-- API key grants server-side write access (Firebase Storage write, Firestore admin) — TEST IT
+- API key grants server-side write access (Firebase Storage write, Firestore admin) - TEST IT
 - OneSignal REST API is unprotected (attempt notification send)
 - Firebase DB/Storage has open rules (check `/.json` and storage URL)
 
-## Impact Chaining — Connect Findings
+## Impact Chaining - Connect Findings
 
 After individual checks, chain findings for combined impact:
 - No pinning + sensitive data in URL = MITM intercepts passwords in plaintext
@@ -265,4 +265,4 @@ For each finding, call `state_update add_vuln` with:
 - `status`: "confirmed" for code-level findings (they're deterministic, no FP risk)
 - `description`: what it is + WHY it matters + what an attacker can do
 
-For absence findings (no pinning, no root detection): still record as vuln — the absence IS the finding. Evidence = "searched for X in all sources/resources, not found."
+For absence findings (no pinning, no root detection): still record as vuln - the absence IS the finding. Evidence = "searched for X in all sources/resources, not found."

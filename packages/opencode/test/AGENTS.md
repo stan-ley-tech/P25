@@ -145,7 +145,7 @@ Use `provideTmpdirInstance(...)` or `tmpdirScoped()` plus `provideInstance(...)`
 
 ### Partial Service Stubs
 
-When a test only needs to override one or two methods of a service, prefer `Layer.mock` over a hand-rolled `Layer.succeed(Service, Service.of({ ... }))`. `Layer.mock` lets you supply just the methods that matter — anything else throws an `UnimplementedError` defect if the test accidentally calls it, which is exactly the signal you want.
+When a test only needs to override one or two methods of a service, prefer `Layer.mock` over a hand-rolled `Layer.succeed(Service, Service.of({ ... }))`. `Layer.mock` lets you supply just the methods that matter - anything else throws an `UnimplementedError` defect if the test accidentally calls it, which is exactly the signal you want.
 
 ```typescript
 import { Effect, Layer } from "effect"
@@ -168,23 +168,23 @@ Using `Effect.sleep(N)` or `setTimeout` as a "wait for the forked fiber to be re
 
 Wait on a **published readiness signal**, not wall-clock time. Available affordances:
 
-- `pollWithTimeout(effect, message, duration?)` from `test/lib/effect.ts` — repeatedly run a predicate effect until it returns a non-`undefined` value, with a timeout.
-- `awaitWithTimeout(effect, message, duration?)` from `test/lib/effect.ts` — wrap any effect with `Effect.timeoutOrElse` and a custom error message.
-- `llm.wait(n)` from `test/lib/llm-server.ts` — wait until the mock LLM has received `n` HTTP calls.
-- `SessionStatus.Service` `.get(sessionID)` — observable per-session state (`{ type: "busy" | "idle" | ... }`).
-- `BackgroundJob.wait({ id, timeout })` from `src/background/job.ts` — wait for a background job to complete.
-- Bus subscriptions — fork `Stream.runForEach(bus.subscribe(Event), ...)` and open a `Latch` inside the callback to signal first-event readiness.
+- `pollWithTimeout(effect, message, duration?)` from `test/lib/effect.ts` - repeatedly run a predicate effect until it returns a non-`undefined` value, with a timeout.
+- `awaitWithTimeout(effect, message, duration?)` from `test/lib/effect.ts` - wrap any effect with `Effect.timeoutOrElse` and a custom error message.
+- `llm.wait(n)` from `test/lib/llm-server.ts` - wait until the mock LLM has received `n` HTTP calls.
+- `SessionStatus.Service` `.get(sessionID)` - observable per-session state (`{ type: "busy" | "idle" | ... }`).
+- `BackgroundJob.wait({ id, timeout })` from `src/background/job.ts` - wait for a background job to complete.
+- Bus subscriptions - fork `Stream.runForEach(bus.subscribe(Event), ...)` and open a `Latch` inside the callback to signal first-event readiness.
 - `Deferred.await(deferred).pipe(Effect.timeoutOrElse(...))` for one-shot signals.
 
 ### Example
 
 ```ts
-// Antipattern — race
+// Antipattern - race
 yield * prompt.shell({ command: "sleep 30" }).pipe(Effect.forkChild)
 yield * Effect.sleep(50)
 yield * prompt.cancel(chat.id)
 
-// Fix — wait for a published readiness signal
+// Fix - wait for a published readiness signal
 yield * prompt.shell({ command: "sleep 30" }).pipe(Effect.forkChild)
 yield *
   pollWithTimeout(

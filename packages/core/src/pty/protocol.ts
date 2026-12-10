@@ -3,8 +3,8 @@ export * as PtyProtocol from "./protocol"
 // Wire protocol for PTY websocket transports. The PTY domain service is transport-free; server
 // routes adapt Pty.attach to websockets with these helpers so every surface speaks one protocol.
 //
-// Outbound frames are raw UTF-8 terminal chunks. One control frame — a 0x00 byte followed by
-// UTF-8 JSON — carries the absolute output cursor after replay so clients can resume later.
+// Outbound frames are raw UTF-8 terminal chunks. One control frame - a 0x00 byte followed by
+// UTF-8 JSON - carries the absolute output cursor after replay so clients can resume later.
 
 const encoder = new TextEncoder()
 const decoder = new TextDecoder("utf-8", { fatal: true })

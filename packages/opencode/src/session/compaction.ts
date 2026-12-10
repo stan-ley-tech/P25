@@ -34,13 +34,13 @@ const DEFAULT_TAIL_TURNS = 2
 const MIN_PRESERVE_RECENT_TOKENS = 2_000
 
 // A-5 (pure, tested): choose which completed tool-result parts are cold enough to
-// prune-to-ref. DEPTH-PROTECTION invariants — the guard against a compaction
+// prune-to-ref. DEPTH-PROTECTION invariants - the guard against a compaction
 // regression eating the active vector:
 //   - never touch the most recent `protectTurns` turns (walking back from the tail);
-//   - never touch a PROTECTED tool (e.g. `skill` — the loaded methodology body);
+//   - never touch a PROTECTED tool (e.g. `skill` - the loaded methodology body);
 //   - keep the most-recent `protectTokens` worth of tool output verbatim;
 //   - stop at a summary boundary or an already-compacted part (don't cross it).
-// Returns the parts to prune plus token totals. No I/O — the caller writes refs.
+// Returns the parts to prune plus token totals. No I/O - the caller writes refs.
 export function selectPrunableParts(
   msgs: readonly SessionV1.WithParts[],
   opts: {
@@ -309,7 +309,7 @@ const layer = Layer.effect(
             // A-5: don't PERMANENTLY erase the output. Reuse an existing ref
             // (C-4 / truncate outputPath) or write one now, and record it on the
             // part so the compacted placeholder can point the agent to the full
-            // text — cold detail stays retrievable instead of lost.
+            // text - cold detail stays retrievable instead of lost.
             const meta = part.state.metadata
             const existingRef =
               meta && typeof (meta as any).outputPath === "string" ? ((meta as any).outputPath as string) : undefined

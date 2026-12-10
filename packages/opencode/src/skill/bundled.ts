@@ -9,7 +9,7 @@ export * as BundledSkills from "./bundled"
 // The default ("bundled") skill set is embedded into the binary at build time
 // (see script/build.ts, which emits the `p25-skills.gen.ts` virtual
 // module). In dev the binary is not compiled and the module does not exist;
-// loadBundle then returns null and seeding is skipped — dev discovers skills
+// loadBundle then returns null and seeding is skipped - dev discovers skills
 // from the repo ./skills via the `skills.paths` config instead.
 export type EmbeddedBundle = {
   // Build version this bundle shipped with; used as the re-seed trigger.
@@ -37,7 +37,7 @@ function sha256(data: Uint8Array): string {
 
 // Seed ~/.p25/skills/bundled from the binary-embedded skill set. Runs on
 // first launch and whenever the embedded bundle version differs from what is on
-// disk. No-op in dev (nothing embedded). Best-effort — see apply.
+// disk. No-op in dev (nothing embedded). Best-effort - see apply.
 export const seed = Effect.fn("Skill.seedBundled")(function* (fsys: FSUtil.Interface, global: Global.Interface) {
   const bundle = yield* Effect.promise(loadBundle)
   if (!bundle) return

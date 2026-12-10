@@ -387,7 +387,7 @@ describe("session.llm.ai-sdk adapter", () => {
 
   test("reuses adapter state cleanly across streams once finish has fired", async () => {
     // adapterState() is meant to be per-stream, but the only thing finish currently clears
-    // is toolNames — step, text counters, and the current text/reasoning IDs all leak
+    // is toolNames - step, text counters, and the current text/reasoning IDs all leak
     // forward. A caller that reuses a state across two streams sees text-1/reasoning-1/
     // step index 1 on the second stream's first events. The test pins the intended
     // contract: after finish, the same state can be reused and starts fresh.
@@ -450,7 +450,7 @@ describe("session.llm.ai-sdk adapter", () => {
 
   // Anthropic emits cache write counts in providerMetadata.anthropic.cacheCreationInputTokens
   // rather than usage.inputTokenDetails.cacheWriteTokens. Session.getUsage falls back to the
-  // metadata path — but only if the adapter preserves providerMetadata on step-finish.
+  // metadata path - but only if the adapter preserves providerMetadata on step-finish.
   test("preserves providerMetadata on step-finish so Anthropic cache writes survive getUsage", async () => {
     const events = await adapt([
       {

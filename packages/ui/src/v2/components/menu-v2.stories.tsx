@@ -9,14 +9,14 @@ const docs = `### Overview
 Composable menu primitive built on Kobalte's \`DropdownMenu\` and \`ContextMenu\`. The same item components (\`Item\`, \`CheckboxItem\`, \`RadioItem\`, \`SubTrigger\`) work inside either container.
 
 ### API
-- \`MenuV2\` / \`MenuV2.Trigger\` / \`MenuV2.Portal\` / \`MenuV2.Content\` — dropdown root + popper plumbing.
+- \`MenuV2\` / \`MenuV2.Trigger\` / \`MenuV2.Portal\` / \`MenuV2.Content\` - dropdown root + popper plumbing.
 - \`MenuV2.Context\` namespace mirrors the same shape for right-click menus.
-- \`MenuV2.Item\` — supports a freeform \`children\` slot (avatar, icon, text — whatever) plus \`shortcut\` and \`badge\` props.
-- \`MenuV2.CheckboxItem\` / \`MenuV2.RadioItem\` — same item shape; auto-render a check indicator that turns blue when selected.
-- \`MenuV2.Sub\` / \`MenuV2.SubTrigger\` / \`MenuV2.SubContent\` — nested submenus; \`SubTrigger\` auto-renders the trailing chevron.
+- \`MenuV2.Item\` - supports a freeform \`children\` slot (avatar, icon, text - whatever) plus \`shortcut\` and \`badge\` props.
+- \`MenuV2.CheckboxItem\` / \`MenuV2.RadioItem\` - same item shape; auto-render a check indicator that turns blue when selected.
+- \`MenuV2.Sub\` / \`MenuV2.SubTrigger\` / \`MenuV2.SubContent\` - nested submenus; \`SubTrigger\` auto-renders the trailing chevron.
 
 ### Behavior
-- Items expose Kobalte's data attributes — \`data-highlighted\`, \`data-checked\`, \`data-disabled\`.
+- Items expose Kobalte's data attributes - \`data-highlighted\`, \`data-checked\`, \`data-disabled\`.
 - Blue selected state is reserved for \`CheckboxItem\` / \`RadioItem\` (the rest just highlight on hover).
 - Chevron is only rendered on \`SubTrigger\`.
 `

@@ -5,7 +5,7 @@ import { FSUtil } from "@p25/core/fs-util"
 export * as SkillManifest from "./manifest"
 
 // ---------------------------------------------------------------------------
-// Layout — physical separation of provenance under ~/.p25/skills.
+// Layout - physical separation of provenance under ~/.p25/skills.
 // bundled/ (release-owned) < packs/ (imported) < user/ (user-owned). Updates
 // only ever rewrite the layer they own; user/ and packs/<id> survive refreshes.
 // ---------------------------------------------------------------------------
@@ -42,14 +42,14 @@ export function bundledManifestPath(home: string) {
 // Schemas
 // ---------------------------------------------------------------------------
 
-// bundled/.manifest.json — written by src/skill/bundled.ts when seeding.
+// bundled/.manifest.json - written by src/skill/bundled.ts when seeding.
 export const BundledManifest = Schema.Struct({
   bundleVersion: Schema.String,
   files: Schema.optional(Schema.Record(Schema.String, Schema.String)),
 })
 export type BundledManifest = Schema.Schema.Type<typeof BundledManifest>
 
-// packs/<id>/.pack.json — one per installed community/imported pack.
+// packs/<id>/.pack.json - one per installed community/imported pack.
 export const PackManifest = Schema.Struct({
   id: Schema.String,
   version: Schema.optional(Schema.String),
@@ -60,7 +60,7 @@ export const PackManifest = Schema.Struct({
 })
 export type PackManifest = Schema.Schema.Type<typeof PackManifest>
 
-// skills.lock.json — pins installed packs for reproducible team setups.
+// skills.lock.json - pins installed packs for reproducible team setups.
 export const LockEntry = Schema.Struct({
   id: Schema.String,
   version: Schema.optional(Schema.String),
@@ -75,7 +75,7 @@ export const LockFile = Schema.Struct({
 export type LockFile = Schema.Schema.Type<typeof LockFile>
 
 // ---------------------------------------------------------------------------
-// IO helpers — tolerant reads (missing/corrupt → sensible empty default),
+// IO helpers - tolerant reads (missing/corrupt → sensible empty default),
 // pretty-printed writes. FSUtil is passed explicitly (see bundled.ts).
 // ---------------------------------------------------------------------------
 

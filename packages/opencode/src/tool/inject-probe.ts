@@ -351,7 +351,7 @@ function analyzeXss(res: ProbeResult, payload: string, baseline: ProbeResult): P
   if (payload.startsWith(`<${NONCE_PREFIX}`)) {
     const tag = payload.slice(1, payload.indexOf(">"))
     if (res.body.includes(`<${tag}>`)) {
-      indicators.push(`Custom tag <${tag}> survived in response — HTML injection confirmed`)
+      indicators.push(`Custom tag <${tag}> survived in response - HTML injection confirmed`)
       return { indicators, waf_blocked: false, lead_quality: "strong" }
     }
     const escaped = payload.replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -625,7 +625,7 @@ export const InjectProbeTool = Tool.define(
           const method = params.method
           const url = params.url
 
-          // Hard scope gate — inject_probe sends live, potentially intrusive HTTP
+          // Hard scope gate - inject_probe sends live, potentially intrusive HTTP
           // payloads (incl. SSRF probes), so it validates its target against the
           // engagement scope in CODE before sending a single request. Deny by
           // default: if a scope is defined and the URL host is not in it, refuse.
@@ -891,7 +891,7 @@ export const InjectProbeTool = Tool.define(
                 lines.push(`  [${obs.vuln_type.toUpperCase()}] ${obs.point.location}:${obs.point.name}`)
                 lines.push(`    Payload: ${obs.payload_used.slice(0, 80)}`)
                 for (const ind of obs.indicators) lines.push(`    → ${ind}`)
-                lines.push(`    ⚠ verification_required=true — confirm before marking as vuln`)
+                lines.push(`    ⚠ verification_required=true - confirm before marking as vuln`)
               }
               lines.push("")
             }

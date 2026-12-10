@@ -9,7 +9,7 @@ import { ToolDefinition, ToolFailure, ToolOutput } from "./schema"
 
 /**
  * Schema constraint for tool parameters / success values: no decoding or
- * encoding services are allowed. Tools should be self-contained — anything
+ * encoding services are allowed. Tools should be self-contained - anything
  * beyond pure data conversion belongs in the handler closure.
  */
 export type ToolSchema<T> = Schema.Codec<T, any, never, never>
@@ -102,7 +102,7 @@ type DynamicToolConfig = {
 /**
  * Constructs a tool. Two input modes:
  *
- * 1. **Typed** — pass Effect `parameters` and `success` Schemas; inputs and
+ * 1. **Typed** - pass Effect `parameters` and `success` Schemas; inputs and
  *    outputs are statically typed and decoded/encoded automatically.
  *
  *    ```ts
@@ -114,7 +114,7 @@ type DynamicToolConfig = {
  *    })
  *    ```
  *
- * 2. **Dynamic** — pass raw JSON Schema as `jsonSchema`. Use this when the
+ * 2. **Dynamic** - pass raw JSON Schema as `jsonSchema`. Use this when the
  *    schema comes from an external source (MCP server, plugin manifest,
  *    dynamic config) and is not known at compile time. Inputs are typed as
  *    `unknown`; the handler is responsible for any validation it needs.

@@ -1,7 +1,7 @@
 ---
 name: reporting-phase
 tags: [reporting]
-description: Reporting phase — generate structured pentest report from findings. Use when the current phase is REPORTING.
+description: Reporting phase - generate structured pentest report from findings. Use when the current phase is REPORTING.
 ---
 
 # Report Generation Guide
@@ -60,9 +60,9 @@ Step-by-step description of successful attack chains:
 
 ### Recommendations
 Prioritized remediation list:
-1. Immediate (Critical/High) — fix within 48h
-2. Short-term (Medium) — fix within 30 days
-3. Long-term (Low/Info) — fix within 90 days
+1. Immediate (Critical/High) - fix within 48h
+2. Short-term (Medium) - fix within 30 days
+3. Long-term (Low/Info) - fix within 90 days
 
 ## Severity Classification
 - **Critical (CVSS 9.0-10.0)**: RCE, auth bypass, default creds on critical systems, full DB dump

@@ -1,5 +1,5 @@
 // Subprocess integration tests for `opencode serve`. Spawns the real CLI in
-// headless mode and exercises it over HTTP — this is the only test tier that
+// headless mode and exercises it over HTTP - this is the only test tier that
 // catches bugs spanning argv → server boot → routing → instance loading.
 //
 // `serve` is long-lived: the harness returns a handle (url/port/kill/exited)
@@ -12,7 +12,7 @@ import { cliIt } from "../../lib/cli-process"
 
 describe("opencode serve (subprocess)", () => {
   // Smoke test: server starts, binds a port, and /global/health responds.
-  // If this fails, all other serve tests likely will too — debug here first.
+  // If this fails, all other serve tests likely will too - debug here first.
   cliIt.live(
     "starts, binds a port, and serves /global/health",
     ({ opencode }) =>
@@ -25,7 +25,7 @@ describe("opencode serve (subprocess)", () => {
         const res = yield* client.get(`${server.url}/global/health`)
         expect(res.status).toBe(200)
         // GlobalHealth schema is { success: true, ... } | { success: false, error }.
-        // We don't lock in further shape here — any 200 with parseable JSON is
+        // We don't lock in further shape here - any 200 with parseable JSON is
         // enough proof the routing + auth-bypass + instance loading is alive.
         const body = yield* res.json
         expect(body).toBeDefined()
@@ -44,7 +44,7 @@ describe("opencode serve (subprocess)", () => {
         const exitedPromise = yield* Effect.scoped(
           Effect.gen(function* () {
             const server = yield* opencode.serve()
-            // Capture the Promise, not the resolved value — scope closes after
+            // Capture the Promise, not the resolved value - scope closes after
             // this gen returns, at which point the finalizer kills the child.
             return server.exited
           }),
@@ -53,7 +53,7 @@ describe("opencode serve (subprocess)", () => {
         const code = yield* Effect.promise(() => exitedPromise)
         // Bun reports the exit code; SIGTERM-killed processes return non-null
         // (typically 143 on POSIX). We just require resolution within a sane
-        // window — anything else means the kill didn't take.
+        // window - anything else means the kill didn't take.
         expect(typeof code === "number" || code === null).toBe(true)
       }),
     60_000,

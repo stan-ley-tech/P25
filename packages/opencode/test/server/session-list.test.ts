@@ -123,7 +123,7 @@ describe("session.list", () => {
 
         const created = yield* withSession({ title: "separator" }).pipe(provideInstance(dir))
 
-        // A forward-slash query (e.g. from the SDK/HTTP layer) must still find it —
+        // A forward-slash query (e.g. from the SDK/HTTP layer) must still find it -
         // this is the regression: backslash-stored vs forward-slash-queried.
         const forwardIDs = (yield* SessionNs.Service.use((session) =>
           session.list({ directory: dir.replaceAll("\\", "/") }),

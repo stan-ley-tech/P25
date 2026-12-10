@@ -17,9 +17,9 @@
 
 ---
 
-**P25 is an autonomous pentesting agent for your terminal.** Point it at a target and it runs the tools, reads the output, updates its picture of the network, and decides what to do next — the way an operator would. A hard fork of [OpenCode](https://github.com/anomalyco/opencode) (MIT), stripped of the code-editing focus and rebuilt for offensive security.
+**P25 is an autonomous pentesting agent for your terminal.** Point it at a target and it runs the tools, reads the output, updates its picture of the network, and decides what to do next - the way an operator would. A hard fork of [OpenCode](https://github.com/anomalyco/opencode) (MIT), stripped of the code-editing focus and rebuilt for offensive security.
 
-> **Beta** — it holds up on real engagements and CTFs, but expect rough edges. [File an issue](https://github.com/stan-ley-tech/P25/issues) when something breaks; that's what makes it better.
+> **Beta** - it holds up on real engagements and CTFs, but expect rough edges. [File an issue](https://github.com/stan-ley-tech/P25/issues) when something breaks; that's what makes it better.
 
 ## What it does
 
@@ -37,7 +37,7 @@ you: "pentest 10.10.10.5, goal is domain admin"
 | **Attack** | AS-REP roast → crackable hash → first valid credential |
 | **Spray** | That credential sprayed across SMB, WinRM, LDAP and RDP on every known host |
 | **Exploit** | WinRM foothold → post-exploit agent dumps SAM / LSA / DPAPI |
-| **Result** | Domain admin hash in hand — every step recorded with its evidence chain |
+| **Result** | Domain admin hash in hand - every step recorded with its evidence chain |
 
 It's methodical where people get lazy: it sprays every credential against every service on every host, and it doesn't forget to check things. Everything it learns lands in a structured state you can query mid-run with `/status`, `/vulns`, or `/creds`.
 
@@ -45,7 +45,7 @@ It's methodical where people get lazy: it sprays every credential against every 
 
 > **Note:** the packaged installers below (npm, `install.sh` release download, AUR)
 > depend on a published P25 release, which may not exist yet for this fork. Until a
-> release is published, **build from source** (see *From source* below) — it works
+> release is published, **build from source** (see *From source* below) - it works
 > today and is the recommended path. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ```bash
@@ -56,7 +56,7 @@ npm install -g p25
 curl -fsSL https://raw.githubusercontent.com/stan-ley-tech/P25/main/install.sh | bash
 ```
 
-A single self-contained binary — no Bun, Node, or runtime to install. Linux and macOS, x64 and arm64.
+A single self-contained binary - no Bun, Node, or runtime to install. Linux and macOS, x64 and arm64.
 
 **Arch Linux (AUR):**
 ```bash
@@ -97,9 +97,9 @@ p25 dashboard           # read-only web dashboard over engagement state
 The dashboard serves a public landing page and gates the engagement view and its
 JSON API behind sign-in. Set an access token with `P25_DASHBOARD_PASSWORD` (or
 `p25 dashboard --password <token>`); if neither is set, a one-time token is
-generated and printed to the console at startup — the server is never left open.
+generated and printed to the console at startup - the server is never left open.
 
-Works with 20+ providers through [ai-sdk](https://github.com/vercel/ai) — Anthropic, OpenAI, Google, Azure, AWS Bedrock, Ollama, and more.
+Works with 20+ providers through [ai-sdk](https://github.com/vercel/ai) - Anthropic, OpenAI, Google, Azure, AWS Bedrock, Ollama, and more.
 
 > ⚠️ **Authorized testing only.** P25 enforces a declared scope as a hard,
 > deny-by-default boundary, but *you* are responsible for authorization. See
@@ -112,7 +112,7 @@ Two things separate P25 from a pentester prompt pasted into a chat window: **a t
 
 ### A team, not a monologue
 
-The design follows the strategist-coordinator model from [HPTSA research](https://arxiv.org/abs/2410.02246) — a 4.3× improvement over a single agent:
+The design follows the strategist-coordinator model from [HPTSA research](https://arxiv.org/abs/2410.02246) - a 4.3× improvement over a single agent:
 
 ```
                     ┌─────────────┐
@@ -127,22 +127,22 @@ The design follows the strategist-coordinator model from [HPTSA research](https:
         └──────┘└──────┘└──────┘└──────┘└──────┘
 ```
 
-The lead agent (`pentest`) breaks the engagement into tasks and dispatches specialist subagents in parallel — each with its own system prompt, tool permissions, and domain knowledge. **13 agents in all:** recon, scanner, enumerator, exploiter, identity (AD/Kerberos), infrastructure (SNMP/IPMI/databases), webapp (OWASP Top 10), post-exploit, exploit-dev, critic (false-positive checker), reporter, plus hidden agents for context compression and session management.
+The lead agent (`pentest`) breaks the engagement into tasks and dispatches specialist subagents in parallel - each with its own system prompt, tool permissions, and domain knowledge. **13 agents in all:** recon, scanner, enumerator, exploiter, identity (AD/Kerberos), infrastructure (SNMP/IPMI/databases), webapp (OWASP Top 10), post-exploit, exploit-dev, critic (false-positive checker), reporter, plus hidden agents for context compression and session management.
 
 ### A memory they all share
 
-When the scanner finds a port, the enumerator sees it instantly — because every agent reads from and writes to one structured **engagement state**:
+When the scanner finds a port, the enumerator sees it instantly - because every agent reads from and writes to one structured **engagement state**:
 
-- **Hosts & services** — IP, hostname, OS, ports, service versions, banners
-- **Vulnerabilities** — severity, status (suspected / confirmed / exploited), evidence chain, confidence score
-- **Credentials** — username, hash/password, type, domain, what they unlock
-- **Access** — who holds shell/RDP/DB on which host, at what privilege level
-- **Relationships** — an entity graph (EXPLOITED_VIA, CREDENTIAL_FROM, ADMIN_OF, PIVOT_TO, …)
-- **AD domain model** — domain controllers, trusts, admins, password policy, GPOs
-- **Network segments** — VLANs, reachable networks, pivot hosts
-- **Attack paths** — cost-based Dijkstra + Yen's K-shortest routes through the relationship graph
+- **Hosts & services** - IP, hostname, OS, ports, service versions, banners
+- **Vulnerabilities** - severity, status (suspected / confirmed / exploited), evidence chain, confidence score
+- **Credentials** - username, hash/password, type, domain, what they unlock
+- **Access** - who holds shell/RDP/DB on which host, at what privilege level
+- **Relationships** - an entity graph (EXPLOITED_VIA, CREDENTIAL_FROM, ADMIN_OF, PIVOT_TO, …)
+- **AD domain model** - domain controllers, trusts, admins, password policy, GPOs
+- **Network segments** - VLANs, reachable networks, pivot hosts
+- **Attack paths** - cost-based Dijkstra + Yen's K-shortest routes through the relationship graph
 
-State survives the session: close the terminal, come back tomorrow, and the agent resumes where it stopped. Alongside it, a human-readable `findings.md` logs every vulnerability, credential, and access gain with timestamps — `tail -f` it to watch the engagement unfold.
+State survives the session: close the terminal, come back tomorrow, and the agent resumes where it stopped. Alongside it, a human-readable `findings.md` logs every vulnerability, credential, and access gain with timestamps - `tail -f` it to watch the engagement unfold.
 
 ## Tools
 
@@ -171,11 +171,11 @@ State survives the session: close the terminal, come back tomorrow, and the agen
 
 19 curated knowledge packs, loaded on demand so they cost context only when relevant:
 
-- **Phase checklists** (6) — what to do in each pentest phase
-- **Service knowledge** (9) — SMB, SSH, FTP, DNS, databases, web servers, mail, Docker/K8s, CI/CD
-- **Playbooks** (4) — infrastructure, Active Directory, web application, cloud
+- **Phase checklists** (6) - what to do in each pentest phase
+- **Service knowledge** (9) - SMB, SSH, FTP, DNS, databases, web servers, mail, Docker/K8s, CI/CD
+- **Playbooks** (4) - infrastructure, Active Directory, web application, cloud
 
-Skills are plain markdown. Add your own by dropping a `SKILL.md` into the skills directory — no code changes needed.
+Skills are plain markdown. Add your own by dropping a `SKILL.md` into the skills directory - no code changes needed.
 
 ## Commands & modes
 
@@ -183,7 +183,7 @@ Drive a live session with slash commands:
 
 | Command | What it does |
 |---------|-------------|
-| `/status` | Engagement dashboard — hosts, vulns, creds, phase |
+| `/status` | Engagement dashboard - hosts, vulns, creds, phase |
 | `/targets` | Host & service table |
 | `/vulns` | Findings by severity |
 | `/creds` | Discovered credentials |
@@ -195,21 +195,21 @@ Drive a live session with slash commands:
 
 And set how much rope the agent gets:
 
-- **auto** — runs through the pentest phases autonomously, spawning subagents as needed
-- **free** — no phase structure; responds to your requests directly (bypasses scope checks)
-- **guided** — step by step; proposes each action and waits for approval
+- **auto** - runs through the pentest phases autonomously, spawning subagents as needed
+- **free** - no phase structure; responds to your requests directly (bypasses scope checks)
+- **guided** - step by step; proposes each action and waits for approval
 
-Modes combine with pause behavior — `auto` + `pause always` gives you autonomous execution that stops at every finding for review.
+Modes combine with pause behavior - `auto` + `pause always` gives you autonomous execution that stops at every finding for review.
 
 ## Use cases
 
 One toolkit across offensive security:
 
-- **Penetration testing** — full methodology from recon to reporting
-- **CTF competitions** — flag tracking, objective management, multi-target coordination
-- **Bug bounty** — web app testing, API security, recon automation
-- **Vulnerability research** — systematic enumeration and validation
-- **Infrastructure security** — network service auditing, default-credential checks
+- **Penetration testing** - full methodology from recon to reporting
+- **CTF competitions** - flag tracking, objective management, multi-target coordination
+- **Bug bounty** - web app testing, API security, recon automation
+- **Vulnerability research** - systematic enumeration and validation
+- **Infrastructure security** - network service auditing, default-credential checks
 
 ## Configuration
 
@@ -229,13 +229,13 @@ Providers: Anthropic, OpenAI, Google, Azure, AWS Bedrock, Ollama, Together, Groq
 
 ## Contributing
 
-Bug reports from real usage are the most valuable thing you can send. Run P25 on a CTF box, an HTB machine, or an authorized pentest, and when something goes wrong — it loops, misses an obvious path, chokes on tool output, or wastes tokens — open an issue with:
+Bug reports from real usage are the most valuable thing you can send. Run P25 on a CTF box, an HTB machine, or an authorized pentest, and when something goes wrong - it loops, misses an obvious path, chokes on tool output, or wastes tokens - open an issue with:
 
 1. What you were testing (target type, not sensitive details)
 2. What went wrong
 3. The `findings.md` and/or relevant session output
 
-Feature requests and PRs are welcome too. The codebase is TypeScript on the Effect library — see [CLAUDE.md](CLAUDE.md) for architecture.
+Feature requests and PRs are welcome too. The codebase is TypeScript on the Effect library - see [CLAUDE.md](CLAUDE.md) for architecture.
 
 ## Disclaimer
 
@@ -243,7 +243,7 @@ This tool is provided for **authorized security testing, education, and research
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ---
 

@@ -1,5 +1,5 @@
 // Help-text snapshots for every CLI command + key subcommand. Catches
-// accidental flag removals, renames, and reordering in a single sweep —
+// accidental flag removals, renames, and reordering in a single sweep -
 // any change to the user-visible CLI surface shows up here as a diff.
 //
 // This is the broad coverage layer that makes the future Effect CLI
@@ -8,7 +8,7 @@
 // diff tells you exactly which command(s) changed.
 //
 // Snapshots are taken at COLUMNS=120 so wrapping is stable across
-// terminal sizes. The default opencode tui command is excluded —
+// terminal sizes. The default opencode tui command is excluded -
 // `opencode --help` includes an ASCII banner that pulls in the install
 // version (changes per release), so we'd snapshot a moving target.
 import { describe, expect } from "bun:test"
@@ -40,7 +40,7 @@ function normalize(text: string): string {
 
 // Top-level commands. Order matches what `opencode --help` prints today;
 // keep it in that order so the snapshot file reads as a table of contents.
-// `completion` is intentionally excluded — it's a yargs built-in that emits
+// `completion` is intentionally excluded - it's a yargs built-in that emits
 // top-level help on `--help` and exits 1; not a real opencode command.
 const TOP_LEVEL = [
   "acp",
@@ -65,7 +65,7 @@ const TOP_LEVEL = [
   "db",
 ] as const
 
-// Subcommands worth pinning. Not exhaustive — the goal is one snapshot per
+// Subcommands worth pinning. Not exhaustive - the goal is one snapshot per
 // distinct argv shape, not every leaf. Add new entries when a subcommand
 // gains user-visible flags that we want to lock in.
 const SUBCOMMANDS = [
@@ -92,7 +92,7 @@ const SNAPSHOT_ENV = { COLUMNS: "120" }
 
 describe("opencode CLI help-text snapshots", () => {
   // Single test, parallel spawns. Each command's help fires under
-  // `concurrency: 8` — wall-clock stays under ~10s even for ~35 commands,
+  // `concurrency: 8` - wall-clock stays under ~10s even for ~35 commands,
   // versus ~1 minute if we serialized.
   cliIt.live(
     "every documented command emits stable help text",
@@ -111,7 +111,7 @@ describe("opencode CLI help-text snapshots", () => {
         // Spawn in parallel, then assert in argv order so snapshot output is
         // deterministic and per-command failures don't abort the rest of
         // the sweep. `Effect.partition` is the canonical "run all, separate
-        // failures from successes" primitive — no mutable accumulator needed.
+        // failures from successes" primitive - no mutable accumulator needed.
         const [failures, results] = yield* Effect.partition(
           argvs,
           (argv) =>

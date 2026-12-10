@@ -94,7 +94,7 @@ const makeRouteModel = (route: AnyRoute, mapped: RouteMappedModelInput) => {
   const provider = route.provider ?? ("provider" in mapped ? mapped.provider : undefined)
   if (!provider) throw new Error(`Route.model(${route.id}) requires a provider`)
   if (!endpointBaseURL(route.endpoint))
-    throw new Error(`Route.model(${route.id}) requires an endpoint baseURL — configure it on the route first`)
+    throw new Error(`Route.model(${route.id}) requires an endpoint baseURL - configure it on the route first`)
   return Model.make({
     ...mapped,
     provider,
@@ -145,7 +145,7 @@ export interface Interface {
    * provider-native body.
    *
    * Pass a `Body` type argument to statically expose the route's body
-   * shape (e.g. `prepare<OpenAIChatBody>(...)`) — the runtime body is
+   * shape (e.g. `prepare<OpenAIChatBody>(...)`) - the runtime body is
    * identical, so this is a type-level assertion the caller makes about which
    * route the request will resolve to.
    */
@@ -184,13 +184,13 @@ export interface MakeInput<Body, Frame, Event, State> {
   readonly id: string
   /** Provider identity for route-owned model construction. */
   readonly provider?: string | ProviderID
-  /** Semantic API contract — owns body construction, body schema, and parsing. */
+  /** Semantic API contract - owns body construction, body schema, and parsing. */
   readonly protocol: Protocol<Body, Frame, Event, State>
   /** Where the request is sent. */
   readonly endpoint: Endpoint<Body>
   /** Per-request transport auth. Provider facades override this via `route.with(...)`. */
   readonly auth?: AuthDef
-  /** Stream framing — bytes -> frames before `protocol.stream.event` decoding. */
+  /** Stream framing - bytes -> frames before `protocol.stream.event` decoding. */
   readonly framing: Framing<Frame>
   /** Static / per-request headers added before `auth` runs. */
   readonly headers?: (input: { readonly request: LLMRequest }) => Record<string, string>
@@ -203,7 +203,7 @@ export interface MakeTransportInput<Body, Prepared, Frame, Event, State> {
   readonly id: string
   /** Provider identity for route-owned model construction. */
   readonly provider?: string | ProviderID
-  /** Semantic API contract — owns body construction, body schema, and parsing. */
+  /** Semantic API contract - owns body construction, body schema, and parsing. */
   readonly protocol: Protocol<Body, Frame, Event, State>
   /** Where the request is sent. */
   readonly endpoint: Endpoint<Body>
@@ -306,10 +306,10 @@ export function make<Body, Prepared, Frame, Event, State>(
 /**
  * Build a `Route` by composing the four orthogonal pieces of a deployment:
  *
- * - `Protocol` — what is the API I'm speaking?
- * - `Endpoint` — where do I send the request?
- * - `Auth` — how do I authenticate it?
- * - `Framing` — how do I cut the response stream into protocol frames?
+ * - `Protocol` - what is the API I'm speaking?
+ * - `Endpoint` - where do I send the request?
+ * - `Auth` - how do I authenticate it?
+ * - `Framing` - how do I cut the response stream into protocol frames?
  *
  * Plus optional `headers` for cross-cutting deployment concerns (provider
  * version pins, per-deployment quirks).

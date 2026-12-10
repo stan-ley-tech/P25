@@ -24,10 +24,10 @@
     "no-shadow": "off",
     // Namespace-heavy codebase makes this too noisy
     "unicorn/consistent-function-scoping": "off",
-    // Opinionated — .sort()/.reverse() mutation is fine in this codebase
+    // Opinionated - .sort()/.reverse() mutation is fine in this codebase
     "unicorn/no-array-sort": "off",
     "unicorn/no-array-reverse": "off",
-    // Not relevant — this isn't a DOM event handler codebase
+    // Not relevant - this isn't a DOM event handler codebase
     "unicorn/prefer-add-event-listener": "off",
     // Bundler handles module resolution
     "unicorn/require-module-specifiers": "off",

@@ -934,7 +934,7 @@ export const StateUpdateTool = Tool.define(
               return {
                 title: `Vector: ${status}`,
                 metadata: { target, status, created },
-                output: `Vector ${created ? "recorded" : "updated (re-probe)"} [${status.toUpperCase()}]: ${target} :: ${vector}${status === "resolved" || status === "confirmed" ? " — will not be re-tested" : ""}${attemptNote}`,
+                output: `Vector ${created ? "recorded" : "updated (re-probe)"} [${status.toUpperCase()}]: ${target} :: ${vector}${status === "resolved" || status === "confirmed" ? " - will not be re-tested" : ""}${attemptNote}`,
               }
             }
 
@@ -1014,7 +1014,7 @@ export const StateUpdateTool = Tool.define(
               return {
                 title: `Artifact: ${name}`,
                 metadata: { id: artifact.id, type: artType, path },
-                output: `Artifact recorded [${artifact.id}]: ${artType} '${name}' @ ${path}${d.description ? ` — ${d.description}` : ""}. Reuse it (invoke, don't re-derive).`,
+                output: `Artifact recorded [${artifact.id}]: ${artType} '${name}' @ ${path}${d.description ? ` - ${d.description}` : ""}. Reuse it (invoke, don't re-derive).`,
               }
             }
 

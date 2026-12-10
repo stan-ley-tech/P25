@@ -3,7 +3,7 @@ import { UI } from "../ui"
 import { effectCmd } from "../effect-cmd"
 import open from "open"
 
-// `p25 dashboard` — launch the read-only web dashboard over engagement state.
+// `p25 dashboard` - launch the read-only web dashboard over engagement state.
 // Decoupled from the Effect HttpApi server: it reads ~/.p25/engagements
 // directly, so it works standalone and needs no project InstanceContext.
 export const DashboardCommand = effectCmd({
@@ -38,7 +38,7 @@ export const DashboardCommand = effectCmd({
       UI.empty()
       UI.println(UI.Style.TEXT_WARNING_BOLD + "  Access token:      ", UI.Style.TEXT_NORMAL, handle.password)
       UI.println(
-        UI.Style.TEXT_DIM + "  No P25_DASHBOARD_PASSWORD set — generated one for this run. Sign in at /login.",
+        UI.Style.TEXT_DIM + "  No P25_DASHBOARD_PASSWORD set - generated one for this run. Sign in at /login.",
       )
     } else {
       UI.empty()

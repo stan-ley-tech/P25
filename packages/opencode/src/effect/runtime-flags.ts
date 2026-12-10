@@ -41,7 +41,7 @@ export class Service extends ConfigService.Service<Service>()("@p25/RuntimeFlags
   enableQuestionTool: bool("OPENCODE_ENABLE_QUESTION_TOOL"),
   experimentalReferences: enabledByExperimental("OPENCODE_EXPERIMENTAL_REFERENCES"),
   experimentalBackgroundSubagents: enabledByExperimental("OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS"),
-  // Deterministic orchestrator — DEFAULT ON as of 0.2.2 (validated on a real
+  // Deterministic orchestrator - DEFAULT ON as of 0.2.2 (validated on a real
   // multi-host pivot run: healthy dispatch, overload -87%, authentic lateral
   // movement). Kill-switch: OPENCODE_DISABLE_ORCHESTRATOR=true falls back to the
   // manual task_graph/task path if a regression surfaces in the wild. (Field
@@ -56,7 +56,7 @@ export class Service extends ConfigService.Service<Service>()("@p25/RuntimeFlags
   // S-1: coalesce window (ms) for coordinator wake-ups. Subagent completions that
   // land within this window are batched into ONE synthetic coordinator turn
   // instead of N (each of which replays the full transcript). Dispatch is
-  // unaffected — the rolling pump refills slots on every settle regardless.
+  // unaffected - the rolling pump refills slots on every settle regardless.
   // undefined -> code default (1500). Set very low to approximate per-completion.
   orchestratorCoalesceMs: positiveInteger("OPENCODE_ORCHESTRATOR_COALESCE_MS"),
   // Stall watchdog: an in-flight task (dispatched/running) that has run longer
@@ -69,7 +69,7 @@ export class Service extends ConfigService.Service<Service>()("@p25/RuntimeFlags
   // ZERO new state markers (access/credential/host/objective) land for this many ms,
   // wake the coordinator ONCE with an advisory to cut the dead-end branch and pivot
   // (the dev.9 failure: 80% of the run poured into a pivot that scored nothing).
-  // Advisory only — never auto-kills, so a hard-but-real grind can justify continuing.
+  // Advisory only - never auto-kills, so a hard-but-real grind can justify continuing.
   // undefined -> code default (1500000 = 25min). Progress-gated, NOT step-count.
   orchestratorNoProgressMs: positiveInteger("OPENCODE_ORCHESTRATOR_NOPROGRESS_MS"),
   // Safety rail: max concurrent shell execs targeting the SAME host IP. Commands to

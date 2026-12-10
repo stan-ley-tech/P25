@@ -5,9 +5,9 @@ set -euo pipefail
 # Usage: curl -fsSL https://raw.githubusercontent.com/stan-ley-tech/P25/main/install.sh | bash
 #
 # Options (env vars):
-#   P25_VERSION   — specific version (default: latest)
-#   P25_INSTALL   — install directory (default: ~/.local/bin)
-#   P25_REPO      — GitHub repo (default: stan-ley-tech/P25)
+#   P25_VERSION   - specific version (default: latest)
+#   P25_INSTALL   - install directory (default: ~/.local/bin)
+#   P25_REPO      - GitHub repo (default: stan-ley-tech/P25)
 
 REPO="${P25_REPO:-stan-ley-tech/P25}"
 INSTALL_DIR="${P25_INSTALL:-$HOME/.local/bin}"
@@ -86,7 +86,7 @@ main() {
   local os arch libc avx2 asset_name ext download_url
   # tmp_dir is intentionally NOT local: the EXIT cleanup trap runs in the global
   # scope after install() returns, so a local would be out of scope there and,
-  # under `set -u`, abort with "unbound variable" (exit 1) — even on a successful
+  # under `set -u`, abort with "unbound variable" (exit 1) - even on a successful
   # install. Keeping it global lets the trap both see it and actually clean up.
 
   os="$(detect_os)"
@@ -137,7 +137,7 @@ main() {
 
   # install
   mkdir -p "$INSTALL_DIR"
-  # Archive contains <asset_name>/bin/p25 — locate the binary
+  # Archive contains <asset_name>/bin/p25 - locate the binary
   local binary="${tmp_dir}/${asset_name}/bin/${BIN_NAME}"
   if [ "$os" = "windows" ]; then
     binary="${binary}.exe"
@@ -160,7 +160,7 @@ main() {
   ok "Installed ${BIN_NAME} v${VERSION} to ${INSTALL_DIR}/${BIN_NAME}"
 
   # Skills (bundled attack knowledge) are embedded in the binary and seeded to
-  # ~/.p25/skills/bundled on first run — no separate download needed,
+  # ~/.p25/skills/bundled on first run - no separate download needed,
   # and user-authored skills under ~/.p25/skills/{user,packs} are never
   # touched by upgrades.
 

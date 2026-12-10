@@ -54,7 +54,7 @@ const embeddedFileMap = skipEmbedWebUi ? null : await createEmbeddedWebUIBundle(
 // src/skill/bundled.ts imports this generated module and seeds
 // ~/.p25/skills/bundled on first run / version bump. Embedding (vs the
 // old skills.tar.gz download) means skills work offline/air-gapped and move in
-// lockstep with the prompts they support. Always embedded — no skip flag.
+// lockstep with the prompts they support. Always embedded - no skip flag.
 const createEmbeddedSkillsBundle = async () => {
   console.log(`Embedding bundled skills into the binary`)
   const skillsDir = path.resolve(dir, "../../skills")
@@ -262,9 +262,9 @@ if (Script.release) {
     }
   }
   // Skills are embedded in the binary (see createEmbeddedSkillsBundle) and
-  // seeded to ~/.p25/skills/bundled on first run — no skills.tar.gz asset.
+  // seeded to ~/.p25/skills/bundled on first run - no skills.tar.gz asset.
   // install.sh is served from the repo root via raw.githubusercontent (the
-  // public curl entrypoint) — do NOT also ship it as a release asset, to avoid
+  // public curl entrypoint) - do NOT also ship it as a release asset, to avoid
   // two divergent installers.
   await $`gh release upload v${Script.version} ./dist/*.zip ./dist/*.tar.gz --clobber --repo ${process.env.GH_REPO}`
 }

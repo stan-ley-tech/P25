@@ -177,7 +177,7 @@ export function classify(command: string): Classification {
 export function tierWarning(classification: Classification): string | undefined {
   switch (classification.tier) {
     case "destructive":
-      return `BLOCKED — ${classification.reason}. This command can cause irreversible damage. Run it manually if intentional.`
+      return `BLOCKED - ${classification.reason}. This command can cause irreversible damage. Run it manually if intentional.`
     case "exploit":
       return `EXPLOIT-TIER: ${classification.reason}. Ensure you have explicit authorization for this action.`
     default:

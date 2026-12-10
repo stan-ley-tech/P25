@@ -29,7 +29,7 @@ function graph(...nodes: TaskGraph.TaskNode[]): TaskGraph.TaskNodes {
   return TaskGraph.computeReadiness(g)
 }
 
-describe("Orchestrator.selectWave — Risk 3: over-eager dispatch", () => {
+describe("Orchestrator.selectWave - Risk 3: over-eager dispatch", () => {
   test("never spawns more than the concurrency cap", () => {
     const g = graph(
       node({ id: "a", status: "ready" }),
@@ -65,7 +65,7 @@ describe("Orchestrator.selectWave — Risk 3: over-eager dispatch", () => {
     expect(sel.deferred).toHaveLength(1)
   })
 
-  test("explicit inFlight (real liveness) overrides graph-derived count — rolling refill", () => {
+  test("explicit inFlight (real liveness) overrides graph-derived count - rolling refill", () => {
     // Graph shows nothing running, but the background registry says 2 are live.
     const g = graph(
       node({ id: "a", status: "ready" }),
@@ -96,7 +96,7 @@ describe("Orchestrator.selectWave — Risk 3: over-eager dispatch", () => {
   })
 })
 
-describe("Orchestrator.selectWave — resolved-vectors ledger (AR3 integration)", () => {
+describe("Orchestrator.selectWave - resolved-vectors ledger (AR3 integration)", () => {
   const resolved: ResolvedVector[] = [
     {
       id: "v1",
@@ -136,7 +136,7 @@ describe("Orchestrator.selectWave — resolved-vectors ledger (AR3 integration)"
   })
 })
 
-describe("Orchestrator.waveStatus — Risk 1: Wave-confirm (no auto-advance)", () => {
+describe("Orchestrator.waveStatus - Risk 1: Wave-confirm (no auto-advance)", () => {
   test("quiescent only when nothing is in flight", () => {
     const busy = graph(node({ id: "r", status: "running" }), node({ id: "a", status: "ready" }))
     expect(Orchestrator.waveStatus(busy).quiescent).toBe(false)
@@ -158,7 +158,7 @@ describe("Orchestrator.waveStatus — Risk 1: Wave-confirm (no auto-advance)", (
   })
 })
 
-describe("Orchestrator — wave cascade (the flow the concurrency race broke)", () => {
+describe("Orchestrator - wave cascade (the flow the concurrency race broke)", () => {
   // Mirrors the real Juice Shop DAG: t1/t3/t6 ready; t2 deps t1; t4/t5 dep t2.
   // Once completions are RECORDED (which store.modifyTaskGraph now does atomically),
   // dependents must become ready and each wave must go quiescent so the coordinator
@@ -216,7 +216,7 @@ describe("Orchestrator — wave cascade (the flow the concurrency race broke)", 
   })
 })
 
-describe("Orchestrator — premature completion cannot be decided by the harness", () => {
+describe("Orchestrator - premature completion cannot be decided by the harness", () => {
   test("no isComplete/stop export exists", () => {
     // The harness must never end an engagement; guard the API surface.
     expect((Orchestrator as Record<string, unknown>).isComplete).toBeUndefined()
@@ -233,7 +233,7 @@ describe("Orchestrator — premature completion cannot be decided by the harness
   })
 })
 
-describe("Orchestrator.detectStall — A-4 stall watchdog (DAG-deadlock guard)", () => {
+describe("Orchestrator.detectStall - A-4 stall watchdog (DAG-deadlock guard)", () => {
   const BASE = Date.parse("2026-07-15T00:00:00.000Z")
   const at = (offsetMs: number) => new Date(BASE + offsetMs).toISOString()
 

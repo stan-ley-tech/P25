@@ -261,7 +261,7 @@ const layer = Layer.effect(
           lines.push("## Effective tools/techniques for these services:")
           for (const e of top) {
             const rate = e.attempts > 0 ? ((e.successes / e.attempts) * 100).toFixed(0) : "0"
-            lines.push(`- ${e.tool}/${e.technique} on ${e.service_fingerprint}: ${rate}% success (${e.successes}/${e.attempts})${e.notes ? ` — ${e.notes}` : ""}`)
+            lines.push(`- ${e.tool}/${e.technique} on ${e.service_fingerprint}: ${rate}% success (${e.successes}/${e.attempts})${e.notes ? ` - ${e.notes}` : ""}`)
           }
         }
 

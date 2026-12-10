@@ -94,7 +94,7 @@ const live: Layer.Layer<
     // here prevents a fan-out from saturating the provider into 429/529.
     // TWO independent pools per provider so a big stream's NESTED small-model
     // call (made mid-stream, while the big stream still holds its permit) draws
-    // from a different pool — a single shared pool would deadlock under nesting.
+    // from a different pool - a single shared pool would deadlock under nesting.
     const bigMax = flags.llmMaxConcurrency ?? 4
     const smallMax = Math.max(1, Math.floor(bigMax / 2))
     const bigSemaphores = new Map<string, Semaphore.Semaphore>()
@@ -397,7 +397,7 @@ const live: Layer.Layer<
       Stream.scoped(
         Stream.unwrap(
           Effect.gen(function* () {
-            // Provider-concurrency gate — held for the stream's lifetime (see
+            // Provider-concurrency gate - held for the stream's lifetime (see
             // acquireSlotScoped). Small-model streams draw from the small pool.
             yield* acquireSlotScoped(input.model.providerID, input.small ?? false)
 

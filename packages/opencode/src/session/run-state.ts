@@ -77,7 +77,7 @@ const layer = Layer.effect(
     const cancel = Effect.fn("SessionRunState.cancel")(function* (sessionID: SessionID) {
       // Only cancel background jobs that belong to THIS session directly,
       // NOT child subagent sessions. When the user presses ESC to interrupt
-      // the coordinator, subagents should keep running — they're independent
+      // the coordinator, subagents should keep running - they're independent
       // work that shouldn't be killed just because the user wants to send
       // a new message to the coordinator.
       yield* cancelOwnBackgroundJobs(background, sessionID)
@@ -115,7 +115,7 @@ const layer = Layer.effect(
 
 // Cancel ONLY the coordinator's own direct background work (e.g. a running
 // foreground task tool call), NOT child subagent sessions. Subagents are
-// independent background jobs that should survive a coordinator interrupt —
+// independent background jobs that should survive a coordinator interrupt -
 // the user pressing ESC wants to talk to the coordinator, not kill the fleet.
 const cancelOwnBackgroundJobs = Effect.fn("SessionRunState.cancelOwnJobs")(function* (
   background: BackgroundJob.Interface,

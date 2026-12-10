@@ -254,7 +254,7 @@ describe("analyzeToken", () => {
     const result = analyzeToken(token)
     // Only info-level or no weaknesses
     const nonInfo = result.weaknesses.filter((w) => w.severity !== "info" && w.severity !== "low")
-    // RS256 with no weak secret and all claims present — may have no medium+ weaknesses
+    // RS256 with no weak secret and all claims present - may have no medium+ weaknesses
     expect(result.overallSeverity).not.toBe("critical")
   })
 })

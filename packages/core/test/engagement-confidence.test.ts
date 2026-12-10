@@ -4,7 +4,7 @@ import { EngagementSchema } from "@p25/core/engagement/schema"
 const { deriveConfidence } = EngagementSchema
 
 describe("deriveConfidence (I-3)", () => {
-  test("is NOT driven by severity — same evidence yields same confidence regardless of severity", () => {
+  test("is NOT driven by severity - same evidence yields same confidence regardless of severity", () => {
     const item = { tool: "nuclei", verification_status: "unverified" as const }
     const a = deriveConfidence({ status: "confirmed", evidence_items: [item] })
     // severity is not even an input; a single unverified scanner match is moderate, not 0.8

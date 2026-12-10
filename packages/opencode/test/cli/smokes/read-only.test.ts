@@ -1,7 +1,7 @@
 // Tier-A smoke tests for read-only commands. Each test asserts only that the
 // command exits 0 and produces *some* output in the isolated harness env.
 //
-// These are not behavioral tests — they're the cheapest possible signal that
+// These are not behavioral tests - they're the cheapest possible signal that
 // the dependency-layer wiring (config load, DB init, server boot, provider
 // resolution) doesn't crash for the broad class of "no inputs, no side
 // effects" commands. A regression in any shared layer (an Effect.fail that
@@ -33,7 +33,7 @@ describe("opencode read-only commands (smoke)", () => {
   )
 
   // `providers list` enumerates credentials + env-resolved providers.
-  // (Not config-injected ones — those don't appear here by design.) The
+  // (Not config-injected ones - those don't appear here by design.) The
   // Credentials header always renders; the Environment header only renders
   // when at least one provider env var is set, which the isolation harness
   // deliberately doesn't guarantee. Assert the always-present marker so the
@@ -64,7 +64,7 @@ describe("opencode read-only commands (smoke)", () => {
 
   // `agent list` walks the agent config. Empty config means no agents
   // configured; the command should still exit 0 with a "no agents" line or
-  // similar. We don't pin the message — just exit cleanly.
+  // similar. We don't pin the message - just exit cleanly.
   cliIt.live(
     "agent list: exits 0",
     ({ opencode }) =>
@@ -101,7 +101,7 @@ describe("opencode read-only commands (smoke)", () => {
   // `db path` prints the DB file location. Under harness isolation the DB
   // resolves to SQLite's `:memory:` (no on-disk pollution between tests);
   // in production it'd be a path under OPENCODE_TEST_HOME / XDG_DATA_HOME.
-  // Accept either form — both prove the resolver ran without crashing.
+  // Accept either form - both prove the resolver ran without crashing.
   cliIt.live(
     "db path: exits 0 and prints a path or :memory:",
     ({ opencode }) =>

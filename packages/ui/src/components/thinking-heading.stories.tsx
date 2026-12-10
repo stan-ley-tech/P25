@@ -370,7 +370,7 @@ input[type="range"].heading-slider::-webkit-slider-thumb {
 // Animated heading component
 //
 // Width is measured via scrollWidth (NOT Range.getBoundingClientRect) because
-// getBoundingClientRect includes CSS transforms — so scale(0.92) during the
+// getBoundingClientRect includes CSS transforms - so scale(0.92) during the
 // swap phase would measure 92% of the real width and permanently clip text.
 // scrollWidth returns the layout/intrinsic width, unaffected by transforms.
 // ---------------------------------------------------------------------------

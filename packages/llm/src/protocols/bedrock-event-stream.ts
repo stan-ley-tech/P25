@@ -4,7 +4,7 @@ import { Effect, Stream } from "effect"
 import type { Framing } from "../route/framing"
 import { ProviderShared } from "./shared"
 
-// Bedrock streams responses using the AWS event stream binary protocol — each
+// Bedrock streams responses using the AWS event stream binary protocol - each
 // frame is `[length:4][headers-length:4][prelude-crc:4][headers][payload][crc:4]`.
 // We use `@smithy/eventstream-codec` to validate framing and CRCs, then
 // reconstruct the JSON wrapping by `:event-type` so the chunk schema can match.
