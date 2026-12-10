@@ -220,6 +220,12 @@ export function createHandler(opts: DashboardOptions = {}): DashboardHandler {
       url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https" ? "; Secure" : ""
 
     // public routes
+    if (p === "/favicon.svg" || p === "/favicon.ico") {
+      return new Response(FAVICON_SVG, {
+        status: 200,
+        headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=86400" },
+      })
+    }
     if (p === "/" || p === "/index.html") return html(LANDING_HTML)
     if (p === "/login" && req.method === "GET") {
       if (authed) return redirect(safeNext(url.searchParams.get("next")))
@@ -324,97 +330,217 @@ const SHELL_CSS = /* css */ `
   .btn-primary:hover{background:#ff6163;border-color:#ff6163}
 `
 
+// P25 brand mark, served at /favicon.svg and referenced by every page. A dark
+// rounded tile with the "P25" wordmark - red "P", light "25" - matching the UI.
+const FAVICON_SVG = /* svg */ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="104" fill="#0b0e14"/><rect x="12" y="12" width="488" height="488" rx="94" fill="none" stroke="#232a3b" stroke-width="14"/><text x="256" y="256" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-weight="700" font-size="224" letter-spacing="-8"><tspan fill="#ff4d4f">P</tspan><tspan fill="#e6edf3">25</tspan></text></svg>`
+
+const FAVICON_LINKS = /* html */ `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<meta name="theme-color" content="#0b0e14" />`
+
 const LANDING_HTML = /* html */ `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>P25 - Penetration Testing Platform</title>
+<title>P25 - AI Penetration Testing Platform</title>
+<meta name="description" content="P25 runs a coordinator and twelve specialist security agents over one shared engagement state - reconnaissance, enumeration, exploitation and validation, inside a scope you authorize. Self-hosted and open source." />
+${FAVICON_LINKS}
 <style>${SHELL_CSS}
-  header{border-bottom:1px solid var(--line)}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,14,20,.86);backdrop-filter:blur(8px);z-index:20}
   header .wrap{display:flex;align-items:center;gap:20px;height:60px}
   header nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px}
   header nav a{color:var(--dim)} header nav a:hover{color:var(--txt)}
-  .hero{padding:84px 0 48px}
+  @media(max-width:620px){header nav a.hideSm{display:none}}
+  .hero{padding:78px 0 40px}
   .eyebrow{color:var(--accent);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:18px}
-  h1{font-size:46px;line-height:1.1;margin:0 0 20px;letter-spacing:-.5px;max-width:14ch}
-  .lede{font-size:18px;color:var(--dim);max-width:60ch;margin:0 0 32px}
+  h1{font-size:50px;line-height:1.08;margin:0 0 20px;letter-spacing:-1px;max-width:15ch}
+  .lede{font-size:18px;color:var(--dim);max-width:62ch;margin:0 0 32px}
   .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-  .meta{margin-top:18px;color:var(--dim);font-size:13px}
-  .rule{border:0;border-top:1px solid var(--line);margin:64px 0}
-  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-  .feat h3{font-size:15px;margin:0 0 8px;color:var(--txt)}
-  .feat p{margin:0;color:var(--dim);font-size:14px}
-  .feat .k{color:var(--accent);font-family:ui-monospace,monospace;font-size:12px;letter-spacing:1px}
+  .rule{border:0;border-top:1px solid var(--line);margin:60px 0}
+  .statband{display:flex;gap:46px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+  .statband .n{font-size:28px;font-weight:700;color:var(--txt)}
+  .statband .l{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+  .sec-h{color:var(--accent);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin:0 0 8px}
+  .sec-t{font-size:28px;margin:0 0 12px;letter-spacing:-.4px}
+  .sec-l{color:var(--dim);max-width:66ch;margin:0 0 28px;font-size:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .tile h4{margin:0 0 7px;font-size:15px}
+  .tile p{margin:0;color:var(--dim);font-size:13.5px}
+  .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:12px}
+  .ag{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 15px;transition:border-color .15s}
+  .ag:hover{border-color:#33405a}
+  .ag .nm{font-family:ui-monospace,monospace;color:var(--txt);font-weight:700;font-size:13px}
+  .ag .nm b{color:var(--accent);font-weight:700}
+  .ag .ro{color:var(--dim);font-size:12.5px;margin-top:4px;line-height:1.45}
+  .ag .co{display:inline-block;margin-top:9px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+  .step .no{font-family:ui-monospace,monospace;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:2px}
+  .step h4{margin:8px 0 7px;font-size:15px}
+  .step p{margin:0;color:var(--dim);font-size:13.5px}
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pill2{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--txt)}
   .term{background:#0d1017;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
   .term .bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
   .term .bar i{width:11px;height:11px;border-radius:50%;background:#2b3345;display:inline-block}
   .term pre{margin:0;padding:18px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;overflow:auto}
   .term .c{color:var(--dim)} .term .g{color:var(--ok)} .term .r{color:var(--accent)} .term .b{color:var(--accent2)}
-  footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0;color:var(--dim);font-size:13px}
+  .note{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px}
+  .note .ic{color:var(--accent);font-size:20px;line-height:1.1}
+  .note p{margin:0;color:var(--dim);font-size:14px}
+  .note b{color:var(--txt)}
+  .ctaband{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:46px 24px}
+  .ctaband h3{font-size:26px;margin:0 0 10px;letter-spacing:-.3px}
+  .ctaband p{color:var(--dim);margin:0 0 24px}
+  footer{border-top:1px solid var(--line);margin-top:68px;padding:28px 0;color:var(--dim);font-size:13px}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
   footer .sp{margin-left:auto}
-  @media(max-width:720px){h1{font-size:34px}.feat{grid-template-columns:1fr;gap:28px}}
+  @media(max-width:860px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:720px){h1{font-size:36px}.sec-t{font-size:23px}.statband{gap:30px}}
+  @media(max-width:480px){.grid4{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><div class="wrap">
   <div class="brand">P<span>25</span></div>
   <nav>
+    <a class="hideSm" href="#agents">Agents</a>
+    <a class="hideSm" href="#how">How it works</a>
+    <a class="hideSm" href="#security">Security</a>
     <a href="https://github.com/stan-ley-tech/P25" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/stan-ley-tech/P25/tree/main/docs" target="_blank" rel="noopener">Docs</a>
     <a href="/app">Dashboard</a>
   </nav>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">AI penetration testing · self-hosted</div>
-    <h1>Authorized security testing, with a memory.</h1>
-    <p class="lede">P25 coordinates specialist security agents over one shared engagement state -
-      scanning, enumerating, and validating findings inside a scope you authorize. Every finding
-      is evidence-backed and traceable; nothing acts outside the boundary you set.</p>
+    <div class="eyebrow">AI penetration testing · self-hosted · open source</div>
+    <h1>An AI red team that stays in scope.</h1>
+    <p class="lede">P25 runs a coordinator and twelve specialist security agents over one shared
+      engagement state - reconnaissance, enumeration, exploitation and validation, all inside a
+      boundary you authorize. Every finding is corroborated, evidence-backed, and traceable to the
+      tool that produced it.</p>
     <div class="cta">
       <a class="btn btn-primary" href="/app">Get started →</a>
+      <a class="btn" href="https://github.com/stan-ley-tech/P25" target="_blank" rel="noopener">View on GitHub</a>
       <a class="btn" href="https://github.com/stan-ley-tech/P25/blob/main/docs/SECURITY.md" target="_blank" rel="noopener">Security model</a>
     </div>
-    <div class="meta mono">13 specialist agents · scope-enforced · evidence-backed findings · persistent engagements</div>
-  </section>
-
-  <hr class="rule" />
-
-  <section class="feat">
-    <div>
-      <div class="k">01 - SCOPE</div>
-      <h3>A hard authorization boundary</h3>
-      <p>Scope is enforced in code, deny-by-default. Out-of-scope targets are refused - a model
-        instruction can't widen it or bypass it.</p>
-    </div>
-    <div>
-      <div class="k">02 - EVIDENCE</div>
-      <h3>Findings you can trust</h3>
-      <p>Confidence is derived from corroboration, not asserted. Unsupported "confirmed" findings
-        are downgraded. Every finding traces to its source tool.</p>
-    </div>
-    <div>
-      <div class="k">03 - STATE</div>
-      <h3>Engagements that persist</h3>
-      <p>Hosts, services, findings and credentials live in one engagement state that survives
-        restarts - close the terminal, resume tomorrow.</p>
+    <div class="statband">
+      <div><div class="n">13</div><div class="l">specialist agents</div></div>
+      <div><div class="n">20+</div><div class="l">LLM providers</div></div>
+      <div><div class="n">30+</div><div class="l">built-in tools</div></div>
+      <div><div class="n">100%</div><div class="l">self-hosted</div></div>
     </div>
   </section>
 
   <hr class="rule" />
 
-  <div class="mono" style="color:var(--dim);font-size:13px;margin-bottom:6px">Get going in three commands</div>
-  <div class="term">
-    <div class="bar"><i></i><i></i><i></i></div>
-    <pre><span class="c"># connect a provider, then start an engagement</span>
+  <section>
+    <div class="sec-h">Why P25</div>
+    <h2 class="sec-t">Built for engagements you have to defend.</h2>
+    <p class="sec-l">Autonomy is only worth it if you can trust the output and contain the blast
+      radius. P25 is designed around four non-negotiables.</p>
+    <div class="grid4">
+      <div class="tile"><h4>Hard scope boundary</h4><p>Scope is enforced in code, deny-by-default. Out-of-scope targets are refused - no model instruction can widen it.</p></div>
+      <div class="tile"><h4>Evidence, not assertions</h4><p>Confidence is derived from corroboration. Unproven "confirmed" findings are downgraded automatically.</p></div>
+      <div class="tile"><h4>Persistent state</h4><p>Hosts, services, findings and credentials live in one engagement that survives restarts.</p></div>
+      <div class="tile"><h4>Yours to run</h4><p>Self-hosted, on your own provider keys. Captured secrets are redacted before they reach the UI.</p></div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="agents">
+    <div class="sec-h">Specialist agents</div>
+    <h2 class="sec-t">One coordinator. Twelve specialists.</h2>
+    <p class="sec-l">The pentest coordinator plans the engagement and delegates to focused subagents
+      that run in parallel over the shared state - the strategist-operator split that outperforms a
+      single generalist loop.</p>
+    <div class="agents">
+      <div class="ag"><div class="nm"><b>pentest</b></div><div class="ro">Coordinator - plans the engagement, delegates, and executes directly.</div><span class="co">primary</span></div>
+      <div class="ag"><div class="nm"><b>recon</b></div><div class="ro">Passive and active reconnaissance.</div><span class="co">primary</span></div>
+      <div class="ag"><div class="nm"><b>scanner</b></div><div class="ro">Parallel port and vulnerability scanning.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>enumerator</b></div><div class="ro">Deep service enumeration - SMB, LDAP, web and more.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>webapp</b></div><div class="ro">OWASP Top 10, API security, XSS, SQLi, SSRF.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>exploiter</b></div><div class="ro">Targeted exploitation of confirmed weaknesses.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>identity</b></div><div class="ro">Active Directory, Kerberos, LDAP, NTLM, certificates.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>infrastructure</b></div><div class="ro">SNMP, RDP, SSH, FTP, databases, misconfigurations.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>post_exploit</b></div><div class="ro">Lateral movement, privilege escalation, persistence.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>exploit_dev</b></div><div class="ro">Custom exploits, payloads and PoC development.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>critic</b></div><div class="ro">Validates evidence and kills false positives. Read-only.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>reporter</b></div><div class="ro">Builds the report from engagement state.</div><span class="co">subagent</span></div>
+      <div class="ag"><div class="nm"><b>reflector</b></div><div class="ro">Post-engagement learning - records what worked.</div><span class="co">subagent</span></div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="how">
+    <div class="sec-h">How it works</div>
+    <h2 class="sec-t">From authorization to report.</h2>
+    <div class="steps">
+      <div class="step"><div class="no">01</div><h4>Authorize scope</h4><p>Define targets, domains, CIDRs and exclusions. The boundary is enforced in code, deny-by-default.</p></div>
+      <div class="step"><div class="no">02</div><h4>Recon & scan</h4><p>Map hosts and services. Parsers ingest nmap and nuclei output straight into engagement state.</p></div>
+      <div class="step"><div class="no">03</div><h4>Delegate</h4><p>The coordinator spawns specialists in parallel for enumeration, web, identity and exploitation.</p></div>
+      <div class="step"><div class="no">04</div><h4>Validate</h4><p>The critic checks corroboration and downgrades anything unproven before it becomes a finding.</p></div>
+      <div class="step"><div class="no">05</div><h4>Report</h4><p>Generate a traceable report - every finding linked back to the tool and command behind it.</p></div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section>
+    <div class="sec-h">Integrations</div>
+    <h2 class="sec-t">Plugs into the tools you already run.</h2>
+    <p class="sec-l">Built-in parsers ingest real tool output straight into engagement state - run the
+      tool, P25 structures the result and routes it to the right agent.</p>
+    <div class="pills">
+      <span class="pill2">nmap</span><span class="pill2">nuclei</span><span class="pill2">netexec</span>
+      <span class="pill2">gobuster</span><span class="pill2">feroxbuster</span><span class="pill2">ffuf</span>
+      <span class="pill2">httpx</span><span class="pill2">sqlmap</span><span class="pill2">BloodHound</span>
+      <span class="pill2">Impacket</span><span class="pill2">hashcat</span><span class="pill2">hydra</span>
+      <span class="pill2">chisel</span><span class="pill2">ligolo</span><span class="pill2">certipy</span>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section>
+    <div class="mono" style="color:var(--dim);font-size:13px;margin-bottom:6px">Get going in three commands</div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre><span class="c"># connect a provider, then start an engagement</span>
 <span class="g">$</span> p25 auth login
 <span class="g">$</span> p25 <span class="c"># interactive - create engagement, set scope, assess your lab</span>
 <span class="g">$</span> p25 dashboard <span class="c"># this UI, live and read-only</span></pre>
-  </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="security">
+    <div class="note">
+      <div class="ic">⚠</div>
+      <p><b>Authorized testing only.</b> P25 is built for work you are permitted to do. Scope is
+        enforced deny-by-default, actions outside it are refused, and captured secrets are redacted
+        before they leave the process - but you remain responsible for holding authorization for
+        every target.</p>
+    </div>
+  </section>
+
+  <section style="margin-top:40px">
+    <div class="ctaband">
+      <h3>Start your first engagement</h3>
+      <p>Connect a provider, set your scope, and let the team get to work.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="/app">Open the dashboard →</a>
+        <a class="btn" href="https://github.com/stan-ley-tech/P25/tree/main/docs" target="_blank" rel="noopener">Read the docs</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer><div class="wrap">
-  <span>MIT licensed · fork of PentestCode / OpenCode</span>
+  <span>MIT licensed · built on OpenCode</span>
   <span class="sp">⚠ Authorized testing only - you are responsible for authorization.</span>
 </div></footer>
 </body></html>`
@@ -425,6 +551,7 @@ function loginHtml(next: string, error: boolean): string {
 <html lang="en"><head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sign in · P25</title>
+${FAVICON_LINKS}
 <style>${SHELL_CSS}
   .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
   .card{width:100%;max-width:380px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:28px}
@@ -460,6 +587,7 @@ const DASHBOARD_HTML = /* html */ `<!doctype html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>P25 - Engagement Dashboard</title>
+${FAVICON_LINKS}
 <style>
   :root{
     --bg:#0b0e14; --panel:#131722; --panel2:#1a1f2e; --line:#232a3b;
