@@ -1,6 +1,16 @@
 # P25 dashboard — Vercel (serverless) deployment
 
-Runs the dashboard as a Vercel Function at `p25.stanley.co.ke`.
+Runs the dashboard as a Vercel Function at `p25.stanley.co.ke`
+(Vercel project `p25-dashboard`, team AeS). Production alias:
+`p25-dashboard.vercel.app`.
+
+## DNS (Cloudflare, zone `stanley.co.ke`)
+
+| Type | Name | Target | Proxy |
+|------|------|--------|-------|
+| CNAME | `p25` | `cname.vercel-dns.com` | **DNS only (grey cloud)** |
+
+Grey-cloud is required so Vercel can serve its own TLS certificate.
 
 Because Vercel is serverless (no persistent `~/.p25`), this deployment reads a
 **bundled sample engagement** (`sample-engagements/`) so the signed-in dashboard
